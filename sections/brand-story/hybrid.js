@@ -17,7 +17,7 @@
     end:()=>'+='+Math.max(900,innerHeight*1.35),scrub:true,invalidateOnRefresh:true,
     onUpdate:s=>section.dataset.assembly=s.progress.toFixed(3)}});
    tl.fromTo(section.querySelectorAll('.bb-product-halo,.bb-product-ground,.bb-reference-art'),{opacity:0},{opacity:1,duration:.2,stagger:.025},.03);
-   enters.forEach((el,i)=>tl.fromTo(el,{opacity:0,x:(i%2?1:-1)*55,y:i<3?-70:65,rotation:(i%2?1:-1)*8,scale:.9},
+   enters.forEach((el,i)=>tl.fromTo(el,{opacity:0,x:(i%2?1:-1)*14,y:-32,rotation:0,scale:1},
     {opacity:1,x:0,y:0,rotation:0,scale:1,duration:.27,ease:'power2.out'},.2+i*.085));
    tl.to({},{duration:.15},.95);
    return;

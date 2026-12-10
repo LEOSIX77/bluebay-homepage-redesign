@@ -9,3 +9,33 @@
 @media(prefers-reduced-motion:reduce){#hybrid .bb-product{will-change:auto}}
 
 @media(max-width:700px){.bb-hybrid-page .bb-review-footer{min-height:40svh;padding-top:36px}.bb-hybrid-page .bb-review-footer a{color:#1f4e8c;font-size:14px}}
+
+/* Mobile still-life: align visible packaging, not transparent image canvases. */
+@media(max-width:700px){
+ #hybrid .bb-product-stage{height:auto;aspect-ratio:1.38;max-width:390px}
+ #hybrid .bb-product{top:auto;height:auto;--tilt:0deg;bottom:18%}
+ #hybrid .bb-product--s30-chicken{left:3%;width:32%;z-index:1}
+ #hybrid .bb-product--s30{left:32%;width:34%;z-index:2}
+ #hybrid .bb-product--cat{left:65%;width:31%;z-index:3}
+ #hybrid .bb-product--coat{left:20%;width:19%;bottom:6%;z-index:5}
+ #hybrid .bb-product--milk{left:42%;width:19%;bottom:5%;z-index:6}
+ #hybrid .bb-product--oil{left:65%;width:14%;bottom:6%;z-index:7}
+ #hybrid .bb-product-enter{position:relative;transform-origin:50% 100%}
+ #hybrid .bb-product-enter::before{content:"";position:absolute;left:5%;right:5%;height:7%;min-height:5px;bottom:-3px;border-radius:50%;background:radial-gradient(ellipse,#22394c42 0%,#22394c1c 40%,transparent 72%);filter:blur(1px)}
+ #hybrid .bb-product-float{position:relative;overflow:hidden;isolation:isolate}
+ #hybrid .bb-product img{position:absolute;max-width:none;object-fit:fill;transform:none;filter:none}
+ #hybrid .bb-product-ground{left:1%;right:1%;bottom:0;height:23%;background:radial-gradient(ellipse,#afb7c236 0%,#dce0e63b 45%,transparent 72%);filter:none}
+ #hybrid .bb-product-halo{inset:3% 8% 14%;background:#eeeef1}
+ #hybrid .bb-product--cat{aspect-ratio:845/1236}
+ #hybrid .bb-product--cat img{width:141.89349%;height:106.14887%;left:-20.82840%;top:-3.15534%}
+ #hybrid .bb-product--coat{aspect-ratio:584/583}
+ #hybrid .bb-product--coat img{width:214.72603%;height:215.09434%;left:-57.53425%;top:-61.06346%}
+ #hybrid .bb-product--milk{aspect-ratio:704/1033}
+ #hybrid .bb-product--milk img{width:178.12500%;height:121.39400%;left:-38.92045%;top:-10.84221%}
+ #hybrid .bb-product--oil{aspect-ratio:549/936}
+ #hybrid .bb-product--oil img{width:228.41530%;height:133.97436%;left:-64.48087%;top:-12.39316%}
+ #hybrid .bb-product--s30-chicken{aspect-ratio:926/1275}
+ #hybrid .bb-product--s30-chicken img{width:122.67819%;height:108.62745%;left:-11.33909%;top:-4.23529%}
+ #hybrid .bb-product--s30{aspect-ratio:862/1217}
+ #hybrid .bb-product--s30 img{width:133.52668%;height:112.32539%;left:-17.05336%;top:-6.82005%}
+}
