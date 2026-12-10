@@ -63,9 +63,7 @@
    gsap.registerPlugin(ScrollTrigger);
    const mm=gsap.matchMedia();
    mm.add('(prefers-reduced-motion: no-preference)',()=>{
-    const bg=section.querySelectorAll('.bb-product-halo,.bb-product-ground,.bb-reference-art,.bb-wave--bottom');
-    const copy=section.querySelector('.bb-copy');
-    const promises=section.querySelector('.bb-promises');
+    const bg=section.querySelectorAll('.bb-product-halo,.bb-product-ground,.bb-reference-art');
     const enters=products.map(p=>p.querySelector('.bb-product-enter'));
     const tl=gsap.timeline({scrollTrigger:{
      id:'bb-cluster-assembly',trigger:section,pin:true,pinSpacing:true,
@@ -73,14 +71,12 @@
      end:()=>'+='+Math.max(1400,innerHeight*2),scrub:true,invalidateOnRefresh:true,
      onUpdate:self=>section.dataset.assembly=self.progress.toFixed(3)
     }});
-    tl.fromTo(bg,{opacity:0},{opacity:1,duration:.2,stagger:.025},.04)
-      .fromTo(copy,{opacity:0,y:20},{opacity:1,y:0,duration:.22},.08);
+    tl.fromTo(bg,{opacity:0},{opacity:1,duration:.2,stagger:.025},.04);
     enters.forEach((el,i)=>{
      const direction=i%2===0?-1:1;
      tl.fromTo(el,{opacity:0,x:direction*65,y:i<3?-85:75,rotation:direction*10,scale:.88},
       {opacity:1,x:0,y:0,rotation:0,scale:1,duration:.26,ease:'power2.out'},.24+i*.085);
     });
-    tl.fromTo(promises,{opacity:0,y:16},{opacity:1,y:0,duration:.17},.82);
     tl.to({},{duration:.16},.99);
     section.dataset.assembly='0';
     return ()=>{section.dataset.assembly='1';};
