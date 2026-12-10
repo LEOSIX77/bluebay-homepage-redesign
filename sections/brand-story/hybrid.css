@@ -1,0 +1,11 @@
+.bb-review-header nav{flex-wrap:wrap}
+#hybrid .bb-product{will-change:transform}
+@media(min-width:701px){
+ #hybrid .bb-product-stage{isolation:isolate}
+ #hybrid .bb-product-enter{opacity:1}
+ #hybrid .bb-product-halo{inset:23px 9% 24px}
+ #hybrid .bb-product-ground{opacity:.55}
+}
+@media(prefers-reduced-motion:reduce){#hybrid .bb-product{will-change:auto}}
+
+@media(max-width:700px){.bb-hybrid-page .bb-review-footer{min-height:40svh;padding-top:36px}.bb-hybrid-page .bb-review-footer a{color:#1f4e8c;font-size:14px}}

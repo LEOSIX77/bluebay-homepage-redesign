@@ -24,3 +24,9 @@
 ## 交付狀態
 
 此專案是設計提案，尚未串接或發布到 SHOPLINE 官網。商品為 AI 輔助去背示意，包裝細字需換回正式素材；短介紹依官方產品資訊整理。保留使用者減少動態偏好。字型授權在各段落 assets/fonts/LICENSES.txt，GSAP 授權資訊保留於 vendor 原始檔。
+
+## 方案 04：桌機環繞／手機組裝
+
+[開啟分流方案](https://leosix77.github.io/bluebay-homepage-redesign/sections/brand-story/hybrid.html)
+
+701px 以上使用前後透視環繞，精細指標裝置加上滑鼠視差；700px 以下使用捲動鎖定組裝。沿用既有配色、排版與商品。動態降低偏好顯示完整靜態組合。視窗跨斷點時清除上一套動畫及鎖定空間。獨立頁尾保留返回提案入口，讓鎖定結束有足夠捲動空間；嵌入 SHOPLINE 時由實際下一段承接。
