@@ -83,3 +83,7 @@
 @keyframes catWhiskers{38%{transform:scaleX(1.055) rotate(-2deg)}63%{transform:scaleX(1.02) rotate(1deg)}}
 @keyframes bowSwing{30%{transform:rotate(7deg)}60%{transform:rotate(-4deg)}}
 @keyframes lift{from{opacity:0;transform:translateY(5px)}55%{opacity:1}to{transform:translateY(-1px)}}
+
+/* Fixed inner wall behind the moving contents */
+.bb02 .opening::before{content:"";position:absolute;left:24%;right:19%;top:calc(var(--lip) - 6.1%);height:6.1%;background:#063962;clip-path:polygon(13% 0,87% 0,100% 100%,0 100%);pointer-events:none}
+.bb02 .cat .opening::before,.bb02 .snack .opening::before{left:23%;right:20%}
