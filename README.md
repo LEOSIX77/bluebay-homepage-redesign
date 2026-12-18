@@ -38,3 +38,5 @@ BB01 品牌理念與主打商品採用方案 04。正式維護檔案為 `approve
 商品圖、字型及動畫程式由本專案 sections/brand-story/assets 提供，請保留這些公開路徑。更換商品圖後應重新核對手機版透明邊界與落點。
 
 新增定稿時，在 approved 新建獨立 HTML 片段，使用不同編號與選擇器前綴，並在 approved/index.html 的 catalog 增加一筆 file、meta、title、note。檔名使用數字、連字號與小寫英文，例如 02-category.html。
+
+BB02 六分類互動選單的正式維護檔案為 [approved/02-category.html](approved/02-category.html)。從[定稿頁 BB02](https://leosix77.github.io/bluebay-homepage-redesign/approved/#bb02)複製整段 HTML、CSS 與 JavaScript。每個分類各有一個連結，修改 href 與 crate-name 文字即可。插圖取自 sections/category-menu/illustrations，字型使用 Google Fonts 的 Huninn。請保留插圖路徑。定稿檔獨立於提案頁，更新後須重新貼入 SHOPLINE。
