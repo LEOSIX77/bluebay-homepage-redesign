@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>倍力｜商品分類選單</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#164675;background:#f4f6f8;font:16px/1.65 system-ui,sans-serif}header,footer{max-width:1180px;margin:auto;padding:26px 5%}header{display:flex;align-items:center;justify-content:space-between}header a,footer a{color:#19568c}h1{font-size:20px;margin:0}main{background:white;padding:clamp(22px,5vw,76px) 0}footer{color:#52677b;font-size:14px}footer p{margin:5px 0}
+.bb02{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));max-width:1190px;margin:auto;padding:0 2%;align-items:end}
+.bb02 a{display:block;position:relative;aspect-ratio:1/1.13;touch-action:manipulation;border-radius:12px;-webkit-tap-highlight-color:transparent}
+.bb02 a:focus-visible{outline:3px solid #006aa6;outline-offset:1px}
+.bb02 .art{position:absolute;width:114%;left:calc(-7% + var(--x));aspect-ratio:1;top:var(--y);pointer-events:none}
+.bb02 img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bb02 .lid{clip-path:inset(var(--cut) 0 0)}
+.bb02 .actor{clip-path:inset(0 0 calc(100% - var(--cut) - 1px));transform-origin:50% var(--cut);transition:transform .35s cubic-bezier(.2,.85,.28,1.4)}
+.bb02 .actor img{transform-origin:50% var(--cut)}
+.bb02 a:focus-visible .actor{transform:scale(1.045) rotate(var(--turn))}
+@media(hover:hover) and (pointer:fine){.bb02 a:hover .actor{transform:scale(1.055) rotate(var(--turn))}.bb02 a:hover .actor img{animation:hello .65s ease-out}}
+.bb02 a.pressed .art,.bb02 a:active .art{animation:press .32s ease-out}
+.bb02 a.pressed .actor{transform:scale(.9) rotate(var(--turn))}
+@keyframes hello{35%{transform:rotate(calc(-1 * var(--turn))) scaleY(.94)}70%{transform:rotate(2deg) scaleY(1.04)}}
+@keyframes press{40%{transform:scale(.93)}80%{transform:scale(1.025)}}
+@media(max-width:919px){.bb02{grid-template-columns:repeat(3,minmax(0,1fr));max-width:590px;row-gap:10px}}
+@media(max-width:374px){.bb02{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 5%}h1{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.bb02 *{animation:none!important;transform:none!important;transition:none!important}.bb02 a:active{background:#eaf2fa}}
+</style><header><h1>商品分類選單</h1><a href="../../">回提案總覽</a></header><main><nav class="bb02" aria-label="商品分類">
+<a href="https://www.bluebaypetfood.com/categories/dog-dryfood-s30" aria-label="狗狗飼料" style="--cut:70%;--y:0%;--x:-3%;--turn:-6deg"><span class="art"><span class="actor" style="position:absolute;inset:0"><img src="dog.png" alt=""></span><img class="lid" src="dog.png" alt=""></span></a>
+<a href="https://www.bluebaypetfood.com/categories/new-animate-arrival" aria-label="貓貓飼料" style="--cut:70%;--y:0%;--x:-2%;--turn:6deg"><span class="art"><span class="actor" style="position:absolute;inset:0"><img src="cat.png" alt=""></span><img class="lid" src="cat.png" alt=""></span></a>
+<a href="https://www.bluebaypetfood.com/categories/bluebay-treats" aria-label="零食點心" style="--cut:69%;--y:1%;--x:-1%;--turn:-4deg"><span class="art"><span class="actor" style="position:absolute;inset:0"><img src="snack.png" alt=""></span><img class="lid" src="snack.png" alt=""></span></a>
+<a href="https://www.bluebaypetfood.com/categories/bluebay-dog-wetfood" aria-label="狗狗餐包" style="--cut:62%;--y:7%;--x:-2%;--turn:4deg"><span class="art"><span class="actor" style="position:absolute;inset:0"><img src="meal.png" alt=""></span><img class="lid" src="meal.png" alt=""></span></a>
+<a href="https://www.bluebaypetfood.com/categories/bluebay-cat-wetfood" aria-label="貓貓罐罐" style="--cut:62%;--y:7%;--x:-2%;--turn:-5deg"><span class="art"><span class="actor" style="position:absolute;inset:0"><img src="can.png" alt=""></span><img class="lid" src="can.png" alt=""></span></a>
+<a href="https://www.bluebaypetfood.com/categories/bluebay-dog-cat-health" aria-label="保健專區" style="--cut:62%;--y:7%;--x:-2%;--turn:4deg"><span class="art"><span class="actor" style="position:absolute;inset:0"><img src="care.png" alt=""></span><img class="lid" src="care.png" alt=""></span></a></nav></main><footer><p>滑鼠移到圖示上打招呼，點選即可前往倍力官網。</p><p>犬糧與貓糧目前分別連至 S30 和 Animate 系列。</p></footer><script>
+for(const a of document.querySelectorAll('.bb02 a')){
+ a.addEventListener('click',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.button!==0||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ e.preventDefault();if(a.classList.contains('pressed'))return;
+ a.classList.add('pressed');setTimeout(()=>{a.classList.remove('pressed');location.assign(a.href)},250)
+ });
+}
+</script></html>
