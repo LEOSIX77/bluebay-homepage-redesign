@@ -1,0 +1,4 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>倍力｜定稿預覽</title><style>body{margin:0}iframe{width:100%;height:100dvh;display:block;border:0}</style><iframe title="定稿預覽" sandbox="allow-scripts"></iframe><script>
+const file=new URLSearchParams(location.search).get('file');
+if(/^[0-9]+-[a-z-]+\.html$/.test(file))fetch(file).then(r=>r.text()).then(s=>document.querySelector('iframe').srcdoc='<!doctype html><style>body{margin:0;padding-bottom:45vh}</style>'+s);
+</script></html>

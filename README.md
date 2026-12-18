@@ -30,3 +30,11 @@
 [開啟分流方案](https://leosix77.github.io/bluebay-homepage-redesign/sections/brand-story/hybrid.html)
 
 701px 以上使用前後透視環繞，精細指標裝置加上滑鼠視差；700px 以下使用捲動鎖定組裝。沿用既有配色、排版與商品。動態降低偏好顯示完整靜態組合。視窗跨斷點時清除上一套動畫及鎖定空間。獨立頁尾保留返回提案入口，讓鎖定結束有足夠捲動空間；嵌入 SHOPLINE 時由實際下一段承接。
+
+## [定稿區塊與程式碼](https://leosix77.github.io/bluebay-homepage-redesign/approved/)
+
+BB01 品牌理念與主打商品採用方案 04。正式維護檔案為 `approved/01-brand.html`，包含區塊 HTML、CSS、JS。定稿頁直接讀取這份檔案。試改只在分頁內有效，提交 GitHub 後才會更新定稿。SHOPLINE 需另行貼上。
+
+商品圖、字型及動畫程式由本專案 sections/brand-story/assets 提供，請保留這些公開路徑。更換商品圖後應重新核對手機版透明邊界與落點。
+
+新增定稿時，在 approved 新建獨立 HTML 片段，使用不同編號與選擇器前綴，並在 approved/index.html 的 catalog 增加一筆 file、meta、title、note。檔名使用數字、連字號與小寫英文，例如 02-category.html。
