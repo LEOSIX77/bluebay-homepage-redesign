@@ -3,8 +3,6 @@
 .opening{clip-path:inset(-20% -6% calc(100% - var(--lip)) -6%)}
 .bb02 .art{overflow:visible}
 #demo{font:inherit;border:1px solid #a6bdd5;background:white;color:#164675;padding:8px 16px;border-radius:8px;cursor:pointer}
-.spark{position:absolute;left:50%;top:38%;width:3%;aspect-ratio:1;background:#f5a838;opacity:0;pointer-events:none;border-radius:50%}
-.spark:nth-child(even){background:#0e6898;clip-path:polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%);width:6%}
 @media(prefers-reduced-motion:no-preference){
  .waiting .rise{transform:translateY(90%)}
  .arriving .rise{animation:unbox .82s cubic-bezier(.22,.66,.27,1) both}
@@ -15,12 +13,6 @@
  .rest .fish{animation:drift 3.8s ease-in-out infinite}
  .rest .stars{animation:twinkle 2.8s ease-in-out infinite}
  .rest .mint,.rest .left{animation:nod 3.6s ease-in-out infinite}
- .bb02 .pressed .rise{animation:surprise .42s ease-out both}
- .pressed .spark{animation:scatter .4s ease-out both}
- .bb02 .pressed .eyeL,.bb02 .pressed .eyeR{animation:blink .35s}
- .bb02 .pressed .fish{animation:leap .41s}
- .bb02 .pressed .stars{animation:shine .4s}
- .bb02 .pressed .paw{animation:wave .42s}
 }
 @keyframes unbox{0%{transform:translateY(80%) scale(.8,.85)}52%{transform:scale(.97,1.13) skewX(var(--turn))}72%{transform:scale(1.03,.96)}88%{transform:scale(.99,1.025)}100%{transform:none}}
 @keyframes breathe{0%,100%{transform:none}50%{transform:scaleY(1.032) skewX(1deg)}}
@@ -29,9 +21,51 @@
 @keyframes drift{50%{transform:translate(-1.8%,-2.5%) rotate(-6deg)}}
 @keyframes nod{50%{transform:rotate(3deg)}}
 @keyframes twinkle{50%{transform:scale(1.22);opacity:.68}}
-@keyframes surprise{0%,100%{transform:none}22%{transform:scale(1.06,.84)}57%{transform:scale(1.08,1.16) skewX(var(--turn))}84%{transform:scale(.98,.97)}}
-@keyframes scatter{0%,15%{opacity:0;transform:translate(var(--sx),var(--sy)) scale(.3)}40%{opacity:1}100%{opacity:0;transform:translate(var(--ex),var(--ey)) scale(1.2)}}
-@media(prefers-reduced-motion:reduce){#demo, .spark{display:none}}
+@media(prefers-reduced-motion:reduce){#demo, .reaction{display:none}}
 
 .snack .crate{clip-path:inset(69.6% 0 0)}
-.bb02 .spark{z-index:-1}.bb02 a{isolation:isolate}
+.bb02 a{isolation:isolate}
+/* Dedicated click reactions. Keep the label and the carton anchored. */
+.bb02 .reaction{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;fill:none;stroke:#124b78;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.reaction g{opacity:0;transform-box:fill-box;transform-origin:center}
+.reaction .steam{stroke:#508a85;stroke-width:2}
+.reaction .bubbles{stroke:#247eaa;fill:#d6f2fa}
+.reaction .check{stroke:#157969;stroke-width:2.6;stroke-dasharray:24}
+@media(prefers-reduced-motion:no-preference){
+ .bb02 .pressed .dog .body{animation:helloPup .48s ease-out}
+ .bb02 .pressed .dog .paw{animation:wave .46s}
+ .bb02 .pressed .dog .mouth{animation:grin .43s}
+ .pressed .love{animation:heartUp .51s ease-out}
+ .bb02 .pressed .cat .body{animation:catLean .5s ease-in-out}
+ .bb02 .pressed .cat .eyeR{animation:wink .47s}
+ .bb02 .pressed .cat .tail{animation:wag .48s}
+ .pressed .purr{animation:purr .47s ease-out}
+ .bb02 .pressed .snack .mint{animation:snackRight .48s}
+ .bb02 .pressed .snack .blue{animation:snackLeft .47s}
+ .pressed .treat{animation:toss .54s ease-out}
+ .bb02 .pressed .meal .left,.bb02 .pressed .meal .right{animation:serve .43s ease-out}
+ .bb02 .pressed .meal .right{animation-delay:.07s}
+ .pressed .steam{animation:aroma .54s ease-out}
+ .bb02 .pressed .can .top{animation:lidUp .48s ease-out}
+ .bb02 .pressed .can .fish{animation:jumpFish .51s ease-in-out}
+ .pressed .bubbles{animation:floatUp .5s ease-out}
+ .bb02 .pressed .care .kit{animation:confirm .5s ease-out}
+ .pressed .shield{animation:seal .54s ease-out}
+ .pressed .check{animation:drawCheck .32s ease-out both}
+}
+@keyframes helloPup{18%{transform:scaleY(.9)}50%{transform:scaleY(1.12) skewX(-6deg)}76%{transform:scaleY(.98)}}
+@keyframes heartUp{0%{opacity:0;transform:translate(9px,14px) scale(.1)}42%{opacity:1;transform:scale(1.1) rotate(-12deg)}72%{opacity:1}100%{opacity:0;transform:translateY(-9px) scale(.8)}}
+@keyframes catLean{36%,58%{transform:skewX(9deg) scaleY(1.05)}80%{transform:skewX(-2deg)}}
+@keyframes wink{22%,65%{transform:scaleY(.13) scaleX(1.8)}}
+@keyframes purr{0%,100%{opacity:0}40%,68%{opacity:1;transform:scale(1.09)}}
+@keyframes snackRight{50%{transform:skewX(-13deg) scaleY(1.12)}}
+@keyframes snackLeft{50%{transform:skewX(12deg) scaleY(1.1)}}
+@keyframes toss{0%{opacity:0;transform:translateY(25px) scale(.15) rotate(-65deg)}40%{opacity:1;transform:translateY(0) rotate(14deg)}68%{opacity:1}100%{opacity:0;transform:translateY(20px) scale(.4) rotate(58deg)}}
+@keyframes serve{20%{transform:scaleY(.93)}50%{transform:scaleY(1.15)}}
+@keyframes aroma{0%{opacity:0;transform:translateY(9px) scale(.6)}35%,62%{opacity:1}100%{opacity:0;transform:translateY(-7px) scale(1.1)}}
+@keyframes lidUp{46%{transform:translate(3%,-6%) rotate(17deg)}}
+@keyframes jumpFish{45%{transform:translate(-4%,-14%) rotate(17deg)}72%{transform:translate(-9%,-5%) rotate(-24deg)}}
+@keyframes floatUp{0%{opacity:0;transform:translateY(12px) scale(.25)}36%,62%{opacity:1}100%{opacity:0;transform:translateY(-9px) scale(1.2)}}
+@keyframes confirm{28%{transform:scaleY(.91)}58%{transform:scaleY(1.04)}}
+@keyframes seal{0%{opacity:0;transform:scale(1.5)}32%,74%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.8)}}
+@keyframes drawCheck{0%,30%{stroke-dashoffset:24}100%{stroke-dashoffset:0}}
