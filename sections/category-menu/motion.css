@@ -38,6 +38,10 @@
  .pressed .love{animation:heartUp .51s ease-out}
  .bb02 .pressed .snack .mint{animation:snackRight .48s}
  .bb02 .pressed .snack .blue{animation:snackLeft .47s}
+ .bite-left{--from:12px;--spin:-24deg}
+ .bite-right{--from:-10px;--spin:32deg}
+ .pressed .bite{animation:biteArc .45s .035s ease-out}
+ .pressed .bite-right{animation-delay:.09s}
  .pressed .treat{animation:toss .54s ease-out}
  .bb02 .pressed .meal .left,.bb02 .pressed .meal .right{animation:serve .43s ease-out}
  .bb02 .pressed .meal .right{animation-delay:.07s}
@@ -53,6 +57,11 @@
 @keyframes heartUp{0%{opacity:0;transform:translate(9px,14px) scale(.1)}42%{opacity:1;transform:scale(1.1) rotate(-12deg)}72%{opacity:1}100%{opacity:0;transform:translateY(-9px) scale(.8)}}
 @keyframes snackRight{50%{transform:skewX(-8deg) scaleY(1.12)}}
 @keyframes snackLeft{50%{transform:skewX(8deg) scaleY(1.1)}}
+@keyframes biteArc{
+ 0%{opacity:0;transform:translate(var(--from),19px) scale(.3)}
+ 42%,55%{opacity:1;transform:rotate(var(--spin))}
+ 100%{opacity:0;transform:translateY(14px) rotate(calc(var(--spin)*2)) scale(.55)}
+}
 @keyframes toss{0%{opacity:0;transform:translateY(25px) scale(.15) rotate(-65deg)}40%{opacity:1;transform:translateY(0) rotate(10deg) scale(.8)}68%{opacity:1}100%{opacity:0;transform:translateY(20px) scale(.4) rotate(58deg)}}
 @keyframes serve{20%{transform:scaleY(.93)}50%{transform:scaleY(1.09)}}
 @keyframes aroma{0%{opacity:0;transform:translateY(9px) scale(.6)}35%,62%{opacity:1}100%{opacity:0;transform:translateY(-7px) scale(1.1)}}
