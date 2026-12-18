@@ -1,5 +1,5 @@
 .bb02 .opening,.bb02 .rise,.bb02 .idle{position:absolute;inset:0;transform-origin:50% var(--lip)}
-.dog{--lip:70.6%}.cat{--lip:71%}.snack{--lip:70%}.meal,.can,.care{--lip:64%}
+.dog{--lip:70.6%}.cat{--lip:71%}.snack{--lip:71%}.meal,.can,.care{--lip:64%}
 .opening{clip-path:inset(-20% -6% calc(100% - var(--lip)) -6%)}
 .bb02 .art{overflow:visible}
 #demo{font:inherit;border:1px solid #a6bdd5;background:white;color:#164675;padding:8px 16px;border-radius:8px;cursor:pointer}
@@ -76,7 +76,7 @@
  .bb02 .pressed .reaction :is(.steam,.bubbles)>:nth-child(2){animation-delay:.06s}
  .bb02 .pressed .reaction :is(.steam,.bubbles)>:nth-child(3){animation-delay:.11s}
 }
-@keyframes catNuzzle{15%{transform:scaleY(.97)}43%,57%{transform:scaleY(1.065) skewX(-3deg)}82%{transform:scaleY(.995) skewX(.6deg)}}
+@keyframes catNuzzle{15%{transform:scaleY(.97)}43%,57%{transform:rotate(-6deg) scaleY(1.055)}82%{transform:rotate(1deg) scaleY(.995)}}
 @keyframes closeEyes{0%,12%,90%,100%{opacity:1;transform:none}24%,78%{opacity:0;transform:scaleY(.2)}}
 @keyframes catSmile{0%,17%,87%,100%{opacity:0;transform:scaleY(.55)}26%,76%{opacity:1;transform:none}}
 @keyframes tailCurl{24%{transform:rotate(-19deg)}57%{transform:rotate(8deg)}81%{transform:rotate(-7deg)}}
@@ -87,3 +87,25 @@
 /* Fixed inner wall behind the moving contents */
 .bb02 .opening::before{content:"";position:absolute;left:24%;right:19%;top:calc(var(--lip) - 6.1%);height:6.1%;background:#063962;clip-path:polygon(13% 0,87% 0,100% 100%,0 100%);pointer-events:none}
 .bb02 .cat .opening::before,.bb02 .snack .opening::before{left:23%;right:20%}
+
+/* Independent pivots for the five parts from artboard seven */
+.bb02 .earL{--flick:-17deg;--settle:5deg;--listen:-10deg}
+.bb02 .earR{--flick:14deg;--settle:-4deg;--listen:-7deg}
+@media(prefers-reduced-motion:no-preference){
+ .bb02 .rest .earL{animation:earIdle 5.7s ease-in-out infinite}
+ .bb02 .rest .earR{animation:earIdle 7.3s 1s ease-in-out infinite}
+ .bb02 :is(.arriving,.pressed) :is(.earL,.earR){animation:earSpring .43s ease-in-out}
+ .bb02 .arriving .earL{animation-delay:.28s}
+ .bb02 .arriving .earR{animation-delay:.34s}
+ .bb02 .pressed .earR{animation-delay:.07s}
+ .bb02 .play :is(.earL,.earR){animation:earListen .9s ease-in-out}
+ .bb02 .play .earR{animation-delay:.09s}
+ .bb02 .arriving .tail{animation:tailCurl .56s .2s ease-out}
+ .bb02 .arriving .flop{animation:earFlop .56s .22s ease-out}
+ .bb02 .play .flop{animation:earFlop .64s .14s ease-out}
+ .bb02 .pressed .flop{animation:earFlop .48s ease-out}
+}
+@keyframes earIdle{0%,63%,76%,100%{transform:none}67%{transform:rotate(var(--listen))}71%{transform:rotate(var(--settle))}}
+@keyframes earSpring{32%{transform:rotate(var(--flick)) scaleY(.93)}65%{transform:rotate(var(--settle))}}
+@keyframes earListen{22%,50%{transform:rotate(var(--listen)) scaleY(1.07)}70%{transform:rotate(var(--settle))}}
+@keyframes earFlop{26%{transform:rotate(-16deg)}53%{transform:rotate(12deg)}78%{transform:rotate(-5deg)}}
