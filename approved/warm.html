@@ -54,10 +54,13 @@ html[data-mode=warm] .ink-details{display:block;position:absolute;inset:0;pointe
 }
 html[data-mode=warm] .bb03 .research>svg:first-child{width:min(970px,89vw);left:50%;translate:-50% 0}
 html[data-mode=warm] .bb03 .roster{width:min(538px,66vw);gap:8px;align-items:stretch;transform:none;padding:0;margin:0 auto 13px}
-html[data-mode=warm] .bb03 .roster .name{color:white;background:transparent;border:1px solid white;border-radius:6px;padding:4px 2px;min-height:48px;box-shadow:none;align-content:center;transition:background .25s,border-color .25s}
-html[data-mode=warm] .bb03 .roster .name.speaking{background:white;color:#164880;border-color:white}
-html[data-mode=warm] .bb03 .roster .name b{font-size:15px;letter-spacing:.02em}
-html[data-mode=warm] .bb03 .roster .name em{color:inherit;margin-top:0}
+html[data-mode=warm] .bb03 .roster .name{color:#dceafa;background:transparent;border:0;box-shadow:none;padding:0;min-height:46px;align-content:start;font-size:13px;line-height:1.35}
+html[data-mode=warm] .bb03 .roster .name b{font-size:21px;font-weight:700;color:white;letter-spacing:.045em;margin-right:7px}
+html[data-mode=warm] .bb03 .roster .name em{color:#dceafa;margin-top:2px;font-size:12px}
+@media(max-width:720px){
+ html[data-mode=warm] .bb03 .roster .name{align-content:center;font-size:12px}
+ html[data-mode=warm] .bb03 .roster .name b{font-size:19px}
+}
 html[data-mode=warm] .bb03 .quality-card{box-shadow:0 4px 16px #243e5410;border:1px solid #173f6912}
 html[data-mode=warm] .bb03 .controls{margin-inline:5%}
 html[data-mode=warm] .bb03 .controls button{color:white!important;border-color:#ffffff75;background:#ffffff0d}
