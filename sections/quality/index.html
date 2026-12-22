@@ -118,6 +118,66 @@ footer{gap:5px;text-align:center}
 @media(max-width:374px){.cover .wide{display:none}.speech{font-size:13px;padding-inline:9px}}
 @media(min-width:721px){.speech{top:0}}
 @media(max-width:720px){.pup{bottom:0}.cover .switch button{white-space:nowrap}}
+
+.cover{--gold:#ffdb55}
+.cover .stage{height:calc(var(--size) + 102px)}
+.stage:before{display:none}
+.research{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.research>svg:first-child{width:149%;height:100%;position:absolute;left:-24.5%;bottom:-4%}
+.chem,.helix{position:absolute;left:-7%;top:33%;width:16%;opacity:.8;animation:floatLab 6s ease-in-out infinite alternate}
+.chem.right{left:auto;right:-8%;top:43%;width:19%;rotate:33deg;animation-delay:-3s}
+.helix{width:10%;left:8%;top:52%;animation-duration:4s}
+@keyframes floatLab{to{transform:translateY(-12px) rotate(-7deg)}}
+.speech{font-size:15px;line-height:1.56;top:5%;border-radius:24px 24px 24px 6px;padding:11px 20px;box-shadow:0 5px 20px #22547712;text-align:left;font-weight:600;rotate:-2deg}
+.speech:after{left:25%;bottom:-10px;border:0;width:24px;height:14px;background:white;clip-path:polygon(0 0,100% 0,89% 100%)}
+.actor:nth-of-type(1) .speech{left:13%;top:6%;rotate:-4deg;border-radius:23px 23px 6px}
+.actor:nth-of-type(1) .speech:after{left:80%}
+.actor:nth-of-type(2) .speech{left:69%;top:1%}
+.actor:nth-of-type(3) .speech{left:81%;top:4%;rotate:3deg}
+.pup{pointer-events:auto;rotate:0deg;bottom:3%;left:3%;padding:0;filter:none;background:none}
+.pup:before,.kitten,.switch button:before{content:"";display:block;aspect-ratio:1;background:url(illustrations.png) 0 0/200% 200% no-repeat;filter:url(#edge)}
+.pup:before{background-image:url(cast.png);background-position:100% 100%;rotate:-8deg;transition:transform .28s}
+.talk .pup:before{transform:translateY(-5%) rotate(-6deg)}
+.kitten{position:absolute;right:-5%;bottom:3%;width:18%;z-index:4;rotate:8deg;transform:scaleX(-1);pointer-events:none}
+.talk .actor .speech{opacity:0}
+.talk .pup .speech{opacity:1;transform:none}
+.pup .speech{top:-20%;left:44%;background:#ffe690;rotate:-5deg}
+.pup .speech:after{background:#ffe690}
+.cover .ribbon{padding-bottom:0;background:var(--blue)}
+.cover .ribbon:after{display:block;content:"";height:clamp(82px,9vw,145px);margin:0 -6%;background:linear-gradient(var(--blue),#26588c 14%,#91afcc 52%,#e3edf6 82%,white)}
+.cover .switch{max-width:970px;gap:1.6%;font-weight:700}
+.cover .switch button{line-height:1.4;font-size:clamp(16px,1.45vw,21px);padding:0 0 15px;opacity:1;transition:color .2s}
+.switch button:before{width:clamp(78px,8vw,112px);background-position:100% 0;transition:transform .35s}
+.switch button[data-topic=lab]:before{background-position:0 100%}
+.switch button[data-topic=farm]:before{background-position:100% 100%}
+.cover .switch button:is([aria-pressed=true],:hover){color:var(--gold);border-color:var(--gold)}
+.switch button:is([aria-pressed=true],:hover):before{transform:translateY(-5px) rotate(-3deg)}
+#answer article{min-height:120px;padding-bottom:16px}
+.fact{font-weight:600;color:var(--gold);font-size:20px;display:flex;align-items:center;gap:10px}
+.fact strong{font:italic 57px Georgia}
+#answer a{color:#ffe696}
+@media(max-width:920px){
+.pup .speech{left:72%}.actor:nth-of-type(3) .speech{left:64%;font-size:14px}
+}
+@media(max-width:720px){
+.cover .stage{height:calc(var(--size) + 90px)}
+.stage .actor.active .speech,.stage .pup .speech{top:4%;left:50%;font-size:14px;padding:8px 15px;rotate:-2deg}
+.stage .speech:after{left:46%!important}
+.stage .pup{left:13%;width:27%;bottom:2%}
+.stage .pup .speech{left:187%;top:auto;bottom:calc(var(--size) + 21px)}
+.kitten{right:1%;width:22%;bottom:2%}
+.chem{left:1%;top:22%;width:17%}.chem.right{right:1%;top:24%;width:16%}.helix{display:none}
+.cover .switch button{font-size:clamp(13px,3.6vw,17px);gap:5px;justify-content:start;padding-bottom:10px}
+.switch button:before{width:min(23vw,100px)}
+.cover .switch{margin-top:12px}.fact{font-size:17px;justify-content:center}.fact strong{font-size:38px}
+#answer article{min-height:172px;padding-bottom:0}
+#answer p{margin-top:5px}
+}
+@media(prefers-reduced-motion:reduce){.chem,.helix{animation:none}}
+@media(min-width:721px) and (max-width:920px){
+.actor:nth-of-type(1) .speech{left:25%;font-size:14px}
+.pup .speech{font-size:13px;padding:9px 12px;left:67%;top:-9%}
+}
 </style>
 <nav><a href="../../">提案總覽</a><button data-key="cover">A　品牌海報</button><button data-key="guide">B　家長問答</button><button data-key="orbit">C　環形圖解</button></nav>
 <div class="previous" aria-label="品牌段落末端銜接示意"><div>在地食材<small>用心挑選每一份原料</small></div><div>專業研發<small>從配方到營養設計</small></div><div>品質把關<small>定期送驗，安心餵食</small></div>
@@ -129,12 +189,19 @@ footer{gap:5px;text-align:center}
 <h1>毛孩的每一餐，我們一起把關</h1>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="edge"><feComponentTransfer><feFuncA type="linear" slope="1.55" intercept="-.48"/></feComponentTransfer></filter></svg>
 <div class="stage">
-<button class="actor"><span class="pose"></span><span class="name"><b>Eric</b>營養師</span><span class="speech">我挑食材，也在意它從哪裡來。</span></button>
-<button class="actor active"><span class="pose"></span><span class="name"><b>林筱瑞</b>獸醫師</span><span class="speech">毛孩幾歲了？挑主食先看成長階段。</span></button>
-<button class="actor"><span class="pose"></span><span class="name"><b>詹哲育</b>獸醫師<em>台大獸醫系畢<br>美國執業獸醫師</em></span><span class="speech">想知道這批檢驗了什麼？一起看報告。</span></button>
-<span class="pup" role="img" aria-label="倍力狗狗吉祥物"></span></div>
+<div class="research" aria-hidden="true">
+<svg viewBox="0 0 1200 420" preserveAspectRatio="none"><path fill="#cee3f2" d="M0 421C10 184 140 78 337 128S596 30 811 73S1178 142 1200 421Z"/><path fill="#b8d9eb" opacity=".58" d="M0 420Q50 130 361 221T865 170Q1152 61 1200 420Z"/><path d="M9 347Q66 112 315 154T720 77Q1036 -10 1180 302" stroke="#fff" fill="none" stroke-width="2"/></svg>
+<svg class="chem" viewBox="0 0 160 140"><defs><g id="molecule" stroke="#689fc3" stroke-width="2" fill="none"><path d="M10 68L40 48 72 66 72 101 40 119 10 101ZM72 66L104 48 134 66M104 48V14M72 101L101 120"/><g fill="#fff"><circle cx="40" cy="48" r="6"/><circle cx="72" cy="66" r="8"/><circle cx="72" cy="101" r="5"/><circle cx="104" cy="48" r="6"/><circle cx="134" cy="66" r="9"/><circle cx="104" cy="14" r="4"/><circle cx="101" cy="120" r="7"/></g></g></defs><use href="#molecule"/></svg>
+<svg class="chem right" viewBox="0 0 160 140"><use href="#molecule"/></svg>
+<svg class="helix" viewBox="0 0 120 120" stroke="#fff" fill="none" stroke-width="3"><path d="M5 91C73 122 11 5 107 27M27 114C-3 45 121 105 86 4M12 82L34 103M23 69L46 93M47 34L74 65M60 27L86 54M73 24L91 40"/></svg>
+</div>
+<button class="actor"><span class="pose"></span><span class="name"><b>Eric</b>營養師</span><span class="speech">精心設計的天然營養配方，<br>頭好壯壯</span></button>
+<button class="actor active"><span class="pose"></span><span class="name"><b>林筱瑞</b>獸醫師</span><span class="speech">以日常診斷經驗融入研發，<br>預防勝於治療</span></button>
+<button class="actor"><span class="pose"></span><span class="name"><b>詹哲育</b>獸醫師<em>台大獸醫系畢<br>美國執業獸醫師</em></span><span class="speech">用國際標準為產品安全<br>及品質把關，最安心</span></button>
+<button class="pup" aria-label="倍力狗狗吉祥物" aria-pressed="false"><span class="speech">倍力研發~誰買誰誇</span></button>
+<span class="kitten" role="img" aria-label="倍力貓咪吉祥物"></span></div>
 <div class="controls"><button aria-label="上一位">←</button><button>暫停輪播</button><button aria-label="下一位">→</button></div>
-<div class="ribbon"><div class="controls-anchor"></div><div class="switch"><button data-topic="proof"><span>AAFCO <span class="wide">餵食</span>測試</span></button><button data-topic="lab">逐批檢驗</button><button data-topic="farm">食材溯源</button></div>
+<div class="ribbon"><div class="controls-anchor"></div><div class="switch"><button data-topic="proof"><span>通過 AAFCO <br>餵食測試</span></button><button data-topic="lab"><span>產品逐批檢驗</span></button><button data-topic="farm"><span>在地食材溯源</span></button></div>
 <div id="answer" aria-live="polite"></div></div></section>
 <section class="guide" hidden><header><div><small>倍力營養師與獸醫師的餐桌問答</small><h1>挑主食，先問這三件事</h1></div><img src="experts.png" alt="倍力專業團隊示意"></header>
 <details open name="topic"><summary><i>01</i>怎麼知道主食的營養夠不夠？</summary></details>
@@ -153,7 +220,20 @@ const choices=document.querySelectorAll('[data-topic]')
 const actors=[...document.querySelectorAll('.actor')],mobile=matchMedia('(max-width:720px)'),controls=document.querySelector('.controls')
 document.querySelector('.controls-anchor').append(controls)
 let current=1,paused=matchMedia('(prefers-reduced-motion:reduce)').matches,timer
+const pup=document.querySelector('.pup'),stage=document.querySelector('.stage')
+function dog(on){
+ stage.classList.toggle('talk',on);pup.setAttribute('aria-pressed',on)
+}
+pup.onpointerenter=e=>{if(e.pointerType==='mouse')dog(true)}
+pup.onpointerleave=e=>{if(e.pointerType==='mouse')dog(false)}
+pup.onclick=e=>{
+ const on=e.pointerType==='mouse'||!stage.classList.contains('talk')
+ if(mobile.matches)display(current)
+ dog(on)
+}
+pup.onblur=()=>dog(false)
 function display(n){
+ dog(false)
  current=(n+3)%3
  actors.forEach((a,i)=>{
  a.classList.toggle('active',i===current)
@@ -174,16 +254,11 @@ controls.children[0].onclick=()=>display(current-1)
 controls.children[1].onclick=()=>{paused=!paused;display(current)}
 controls.children[2].onclick=()=>display(current+1)
 mobile.onchange=()=>display(current);display(1)
-const drawings={
- farm:['M5 39Q9 24 34 13M13 28Q12 7 42 6Q41 33 13 28M24 39H42','M6 7H29V39H6ZM12 15H23M12 22H19M25 31L30 36L42 23','M5 24H43Q40 39 24 39T5 24M13 17Q19 15 22 19M28 17Q31 14 36 16'],
- lab:['M16 5H32M20 5V19L7 38Q6 42 12 42H36Q42 42 41 38L28 19V5M14 29H34','M14 6L25 3L32 20L21 24ZM31 15Q46 30 29 38M10 41H40M12 31H29','M9 4H31L39 12V43H9ZM17 22L22 27L32 16M17 34H31']}
-const labels={farm:['當季蔬果','生產履歷','毛孩餐碗'],lab:['逐批自檢','定期送驗','報告查詢']}
-choices.forEach(b=>b.prepend(document.querySelector('.map .'+b.dataset.topic+' svg').cloneNode(true)))
+const facts={proof:'<strong>26</strong>週犬貓餵食測試',lab:'每批自檢　＋　定期送驗',farm:'當季蔬果　·　產地可追溯'}
 choices.forEach(b=>b.onclick=()=>{
  choices.forEach(x=>x.setAttribute('aria-pressed',x===b))
  const id=b.dataset.topic,article=copyTopic(id),info=document.createElement('div'),graph=document.createElement('div')
- info.append(...article.children);graph.className='graph'
- graph.innerHTML=id==='proof'?'<strong>26</strong><span>週犬貓餵食測試<i class="ticks"></i></span>':drawings[id].map((path,i)=>'<span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="'+path+'"/></svg>'+labels[id][i]+'</span>').join('<i>→</i>')
+ info.append(...article.children);graph.className='fact';graph.innerHTML=facts[id]
  article.append(graph,info);document.querySelector('#answer').replaceChildren(article)
 })
 choices[0].click()
