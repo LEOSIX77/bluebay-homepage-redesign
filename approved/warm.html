@@ -34,6 +34,9 @@ body .bb02{--art:calc((min(100vw,590px) - 4vw)*1.254/3);max-width:670px;row-gap:
 @media(max-width:374px){
 body .bb02{--art:calc(90vw*1.254/2);padding-inline:2%;row-gap:16px}
 }
+#bb01-brand .bb01-copy .bb01-year{font-size:clamp(71px,8vw,92px);bottom:-48px;right:8px;letter-spacing:-.055em;color:rgba(31,78,140,.11)}
+#bb01-brand .bb01-reference-art svg{stroke-width:2.25}
+@media(max-width:919px){#bb01-brand .bb01-copy .bb01-year{font-size:clamp(40px,13vw,65px);bottom:-22px;right:0}}
 html[data-mode=warm] #bb01-brand{background:#FDFAF5;--bb01-gray:#FBF4E9}
 html[data-mode=warm] #bb01-brand .bb01-product-halo{background:#FBF4E9}
 html[data-mode=warm] .bb03{--gray:#FBF4E9;background:linear-gradient(#FBF4E9 8%,#FDFAF5 52%);padding-bottom:clamp(18px,2vw,32px)}
@@ -99,6 +102,17 @@ Promise.all(['02-category','01-brand','03-quality'].map(async name=>{
  if(!r.ok)throw Error(name)
  return r.text()
 })).then(parts=>{
+ const sprig=`<path d="M28 113Q35 83 58 62T92 28Q77 51 59 65T28 113" fill="#1f4e8c"/>
+ <path d="M55 64C51 40 76 21 109 13C103 19 104 31 95 43Q84 61 58 64M42 81C15 75 13 54 10 34C31 42 48 57 42 81M21 48Q34 61 42 80"/>
+ <path stroke-width="1.4" d="M66 53l2-12m8 4 11-3M30 60l-1-8m5 15-8-4M76 23q11-7 21-8M15 65q4 10 13 14M46 30l-3-10m10 11 5-13M18 126q22-18 64-12m-44 6 17-3"/>`
+ const bite=`<path d="M2 12C-1 3 11 1 21 2C33 2 39 8 35 13C30 20 6 20 2 12ZM2 12L3 21C6 30 33 28 36 20L36 11"/><path stroke-width="1.4" d="M9 19l1 4m4-3 1 5m4-4 1 3M11 9l3-1m8 3h1"/>`
+ const trail=`<path d="M5 48C103 38 197 202 344 59C201 209 99 41 5 48Z" fill="#1f4e8c" stroke-width=".8"/>
+ <path d="M201 116q40 5 72-9M445 17l6-14m4 19 12-12m-6 19 9-3"/>
+ <g transform="translate(363 36) rotate(-23)">${bite}</g><g transform="translate(409 4) rotate(15)">${bite}</g><g transform="translate(411 75) rotate(-12)">${bite}</g>
+ <g transform="translate(466 30) scale(.86)">${sprig}</g>`
+ parts[1]=parts[1].replace('aria-hidden="true">2006</span>', 'aria-hidden="true">Nature</span>')
+  .replace(/(<svg class="bb01-reference-leaf"[^>]*>).*?<[/]svg>/, '$1'+sprig+'</svg>')
+  .replace(/(<svg class="bb01-reference-flourish"[^>]*>).*?<[/]svg>/, '$1'+trail+'</svg>')
  parts[2]=parts[2].replace('<div class="controls-anchor">','<div class="controls-anchor"><div class="ink-details" aria-hidden="true">'+'<span></span>'.repeat(6)+'</div>')
  // Only the comparison page uses lighter image encodings.
  for(const index of [1,2]){
