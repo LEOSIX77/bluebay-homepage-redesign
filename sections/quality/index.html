@@ -106,9 +106,9 @@ footer{gap:5px;text-align:center}
 .stage:before{display:none}
 .research{position:absolute;inset:0;z-index:-1;pointer-events:none}
 .research>svg:first-child{width:149%;height:100%;position:absolute;left:-24.5%;bottom:-4%}
-.chem,.helix{position:absolute;aspect-ratio:3/4;background:url(science.png) left center/200% 100% no-repeat;opacity:.78;animation:floatLab 6s ease-in-out infinite alternate}
-.chem{left:-8%;top:29%;width:19%}
-.helix{right:-7%;top:24%;width:17%;background-position:right center;animation-delay:-3s}
+.chem,.helix{position:absolute;aspect-ratio:3/4;filter:brightness(0) invert(1);background:url(white-ink.png) left center/200% 100% no-repeat;opacity:.95;animation:floatLab 6s ease-in-out infinite alternate}
+.chem{left:-8%;top:41%;width:16%}
+.helix{right:-7%;top:34%;width:16%;background-position:right center;animation-delay:-3s}
 @keyframes floatLab{to{transform:translateY(-12px) rotate(-7deg)}}
 .speech{font-size:15px;line-height:1.56;top:5%;border-radius:24px 24px 24px 6px;padding:11px 20px;box-shadow:0 5px 20px #22547712;text-align:left;font-weight:600;rotate:-2deg}
 .speech:after{left:25%;bottom:-10px;border:0;width:24px;height:14px;background:white;clip-path:polygon(0 0,100% 0,89% 100%)}
@@ -135,7 +135,7 @@ footer{gap:5px;text-align:center}
 .stage .pup{left:13%;width:27%;bottom:2%}
 .stage .pup .speech{left:187%;top:auto;bottom:calc(var(--size) + 21px)}
 .kitten{right:1%;width:22%;bottom:2%}
-.chem{left:0;top:20%;width:17%}.helix{right:1%;top:19%;width:16%}
+.chem{left:0;top:32%;width:14%}.helix{right:1%;top:27%;width:14%}
 }
 @media(prefers-reduced-motion:reduce){.chem,.helix{animation:none}}
 @media(min-width:721px) and (max-width:920px){
@@ -167,7 +167,7 @@ footer{gap:5px;text-align:center}
 }
 @media(max-width:355px){.quality-card{padding:14px 12px;gap:5px 8px}.quality-card h2{font-size:16px}}
 
-.actor:nth-of-type(3) .pose{background:url(doctor.png) center bottom/contain no-repeat;filter:none;width:calc(var(--size)*.90)}
+.actor:nth-of-type(3) .pose{background:url(doctor.png) center bottom/contain no-repeat;filter:none;width:calc(var(--size)*.965)}
 @media(min-width:721px){
 .cover .stage{height:calc(var(--size) + 124px)}
 .actor .pose{transform-origin:50% 100%}
@@ -182,7 +182,7 @@ footer{gap:5px;text-align:center}
 .actor:hover .pose,.actor:focus-visible .pose{transform:scale(1.035)}
 }
 @media(max-width:720px){
-.actor:nth-of-type(3) .pose{width:calc(var(--size)*.89)}
+.actor:nth-of-type(3) .pose{width:calc(var(--size)*.96)}
 }
 
 .stage .pup{bottom:-.5%;width:23%}
@@ -207,6 +207,28 @@ footer{gap:5px;text-align:center}
 .quality-card svg{grid-row:1/4;align-self:start;width:34px;height:34px}
 .quality-card h2{font-size:16px}.quality-card p,.quality-card span{grid-column:2}
 .quality-card span:after{font-size:18px}.quality-card p{font-size:13px}
+}
+
+.stage .kitten{transform:scaleX(-1);rotate:-5deg}
+.actor .name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.roster{position:relative;display:grid;grid-template-columns:repeat(3,1fr);width:min(538px,61.41vw);margin:0 auto 0;align-items:start;transform:translateY(-19px)}
+.roster .name{position:static;translate:none;background:none;color:white;padding:0;box-shadow:none;font-size:13px;line-height:1.5}
+.roster .name b{font-size:15px}
+.roster .name em{color:#e0edf9;font-size:12px;line-height:1.35}
+.roster .name em br{display:none}
+.roster .name em{word-spacing:4px}
+@media(max-width:720px){
+.roster{transform:none;margin:0 auto;width:100%;height:47px;display:block}
+.roster .name{display:none}
+.roster .name.speaking{display:block}
+.controls-anchor{position:relative;display:flex;align-items:center;justify-content:center;padding-bottom:5px}
+.controls{position:absolute;inset:0;justify-content:space-between;padding:0 0 6px;pointer-events:none;background:none}
+.controls button{pointer-events:auto}
+.controls button:nth-child(2){font-size:0;position:absolute;right:46px;padding:8px}
+.controls button:nth-child(2):before{content:"Ⅱ";font-size:13px}
+.controls button[data-paused=true]:before{content:"▶"}
+.roster .name em br{display:block}
+.roster .name em{line-height:1.15}
 }
 </style>
 <nav><a href="../../">提案總覽</a><button data-key="cover">A　品牌海報</button><button data-key="guide">B　家長問答</button><button data-key="orbit">C　環形圖解</button></nav>
@@ -264,7 +286,12 @@ function copyTopic(id){
 }
 document.querySelectorAll('details').forEach((d,i)=>d.append(copyTopic(['proof','lab','farm'][i])))
 const actors=[...document.querySelectorAll('.actor')],mobile=matchMedia('(max-width:720px)'),controls=document.querySelector('.controls')
-document.querySelector('.controls-anchor').append(controls)
+const roster=document.createElement('div')
+roster.className='roster'
+roster.setAttribute('aria-hidden','true')
+actors.forEach(a=>roster.append(a.querySelector('.name').cloneNode(true)))
+roster.querySelector('br').before(' ')
+document.querySelector('.controls-anchor').append(roster,controls)
 let current=1,paused=matchMedia('(prefers-reduced-motion:reduce)').matches,timer
 const pup=document.querySelector('.pup'),stage=document.querySelector('.stage')
 function dog(on){
@@ -282,13 +309,13 @@ function display(n){
  dog(false)
  current=(n+3)%3
  actors.forEach((a,i)=>{
- a.classList.toggle('active',i===current)
+ a.classList.toggle('active',i===current);roster.children[i].classList.toggle('speaking',i===current)
  a.classList.toggle('backL',i===(current+2)%3)
  a.classList.toggle('backR',i===(current+1)%3)
  a.setAttribute('aria-pressed',i===current)
  })
  clearInterval(timer)
- controls.children[1].textContent=paused?'繼續輪播':'暫停輪播'
+ controls.children[1].dataset.paused=paused;controls.children[1].textContent=paused?'繼續輪播':'暫停輪播'
  if(mobile.matches&&!paused)timer=setInterval(()=>{if(!document.hidden&&!document.querySelector('.cover').hidden)display(current+1)},5200)
 }
 actors.forEach((a,i)=>{
