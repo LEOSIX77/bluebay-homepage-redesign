@@ -106,9 +106,9 @@ footer{gap:5px;text-align:center}
 .stage:before{display:none}
 .research{position:absolute;inset:0;z-index:-1;pointer-events:none}
 .research>svg:first-child{width:149%;height:100%;position:absolute;left:-24.5%;bottom:-4%}
-.chem,.helix{position:absolute;left:-7%;top:33%;width:16%;opacity:.8;animation:floatLab 6s ease-in-out infinite alternate}
-.chem.right{left:auto;right:-8%;top:43%;width:19%;rotate:33deg;animation-delay:-3s}
-.helix{width:10%;left:8%;top:52%;animation-duration:4s}
+.chem,.helix{position:absolute;aspect-ratio:3/4;background:url(science.png) left center/200% 100% no-repeat;opacity:.78;animation:floatLab 6s ease-in-out infinite alternate}
+.chem{left:-8%;top:29%;width:19%}
+.helix{right:-7%;top:24%;width:17%;background-position:right center;animation-delay:-3s}
 @keyframes floatLab{to{transform:translateY(-12px) rotate(-7deg)}}
 .speech{font-size:15px;line-height:1.56;top:5%;border-radius:24px 24px 24px 6px;padding:11px 20px;box-shadow:0 5px 20px #22547712;text-align:left;font-weight:600;rotate:-2deg}
 .speech:after{left:25%;bottom:-10px;border:0;width:24px;height:14px;background:white;clip-path:polygon(0 0,100% 0,89% 100%)}
@@ -117,10 +117,10 @@ footer{gap:5px;text-align:center}
 .actor:nth-of-type(2) .speech{left:69%;top:1%}
 .actor:nth-of-type(3) .speech{left:81%;top:4%;rotate:3deg}
 .pup{pointer-events:auto;rotate:0deg;bottom:3%;left:3%;padding:0;filter:none;background:none}
-.pup:before,.kitten{content:"";display:block;aspect-ratio:1;background:url(illustrations.png) 0 0/200% 200% no-repeat;filter:url(#edge)}
+.pup:before,.kitten{content:"";display:block;aspect-ratio:1;background:0 0/200% 200% no-repeat;filter:url(#edge)}
 .pup:before{background-image:url(cast.png);background-position:100% 100%;rotate:-8deg;transition:transform .28s}
 .talk .pup:before{transform:translateY(-5%) rotate(-6deg)}
-.kitten{position:absolute;right:-5%;bottom:3%;width:18%;z-index:4;rotate:8deg;transform:scaleX(-1);pointer-events:none}
+.kitten{position:absolute;right:-5%;bottom:3%;width:18%;z-index:4;rotate:5deg;aspect-ratio:2/3;background:url(cat.png) center/contain no-repeat;pointer-events:none}
 .talk .actor .speech{opacity:0}
 .talk .pup .speech{opacity:1;transform:none}
 .pup .speech{top:-20%;left:44%;background:#ffe690;rotate:-5deg}
@@ -135,7 +135,7 @@ footer{gap:5px;text-align:center}
 .stage .pup{left:13%;width:27%;bottom:2%}
 .stage .pup .speech{left:187%;top:auto;bottom:calc(var(--size) + 21px)}
 .kitten{right:1%;width:22%;bottom:2%}
-.chem{left:1%;top:22%;width:17%}.chem.right{right:1%;top:24%;width:16%}.helix{display:none}
+.chem{left:0;top:20%;width:17%}.helix{right:1%;top:19%;width:16%}
 }
 @media(prefers-reduced-motion:reduce){.chem,.helix{animation:none}}
 @media(min-width:721px) and (max-width:920px){
@@ -184,6 +184,30 @@ footer{gap:5px;text-align:center}
 @media(max-width:720px){
 .actor:nth-of-type(3) .pose{width:calc(var(--size)*.89)}
 }
+
+.stage .pup{bottom:-.5%;width:23%}
+.stage .kitten{bottom:-2%;width:15%}
+.cover .ribbon{padding:0 4% 30px}
+.quality-cards{max-width:972px;gap:14px}
+.quality-card{display:grid;grid-template-columns:36px 1fr;grid-template-rows:auto 1fr auto;align-items:center;gap:7px 10px;padding:15px 18px 13px;border-radius:10px}
+.quality-card svg{width:36px;height:36px;grid-row:1}
+.quality-card h2{font-size:17px;margin:0}
+.quality-card p,.quality-card span{grid-column:1/-1;margin:0}
+.quality-card p{font-size:14px;line-height:1.55;align-self:start}
+.quality-card span{font-size:13px;padding:0;border:0}
+@media(min-width:721px) and (max-width:900px){
+.quality-card{padding:12px;grid-template-columns:28px 1fr;gap:6px}
+.quality-card svg{width:28px;height:28px}.quality-card h2{font-size:15px}
+}
+@media(max-width:720px){
+.stage .pup{width:28%;bottom:-2%}.stage .kitten{width:19%;bottom:-4%}
+.stage .pup .speech{bottom:calc(var(--size) + 37px);left:182%}
+.quality-cards{gap:8px;margin-top:5px}
+.quality-card{padding:11px 15px;grid-template-columns:34px 1fr;gap:3px 10px}
+.quality-card svg{grid-row:1/4;align-self:start;width:34px;height:34px}
+.quality-card h2{font-size:16px}.quality-card p,.quality-card span{grid-column:2}
+.quality-card span:after{font-size:18px}.quality-card p{font-size:13px}
+}
 </style>
 <nav><a href="../../">提案總覽</a><button data-key="cover">A　品牌海報</button><button data-key="guide">B　家長問答</button><button data-key="orbit">C　環形圖解</button></nav>
 <div class="previous" aria-label="品牌段落末端銜接示意"><div>在地食材<small>用心挑選每一份原料</small></div><div>專業研發<small>從配方到營養設計</small></div><div>品質把關<small>定期送驗，安心餵食</small></div>
@@ -196,10 +220,11 @@ footer{gap:5px;text-align:center}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="edge"><feComponentTransfer><feFuncA type="linear" slope="1.55" intercept="-.48"/></feComponentTransfer></filter></svg>
 <div class="stage">
 <div class="research" aria-hidden="true">
-<svg viewBox="0 0 1200 420" preserveAspectRatio="none"><path fill="#cee3f2" d="M0 421C10 184 140 78 337 128S596 30 811 73S1178 142 1200 421Z"/><path fill="#b8d9eb" opacity=".58" d="M0 420Q50 130 361 221T865 170Q1152 61 1200 420Z"/><path d="M9 347Q66 112 315 154T720 77Q1036 -10 1180 302" stroke="#fff" fill="none" stroke-width="2"/></svg>
-<svg class="chem" viewBox="0 0 160 140"><defs><g id="molecule" stroke="#689fc3" stroke-width="2" fill="none"><path d="M10 68L40 48 72 66 72 101 40 119 10 101ZM72 66L104 48 134 66M104 48V14M72 101L101 120"/><g fill="#fff"><circle cx="40" cy="48" r="6"/><circle cx="72" cy="66" r="8"/><circle cx="72" cy="101" r="5"/><circle cx="104" cy="48" r="6"/><circle cx="134" cy="66" r="9"/><circle cx="104" cy="14" r="4"/><circle cx="101" cy="120" r="7"/></g></g></defs><use href="#molecule"/></svg>
-<svg class="chem right" viewBox="0 0 160 140"><use href="#molecule"/></svg>
-<svg class="helix" viewBox="0 0 120 120" stroke="#fff" fill="none" stroke-width="3"><path d="M5 91C73 122 11 5 107 27M27 114C-3 45 121 105 86 4M12 82L34 103M23 69L46 93M47 34L74 65M60 27L86 54M73 24L91 40"/></svg>
+<svg viewBox="0 0 1200 420" preserveAspectRatio="none">
+<path fill="#cee3f2" d="M0 421C25 152 180 102 346 135S620 40 843 81S1150 162 1200 421Z"/>
+<path fill="#b8d9eb" opacity=".58" d="M0 421C88 110 280 225 472 220S775 133 920 140S1160 280 1200 421Z"/>
+<path d="M6 384C80 52 292 202 473 172S730 4 949 89S1160 273 1198 389" stroke="white" stroke-width="1.8" fill="none"/></svg>
+<span class="chem"></span><span class="helix"></span>
 </div>
 <button class="actor"><span class="pose"></span><span class="name"><b>Eric</b>營養師</span><span class="speech">精心設計的天然營養配方，<br>頭好壯壯</span></button>
 <button class="actor active"><span class="pose"></span><span class="name"><b>林筱瑞</b>獸醫師</span><span class="speech">以日常診斷經驗融入研發，<br>預防勝於治療</span></button>
@@ -212,17 +237,17 @@ footer{gap:5px;text-align:center}
 <a class="quality-card" href="https://www.bluebaypetfood.com/pages/our-story">
 <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M19 35 12 55l11-4 6 9 5-15M45 35l7 20-11-4-6 9-3-10"/><circle cx="32" cy="24" r="20" fill="white"/><circle class="gold" cx="32" cy="24" r="14"/><path d="m25 24 5 5 10-11"/></svg>
 <h2>通過 AAFCO 餵食測試</h2>
-<p>倍力送測的犬糧與貓糧，皆通過依 AAFCO 規範進行的 26 週餵食測試。</p>
+<p>送測犬糧與貓糧皆通過依 AAFCO 規範進行的 26 週餵食測試。</p>
 <span>了解餵食測試</span></a>
 <a class="quality-card" href="https://qc.bluebaypetfood.com/">
 <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M11 6h25M16 6v18L5 47q-3 7 5 7h19M31 6v15M12 34h15"/><path d="M19 20h4m-4-6h7"/><circle class="gold" cx="40" cy="37" r="13"/><circle cx="40" cy="37" r="16"/><path d="m51.5 48.5 9 10M34 37l4 4 8-9"/></svg>
 <h2>產品逐批檢驗</h2>
-<p>每批成品都由倍力自主檢驗，並定期送交第三方檢驗機構。品檢報告開放查詢。</p>
+<p>每批成品自主檢驗，並定期委託第三方檢驗，報告開放查詢。</p>
 <span>查詢品檢報告</span></a>
 <a class="quality-card" href="https://blog.bluebaypetfood.com/from-source-to-table/4/">
 <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M53 25c0 15-21 34-21 34S11 40 11 25a21 21 0 1 1 42 0Z"/><path class="gold" d="M23 34Q15 17 43 14Q45 39 23 34Z"/><path d="M22 39q4-10 14-17M23 56C5 58 8 62 32 62s27-4 9-6"/></svg>
 <h2>在地食材溯源</h2>
-<p>選用台灣當季有機蔬果，從產地直送。透過生產履歷，可以追溯食材的來源。</p>
+<p>台灣當季有機蔬果從產地直送，透過生產履歷追溯來源。</p>
 <span>認識食材來源</span></a>
 </div></div></section>
 <section class="guide" hidden><header><div><small>倍力營養師與獸醫師的餐桌問答</small><h1>挑主食，先問這三件事</h1></div><img src="experts.png" alt="倍力專業團隊示意"></header>
