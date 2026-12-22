@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>倍力｜首頁暖灰配色比較</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#193b66;background:white;font:14px system-ui,sans-serif;display:flex;flex-direction:column;height:100dvh}
+header,div,button{display:flex;align-items:center;gap:12px}header{padding:10px 3%;justify-content:space-between;border-bottom:1px solid #dedede}
+a{color:inherit;text-decoration:none}button{border:1px solid transparent;background:white;border-radius:7px;font:inherit;color:inherit;cursor:pointer;padding:7px 13px;gap:6px}
+button[aria-pressed=true]{background:#173f72;color:white}i{width:16px;height:16px;border-radius:50%;border:1px solid #0002;background:var(--c)}
+iframe{width:100%;flex:1;min-height:0;border:none}
+small{font-size:13px} @media(max-width:800px){small,strong{display:none}header,div{gap:3px}button{padding:7px 8px}i{width:12px;height:12px}}
+</style>
+<header><a href="./">← 定稿區塊</a><strong>品牌理念　／　專業團隊　／　商品分類</strong>
+<div><button data-mode="warm"><i style="--c:#FDFAF5"></i><i style="--c:#FBF4E9"></i>暖灰<small>#FDFAF5 · #FBF4E9</small></button><button data-mode="original">原灰底</button></div></header>
+<iframe title="倍力首頁整體模擬" srcdoc="<p style='text-align:center;color:#164880'>正在載入三段定稿…</p>"></iframe>
+<script>
+const frame=document.querySelector('iframe'),buttons=document.querySelectorAll('button')
+function apply(){
+ const mode=location.hash==='#original'?'original':'warm'
+ buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode))
+ try{frame.contentDocument.documentElement.dataset.mode=mode}catch{}
+}
+buttons.forEach(b=>b.onclick=()=>location.hash=b.dataset.mode)
+window.onhashchange=apply
+apply()
+const styles=`
+body{margin:0}
+html[data-mode=warm] #bb01-brand{background:#FDFAF5;--bb01-gray:#FBF4E9}
+html[data-mode=warm] #bb01-brand .bb01-product-halo{background:#FBF4E9}
+html[data-mode=warm] .bb03{--gray:#FBF4E9;background:linear-gradient(#FBF4E9 8%,#FDFAF5 58%,white 85%)}
+html[data-mode=warm] .bb03 .cover .ribbon{background:linear-gradient(var(--blue) 0 32%,#4b78a1 50%,#e4e9ea 77%,#FDFAF5 96%)}
+html[data-mode=warm] body{background:#FDFAF5}
+html[data-mode=warm] .bb02{background:#FDFAF5}
+`
+Promise.all(['01-brand','03-quality','02-category'].map(async name=>{
+ const r=await fetch(name+'.html',{cache:'no-store'})
+ if(!r.ok)throw Error(name)
+ return r.text()
+})).then(parts=>{
+ frame.onload=apply
+ frame.srcdoc='<!doctype html><html lang="zh-Hant" data-mode="'+(location.hash==='#original'?'original':'warm')+'"><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+styles+'</style><body>'+parts.join('\n')+'</body></html>'
+}).catch(()=>frame.srcdoc='無法載入定稿，請重新整理。')
+</script></html>
