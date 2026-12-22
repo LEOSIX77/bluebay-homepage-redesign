@@ -31,21 +31,33 @@ html[data-mode=warm] .bb03 .cover .ribbon{width:100%;margin:-45px auto 0;padding
 html[data-mode=warm] .bb03 .ribbon::before{content:none}
 html[data-mode=warm] .bb03 .quality-cards::before{content:"";position:absolute;inset:50% -100vw -12px;background:#FDFAF5;z-index:-1}
 html[data-mode=warm] .bb03 .controls-anchor{position:relative}
-html[data-mode=warm] .bb03 .controls-anchor::before,
-html[data-mode=warm] .bb03 .controls-anchor::after{content:"";position:absolute;pointer-events:none;width:clamp(95px,calc(66vw - 649px),196px);aspect-ratio:3/4;top:46px;translate:-50% -50%;background:url(quality-ink.png) left center/200% 100% no-repeat;filter:brightness(0) invert(1);opacity:.24;left:calc(50% - min(42vw,610px));rotate:-9deg}
-html[data-mode=warm] .bb03 .controls-anchor::after{left:calc(50% + min(42vw,610px));background-position:right center;rotate:8deg}
-@media(max-width:1130px){
- html[data-mode=warm] .bb03 .controls-anchor::before,html[data-mode=warm] .bb03 .controls-anchor::after{top:29px;width:84px}
+.ink-details{display:none}
+@media(min-width:721px){
+html[data-mode=warm] .ink-details{display:block;position:absolute;inset:0;pointer-events:none;opacity:.26;filter:brightness(0) invert(1)}
+.ink-details span{position:absolute;top:var(--y);width:var(--size);aspect-ratio:1;background:url(ink-details.png) var(--cell)/300% 200% no-repeat;translate:-50% -50%;rotate:var(--angle)}
+.ink-details span:nth-child(-n+3){left:calc(50% - var(--d))}
+.ink-details span:nth-child(n+4){left:calc(50% + var(--d))}
+.ink-details span:nth-child(1){--cell:0 0;--size:70px;--d:min(44vw,720px);--y:53px;--angle:-11deg}
+.ink-details span:nth-child(2){--cell:50% 0;--size:44px;--d:min(37vw,565px);--y:15px;--angle:11deg}
+.ink-details span:nth-child(3){--cell:100% 0;--size:47px;--d:min(27vw,430px);--y:22px;--angle:-12deg}
+.ink-details span:nth-child(4){--cell:0 100%;--size:73px;--d:min(43vw,715px);--y:29px;--angle:-13deg}
+.ink-details span:nth-child(5){--cell:50% 100%;--size:54px;--d:min(36vw,568px);--y:18px;--angle:12deg}
+.ink-details span:nth-child(6){--cell:100% 100%;--size:46px;--d:min(27vw,430px);--y:21px;--angle:-19deg}
 }
-@media(max-width:720px){
- html[data-mode=warm] .bb03 .controls-anchor::before,html[data-mode=warm] .bb03 .controls-anchor::after{display:none}
+@media(min-width:1220px){
+.ink-details span:nth-child(5){--d:min(39vw,576px);--y:76px}
+}
+@media(max-width:1160px){
+.ink-details span:nth-child(3),.ink-details span:nth-child(6){display:none}
+.ink-details span:nth-child(1){--y:24px;--size:56px}
+.ink-details span:nth-child(4){--y:24px;--size:54px;--d:44vw}
 }
 html[data-mode=warm] .bb03 .research>svg:first-child{width:min(970px,89vw);left:50%;translate:-50% 0}
-html[data-mode=warm] .bb03 .roster{width:min(560px,66vw);gap:12px;align-items:stretch;transform:none;padding:0;margin:0 auto 16px}
-html[data-mode=warm] .bb03 .roster .name{color:white;background:#ffffff13;border:1px solid #ffffff35;border-radius:8px;padding:8px 4px;min-height:60px;box-shadow:0 3px 9px #0c28452b;align-content:center;transition:background .25s,border-color .25s}
-html[data-mode=warm] .bb03 .roster .name.speaking{background:#ffffff24;border-color:#edcd86}
-html[data-mode=warm] .bb03 .roster .name b{font-size:16px;letter-spacing:.04em}
-html[data-mode=warm] .bb03 .roster .name em{color:#e5edf6;margin-top:2px}
+html[data-mode=warm] .bb03 .roster{width:min(538px,66vw);gap:8px;align-items:stretch;transform:none;padding:0;margin:0 auto 13px}
+html[data-mode=warm] .bb03 .roster .name{color:white;background:transparent;border:1px solid white;border-radius:6px;padding:4px 2px;min-height:48px;box-shadow:none;align-content:center;transition:background .25s,border-color .25s}
+html[data-mode=warm] .bb03 .roster .name.speaking{background:white;color:#164880;border-color:white}
+html[data-mode=warm] .bb03 .roster .name b{font-size:15px;letter-spacing:.02em}
+html[data-mode=warm] .bb03 .roster .name em{color:inherit;margin-top:0}
 html[data-mode=warm] .bb03 .quality-card{box-shadow:0 4px 16px #243e5410;border:1px solid #173f6912}
 html[data-mode=warm] .bb03 .controls{margin-inline:5%}
 html[data-mode=warm] .bb03 .controls button{color:white!important;border-color:#ffffff75;background:#ffffff0d}
@@ -58,8 +70,8 @@ html[data-mode=warm] .bb03 .controls button{color:white!important;border-color:#
  html[data-mode=warm] .bb03 .quality-card:first-child::before{content:"";position:absolute;inset:-100vh -100vw 50%;background:var(--blue);z-index:-1}
  html[data-mode=warm] .bb03 .quality-card{padding:11px 10px;column-gap:7px}
  html[data-mode=warm] .bb03 .roster{margin:0 auto}
- html[data-mode=warm] .bb03 .roster{width:min(46vw,220px);height:68px;transform:none;padding:0}
- html[data-mode=warm] .bb03 .roster .name{height:68px;padding:4px}
+ html[data-mode=warm] .bb03 .roster{width:min(46vw,220px);height:58px;transform:none;padding:0}
+ html[data-mode=warm] .bb03 .roster .name{height:58px;padding:2px}
  html[data-mode=warm] .bb03 .controls-anchor{padding-bottom:2px}
  html[data-mode=warm] .bb03 .controls{padding:0;margin-inline:0}
  html[data-mode=warm] .bb03 .controls button{padding:9px}
@@ -74,6 +86,7 @@ Promise.all(['01-brand','03-quality','02-category'].map(async name=>{
  if(!r.ok)throw Error(name)
  return r.text()
 })).then(parts=>{
+ parts[1]=parts[1].replace('<div class="controls-anchor">','<div class="controls-anchor"><div class="ink-details" aria-hidden="true">'+'<span></span>'.repeat(6)+'</div>')
  frame.onload=apply
  frame.srcdoc='<!doctype html><html lang="zh-Hant" data-mode="'+(location.hash==='#original'?'original':'warm')+'"><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+styles+'</style><body>'+parts.join('\n')+'</body></html>'
 }).catch(()=>frame.srcdoc='無法載入定稿，請重新整理。')
