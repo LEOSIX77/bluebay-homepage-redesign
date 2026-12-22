@@ -69,6 +69,55 @@ details{padding:16px 0}details article{font-size:14px;padding:10px 12px 0 32px}
 .map article{padding:12px 6px;border-radius:18px 4px;align-self:stretch}.map h2{font-size:16px}.map p,.map .link{font-size:13px}.icon{height:32px;width:32px}
 footer{gap:5px;text-align:center}
 }
+
+.cover h1,.cover .switch{font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;font-weight:800}
+.cover h1{letter-spacing:.015em;font-size:clamp(30px,3.1vw,44px);margin:7px 0}
+.cover .stage{width:min(780px,89vw);margin:0 auto;height:clamp(350px,41vw,410px);--size:clamp(265px,34vw,348px)}
+.stage:before{top:23%;height:130%}
+.actor{position:absolute;bottom:0;left:var(--x);width:30%;height:100%;padding:0;transform:translateX(-50%);outline-offset:-3px}
+.pose,.pup{display:block;position:absolute;bottom:0;left:50%;width:var(--size);aspect-ratio:1;background:url(cast.png) var(--pos)/200% 200% no-repeat;translate:-50% 0;pointer-events:none;filter:url(#edge);transition:transform .4s}
+.actor:nth-of-type(1){--x:22%;--pos:0 0}
+.actor:nth-of-type(2){--x:50%;--pos:100% 0;z-index:2}
+.actor:nth-of-type(3){--x:78%;--pos:0 100%}
+.actor:nth-of-type(2) .pose{width:calc(var(--size)*1.05)}
+.pup{--pos:100% 100%;width:22%;left:4%;bottom:1%;z-index:4;rotate:-8deg}
+.name{position:absolute;left:50%;bottom:16%;translate:-50% 0;background:#fffffff5;border-radius:5px;padding:5px 12px;color:#193f6a;font-size:13px;line-height:1.5;white-space:nowrap;box-shadow:0 3px 12px #163f6a21}
+.name b{font-size:15px;margin-right:6px}.name em{font:normal 12px/1.4 system-ui;display:block}
+.speech{position:absolute;top:2%;left:50%;translate:-50% 0;white-space:nowrap;opacity:0;transform:translateY(9px);transition:.25s;background:white;border-radius:20px;padding:10px 18px;font-size:15px;color:#164880;box-shadow:0 5px 17px #24415a12;pointer-events:none}
+.speech:after{content:'';position:absolute;bottom:-8px;left:46%;border:9px solid transparent;border-top-color:white;border-bottom:0}
+.actor.active{z-index:3}.active .speech{opacity:1;transform:none}.active .pose{transform:translateY(-5px)}
+.controls{display:none}
+.cover .switch{gap:0;max-width:860px;margin:auto;font-size:19px}
+.switch button{width:33.33%;display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 0 14px;border-bottom-color:#ffffff30}
+.switch .icon{color:#a8e6dd;flex-shrink:0}.switch .tint{fill:#4181a3}
+.switch button[aria-pressed=true]{border-bottom-color:#9ee6d9}
+#answer article{max-width:880px;margin:auto;gap:36px;padding:23px 0 5px;text-align:left}
+#answer p{font-size:15px;max-width:370px;margin:0 0 6px}#answer a{color:#bde9ec}
+.graph{display:flex;align-items:center;justify-content:center;color:#fff;gap:12px;flex-shrink:0}
+.graph strong{font:italic 57px Georgia;color:#abeee1;line-height:1}
+.graph span{font-size:14px;display:grid;text-align:center;gap:5px}.graph svg{width:37px;height:37px;margin:auto;color:#adeadd}
+.graph i{font-style:normal;color:#8ad3d2}.ticks{width:106px;height:14px;background:repeating-linear-gradient(90deg,#9be0d7 0 2px,transparent 2px 4px)}
+@media(max-width:720px){
+.cover h1{font-size:clamp(20px,6vw,32px)}
+.cover .stage{width:100%;height:clamp(305px,83vw,395px);--size:clamp(240px,66vw,326px)}
+.actor,.actor:nth-of-type(2){left:50%;width:48%;transition:left .5s ease,opacity .4s}
+.actor .pose,.actor:nth-of-type(2) .pose{width:var(--size);transform-origin:50% 95%;transition:transform .5s}
+.actor.backL,.actor.backR{width:24%;z-index:1;opacity:.76}
+.actor.backL{left:15%}.actor.backR{left:85%}
+.actor:not(.active) .pose{transform:scale(.73)}
+.actor:not(.active) .name{display:none}
+.name{bottom:12%;font-size:12px}.name b{font-size:14px}
+.pup{width:27%;left:13%;bottom:3%}
+.speech{font-size:14px;top:1%;padding:9px 13px}
+.controls{display:flex;align-items:center;justify-content:center;gap:4px;position:relative;background:var(--blue);color:white;padding-bottom:8px}
+.controls button{font-size:13px;line-height:1;padding:10px 13px;border:1px solid #ffffff4d;border-radius:24px}
+.cover .switch{font-size:clamp(13px,3.6vw,17px)}.switch button{flex-direction:column;gap:3px}.switch .icon{width:33px;height:33px}
+#answer article{text-align:center;padding-top:17px}#answer p{margin:12px auto 6px;font-size:14px}.graph strong{font-size:43px}.graph svg{height:29px}
+}
+@media(prefers-reduced-motion:reduce){.cover *{transition:none!important}}
+@media(max-width:374px){.cover .wide{display:none}.speech{font-size:13px;padding-inline:9px}}
+@media(min-width:721px){.speech{top:0}}
+@media(max-width:720px){.pup{bottom:0}.cover .switch button{white-space:nowrap}}
 </style>
 <nav><a href="../../">提案總覽</a><button data-key="cover">A　品牌海報</button><button data-key="guide">B　家長問答</button><button data-key="orbit">C　環形圖解</button></nav>
 <div class="previous" aria-label="品牌段落末端銜接示意"><div>在地食材<small>用心挑選每一份原料</small></div><div>專業研發<small>從配方到營養設計</small></div><div>品質把關<small>定期送驗，安心餵食</small></div>
@@ -77,9 +126,15 @@ footer{gap:5px;text-align:center}
 <main>
 <section class="cover">
 <small>倍力營養師 × 獸醫師團隊</small>
-<h1>毛孩的每一餐　我們一起把關</h1>
-<div class="stage"><img src="experts.png" width="1536" height="1024" alt="倍力營養師與獸醫師團隊示意"></div>
-<div class="ribbon"><div class="switch"><button data-topic="proof">AAFCO 測試</button><button data-topic="lab">逐批檢驗</button><button data-topic="farm">食材溯源</button></div>
+<h1>毛孩的每一餐，我們一起把關</h1>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="edge"><feComponentTransfer><feFuncA type="linear" slope="1.55" intercept="-.48"/></feComponentTransfer></filter></svg>
+<div class="stage">
+<button class="actor"><span class="pose"></span><span class="name"><b>Eric</b>營養師</span><span class="speech">我挑食材，也在意它從哪裡來。</span></button>
+<button class="actor active"><span class="pose"></span><span class="name"><b>林筱瑞</b>獸醫師</span><span class="speech">毛孩幾歲了？挑主食先看成長階段。</span></button>
+<button class="actor"><span class="pose"></span><span class="name"><b>詹哲育</b>獸醫師<em>台大獸醫系畢<br>美國執業獸醫師</em></span><span class="speech">想知道這批檢驗了什麼？一起看報告。</span></button>
+<span class="pup" role="img" aria-label="倍力狗狗吉祥物"></span></div>
+<div class="controls"><button aria-label="上一位">←</button><button>暫停輪播</button><button aria-label="下一位">→</button></div>
+<div class="ribbon"><div class="controls-anchor"></div><div class="switch"><button data-topic="proof"><span>AAFCO <span class="wide">餵食</span>測試</span></button><button data-topic="lab">逐批檢驗</button><button data-topic="farm">食材溯源</button></div>
 <div id="answer" aria-live="polite"></div></div></section>
 <section class="guide" hidden><header><div><small>倍力營養師與獸醫師的餐桌問答</small><h1>挑主食，先問這三件事</h1></div><img src="experts.png" alt="倍力專業團隊示意"></header>
 <details open name="topic"><summary><i>01</i>怎麼知道主食的營養夠不夠？</summary></details>
@@ -87,7 +142,7 @@ footer{gap:5px;text-align:center}
 <details name="topic"><summary><i>03</i>碗裡的蔬果從哪裡來？</summary></details></section>
 <section class="orbit" hidden><small>倍力營養師與獸醫師共同研發</small><h1>一碗主食，三道把關</h1>
 <div class="map"><article class="farm"><svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><circle class="tint" cx="31" cy="17" r="12"/><path d="M7 40Q14 24 32 14M15 29Q11 8 42 6Q41 34 15 29ZM10 34Q1 29 5 15Q12 17 15 22M20 39H42M26 34H38"/></svg><h2>食材可溯源</h2><p>嚴選台灣當季有機蔬果，透過生產履歷追溯食材產地。</p><a class="link" href="https://blog.bluebaypetfood.com/from-source-to-table/4/">看食材從哪裡來</a></article><article class="proof"><svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><path class="tint" d="M9 28H40Q37 41 24 41T9 28"/><path d="M5 25H43Q40 41 24 41T5 25ZM10 24Q10 16 17 16M31 16Q39 16 39 24M15 10L24 5L33 10Q33 19 24 23Q15 19 15 10ZM20 13L23 16L28 11"/></svg><h2>AAFCO 犬貓營養標準</h2><p>倍力送測的犬糧與貓糧皆通過依 AAFCO 規範進行的 <span style="white-space:nowrap">26 週餵食測試。</span></p><a class="link" href="https://www.bluebaypetfood.com/pages/our-story">了解餵食測試</a></article><article class="lab"><svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><path class="tint" d="M13 29H35L40 38L36 41H10Z"/><path d="M17 6H31M20 6V18L7 36Q5 42 12 42H36Q43 42 41 36L28 18V6M14 27Q19 24 24 27T34 27M18 35H19M27 32H28M33 8L37 12L44 4"/></svg><h2>每批成品自主檢驗</h2><p>除了逐批自檢，也定期委託第三方檢驗，品檢報告開放查詢。</p><a class="link" href="https://qc.bluebaypetfood.com/">查詢品檢報告</a></article><img src="experts.png" alt="倍力專業團隊示意"></div></section>
-</main><footer>提案示意・團隊人物依原照重新生成，尚待本人核對<a href="../../">返回提案總覽</a></footer>
+</main><footer>提案示意・人物與吉祥物依原圖重製，對話為擬稿，待團隊確認<a href="../../">返回提案總覽</a></footer>
 <script>
 function copyTopic(id){
  const a=document.querySelector('.map .'+id).cloneNode(true);
@@ -95,9 +150,41 @@ function copyTopic(id){
 }
 document.querySelectorAll('details').forEach((d,i)=>d.append(copyTopic(['proof','lab','farm'][i])))
 const choices=document.querySelectorAll('[data-topic]')
+const actors=[...document.querySelectorAll('.actor')],mobile=matchMedia('(max-width:720px)'),controls=document.querySelector('.controls')
+document.querySelector('.controls-anchor').append(controls)
+let current=1,paused=matchMedia('(prefers-reduced-motion:reduce)').matches,timer
+function display(n){
+ current=(n+3)%3
+ actors.forEach((a,i)=>{
+ a.classList.toggle('active',i===current)
+ a.classList.toggle('backL',i===(current+2)%3)
+ a.classList.toggle('backR',i===(current+1)%3)
+ a.setAttribute('aria-pressed',i===current)
+ })
+ clearInterval(timer)
+ controls.children[1].textContent=paused?'繼續輪播':'暫停輪播'
+ if(mobile.matches&&!paused)timer=setInterval(()=>{if(!document.hidden&&!document.querySelector('.cover').hidden)display(current+1)},5200)
+}
+actors.forEach((a,i)=>{
+ a.onpointerenter=e=>{if(!mobile.matches&&e.pointerType==='mouse')display(i)}
+ a.onfocus=()=>{if(!mobile.matches)display(i)}
+ a.onclick=()=>display(i)
+})
+controls.children[0].onclick=()=>display(current-1)
+controls.children[1].onclick=()=>{paused=!paused;display(current)}
+controls.children[2].onclick=()=>display(current+1)
+mobile.onchange=()=>display(current);display(1)
+const drawings={
+ farm:['M5 39Q9 24 34 13M13 28Q12 7 42 6Q41 33 13 28M24 39H42','M6 7H29V39H6ZM12 15H23M12 22H19M25 31L30 36L42 23','M5 24H43Q40 39 24 39T5 24M13 17Q19 15 22 19M28 17Q31 14 36 16'],
+ lab:['M16 5H32M20 5V19L7 38Q6 42 12 42H36Q42 42 41 38L28 19V5M14 29H34','M14 6L25 3L32 20L21 24ZM31 15Q46 30 29 38M10 41H40M12 31H29','M9 4H31L39 12V43H9ZM17 22L22 27L32 16M17 34H31']}
+const labels={farm:['當季蔬果','生產履歷','毛孩餐碗'],lab:['逐批自檢','定期送驗','報告查詢']}
+choices.forEach(b=>b.prepend(document.querySelector('.map .'+b.dataset.topic+' svg').cloneNode(true)))
 choices.forEach(b=>b.onclick=()=>{
  choices.forEach(x=>x.setAttribute('aria-pressed',x===b))
- document.querySelector('#answer').replaceChildren(copyTopic(b.dataset.topic))
+ const id=b.dataset.topic,article=copyTopic(id),info=document.createElement('div'),graph=document.createElement('div')
+ info.append(...article.children);graph.className='graph'
+ graph.innerHTML=id==='proof'?'<strong>26</strong><span>週犬貓餵食測試<i class="ticks"></i></span>':drawings[id].map((path,i)=>'<span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="'+path+'"/></svg>'+labels[id][i]+'</span>').join('<i>→</i>')
+ article.append(graph,info);document.querySelector('#answer').replaceChildren(article)
 })
 choices[0].click()
 const buttons=[...document.querySelectorAll('[data-key]')]
