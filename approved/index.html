@@ -1,28 +1,27 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>倍力｜首頁定稿區塊</title>
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>倍力｜首頁定案與程式碼</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#193b66;font:16px/1.65 system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:36px 5%}a{color:#20568e}h1,h2,p{margin:8px 0}h1{font-size:32px}h2{font-size:22px}p,small{color:#50637a}article{margin:24px 0;background:white;border:1px solid #dae1eb;border-radius:16px;padding:clamp(14px,3vw,30px)}.actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:16px 0}button,select{background:white;color:#1f4e8c;border:1px solid #bdccdd;border-radius:8px;padding:10px 15px;font:inherit;cursor:pointer}button.primary{background:#1f4e8c;color:white}button:hover{box-shadow:0 0 0 2px #cddaea}textarea{width:100%;padding:16px;background:#f7f9fc;line-height:1.6;min-height:320px;resize:vertical;border:1px solid #ccd7e6;border-radius:8px;font-size:14px}iframe{display:block;width:100%;height:680px;border:0;margin:auto;background:white}iframe.phone{max-width:390px;height:760px}summary{cursor:pointer;padding:12px 0;font-weight:600}output{color:#146452}nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}details{border-top:1px solid #dce4ed;margin-top:14px}
-#bb02 iframe{height:clamp(290px,50vw,490px)}#bb02 iframe.phone{height:455px}@media(max-width:480px){#bb02 iframe{height:530px}}nav{flex-wrap:wrap;gap:10px}#bb03 iframe{height:840px}</style><main><nav><a href="../">返回提案總覽</a><a href="#bb01">BB01 品牌理念</a><a href="#bb02">BB02 分類選單</a><a href="#bb03">BB03 專業團隊</a><small>BLUE BAY　／　SHOPLINE</small></nav><h1>首頁定稿區塊</h1><p><a href="warm.html">查看首頁整體模擬・暖灰與原灰底比較 →</a></p><p>每段可單獨複製，貼到 SHOPLINE 的自訂 HTML 區塊。已貼上的內容需重新複製才會更新。</p><div id="blocks"></div>
+*{box-sizing:border-box}body{margin:0;background:#fdfaf5;color:#193b66;font:16px/1.65 system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:36px 5%}a{color:#20568e}h1,h2,p{margin:8px 0}h1{font-size:32px}h2{font-size:22px}p,small{color:#50637a}article{margin:24px 0;background:white;border:1px solid #dae1eb;border-radius:16px;padding:clamp(14px,3vw,30px)}.actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:16px 0}button,select{background:white;color:#1f4e8c;border:1px solid #bdccdd;border-radius:8px;padding:10px 15px;font:inherit;cursor:pointer}button.primary{background:#1f4e8c;color:white}button:hover{box-shadow:0 0 0 2px #cddaea}textarea{width:100%;padding:16px;background:#f7f9fc;line-height:1.6;min-height:320px;resize:vertical;border:1px solid #ccd7e6;border-radius:8px;font-size:14px}iframe{display:block;width:100%;height:680px;border:0;margin:auto;background:white}iframe.phone{max-width:390px;height:760px}summary{cursor:pointer;padding:12px 0;font-weight:600}output{color:#146452}nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}details{border-top:1px solid #dce4ed;margin-top:14px}
+#bb02 iframe{height:clamp(290px,50vw,490px)}#bb02 iframe.phone{height:455px}@media(max-width:480px){#bb02 iframe{height:530px}}nav{flex-wrap:wrap;gap:10px}#bb03 iframe{height:840px}</style><main><nav><a href="../">返回提案總覽</a><a href="#bb02">BB02 分類選單</a><a href="#bb01">BB01 品牌理念</a><a href="#bb03">BB03 專業團隊</a><small>BLUE BAY　／　SHOPLINE</small></nav><h1>首頁定案與程式碼</h1><p><a href="warm.html">查看整頁試排 →</a>　暖灰配色、手寫 Nature 與排版微調僅供比較，尚未併入下方定案。</p><p>請從大 Banner 下方依序放入 BB02、BB01、BB03。每段可單獨複製，貼到 SHOPLINE 的自訂 HTML 區塊。已貼上的內容需重新複製才會更新。</p><div id="blocks"></div>
 <template id="card"><article><small class="meta"></small><h2></h2><p class="note"></p>
 <div class="actions"><button class="primary copy">複製整段程式碼</button><button class="save">下載 HTML</button><a class="edit" target="_blank" rel="noopener">在 GitHub 編輯定稿</a></div><output role="status"></output>
 <details><summary>查看與修改程式碼</summary><p>試改只在這個分頁有效。複製與下載會使用目前內容。要永久保存，請在 GitHub 編輯定稿並提交。</p><div class="actions"><button class="refresh">套用至預覽</button><button class="reset">還原定稿</button></div><textarea spellcheck="false" aria-label="區塊原始碼"></textarea></details>
 <div class="actions"><strong>區塊預覽</strong><select aria-label="預覽寬度"><option>自適應</option><option>手機 390px</option></select><a class="full" target="_blank" rel="noopener">另開定稿預覽</a></div>
 <iframe sandbox="allow-scripts" title="區塊預覽"></iframe></article></template>
 <script>
-const catalog=[{file:'01-brand.html',meta:'BB01　／　大 Banner 下方　／　方案 04',title:'品牌理念與主打商品',note:'桌機懸浮環繞，手機向下滑動組裝。商品圖沿用提案去背素材，正式上架前請核對包裝細字。'},
-{file:'02-category.html',meta:'BB02　／　首頁商品分類',title:'六分類互動選單',note:'桌機六欄，手機三欄或兩欄。搜尋 crate-name 修改箱面名稱，修改同一區的 href 即可更換連結。圖片由 GitHub Pages 提供。'},
+const catalog=[{file:'02-category.html',meta:'BB02　／　大 Banner 下方',title:'六分類互動選單',note:'桌機六欄，手機三欄或兩欄。搜尋 crate-name 修改箱面名稱，修改同一區的 href 即可更換連結。圖片由 GitHub Pages 提供。'},
+{file:'01-brand.html',meta:'BB01　／　分類選單下方　／　方案 04',title:'品牌理念與主打商品',note:'桌機懸浮環繞，手機向下滑動組裝。商品圖沿用提案去背素材，正式上架前請核對包裝細字。'},
 {file:'03-quality.html',meta:'BB03　／　品牌理念下方',title:'專業團隊與品質把關',note:'整段貼在 BB01 下方。桌機滑入人物顯示台詞，手機自動輪播。搜尋 speech 修改對話，搜尋 href 修改卡片連結。人物與台詞請於上線前確認。'}];
 for(const block of catalog){
  const card=document.querySelector('#card').content.cloneNode(true).firstElementChild;
  card.id='bb'+block.file.slice(0,2);
  document.querySelector('#blocks').append(card);
- if(location.hash==='#'+card.id)card.scrollIntoView();
- const get=q=>card.querySelector(q),status=get('output'),area=get('textarea'),frame=get('iframe');
+ const get=q=>card.querySelector(q),status=get('output'),area=get('textarea'),frame=get('iframe');frame.title=block.title;
  for(const [q,v] of [['h2',block.title],['.meta',block.meta],['.note',block.note]])get(q).textContent=v;
  get('.edit').href='https://github.com/LEOSIX77/bluebay-homepage-redesign/edit/main/approved/'+block.file;
  get('.full').href='preview.html?file='+block.file;
  card.querySelectorAll('button').forEach(b=>b.disabled=true);
  fetch(block.file,{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.text()}).then(source=>{
- const render=()=>frame.srcdoc='<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;padding-bottom:35vh}nav{flex-wrap:wrap;gap:10px}#bb03 iframe{height:840px}</style>'+area.value;
+ const render=()=>frame.srcdoc='<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;padding-bottom:35vh}</style>'+area.value;
  area.value=source;render();
  card.querySelectorAll('button').forEach(b=>b.disabled=false);
  get('select').onchange=e=>frame.classList.toggle('phone',!!e.target.selectedIndex);
@@ -33,4 +32,5 @@ for(const block of catalog){
  get('.save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([area.value],{type:'text/html;charset=utf-8'}));a.download=block.file;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
  }).catch(()=>status.textContent='讀取失敗，請重新整理或開啟 GitHub 檔案');
 }
+document.getElementById(location.hash.slice(1))?.scrollIntoView();
 </script></main></html>

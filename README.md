@@ -3,7 +3,9 @@
 首頁不同段落的 HTML 視覺與動態提案。
 
 - [公開提案入口](https://leosix77.github.io/bluebay-homepage-redesign/)
-- [品牌理念與主打商品：三案比較](https://leosix77.github.io/bluebay-homepage-redesign/sections/brand-story/)
+- [整頁試排](approved/warm.html) 僅供比較，暖灰與手寫 Nature 等調整尚未併入定案。
+- [定案與程式碼](approved/) 依首頁位置排列，固定編號不變。大 Banner 下方依序為 BB02 分類、BB01 品牌方案 04、BB03 專業團隊。
+- [品牌理念與主打商品：早期三案比較](https://leosix77.github.io/bluebay-homepage-redesign/sections/brand-story/)
 
 ## 目錄
 
