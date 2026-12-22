@@ -167,12 +167,12 @@ footer{gap:5px;text-align:center}
 }
 @media(max-width:355px){.quality-card{padding:14px 12px;gap:5px 8px}.quality-card h2{font-size:16px}}
 
-.actor:nth-of-type(3) .pose{background:url(doctor.png) center bottom/contain no-repeat;filter:none;width:calc(var(--size)*.965)}
+.actor:nth-of-type(3) .pose{background:url(doctor.png) center bottom/contain no-repeat;filter:none;width:calc(var(--size)*.8685);bottom:calc(var(--size)*.075)}
 @media(min-width:721px){
 .cover .stage{height:calc(var(--size) + 124px)}
 .actor .pose{transform-origin:50% 100%}
-.actor:nth-of-type(2) .pose{width:calc(var(--size)*1.07)}
-.actor:nth-of-type(1) .pose{width:calc(var(--size)*.98)}
+.actor:nth-of-type(2) .pose{width:calc(var(--size)*1.105);bottom:calc(var(--size)*-.033)}
+.actor:nth-of-type(1) .pose{width:calc(var(--size)*1.115);bottom:calc(var(--size)*-.123)}
 .actor.active .pose{transform:none}
 .actor:nth-of-type(2){z-index:4}
 .stage .pup{left:7%;z-index:5}
@@ -182,7 +182,7 @@ footer{gap:5px;text-align:center}
 .actor:hover .pose,.actor:focus-visible .pose{transform:scale(1.035)}
 }
 @media(max-width:720px){
-.actor:nth-of-type(3) .pose{width:calc(var(--size)*.96)}
+.actor:nth-of-type(3) .pose{width:calc(var(--size)*.864);bottom:calc(var(--size)*.08)}
 }
 
 .stage .pup{bottom:-.5%;width:23%}
@@ -229,6 +229,16 @@ footer{gap:5px;text-align:center}
 .controls button[data-paused=true]:before{content:"▶"}
 .roster .name em br{display:block}
 .roster .name em{line-height:1.15}
+}
+@media(max-width:720px){
+.actor:nth-of-type(3).active .pose{transform:none;bottom:calc(var(--size)*.065)}
+}
+@media(max-width:720px){
+.actor:nth-of-type(1) .pose{width:calc(var(--size)*1.11);bottom:calc(var(--size)*-.10)}
+.actor:nth-of-type(2) .pose{width:calc(var(--size)*1.06);bottom:calc(var(--size)*-.055)}
+.actor:nth-of-type(3).active .pose{bottom:calc(var(--size)*.092)}
+.actor:nth-of-type(3):not(.active) .pose{bottom:calc(var(--size)*.06)}
+.ribbon:before{height:clamp(28px,7.8vw,36px)}
 }
 </style>
 <nav><a href="../../">提案總覽</a><button data-key="cover">A　品牌海報</button><button data-key="guide">B　家長問答</button><button data-key="orbit">C　環形圖解</button></nav>

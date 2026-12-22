@@ -1,0 +1,327 @@
+<!-- BB03 開始｜專業團隊與品檢，接於 BB01 後方。搜尋 speech 修改對話，搜尋 quality-card 修改連結。 -->
+<style>
+.bb03 {box-sizing:border-box;width:100%;isolation:isolate}
+.bb03 button {box-shadow:none;min-height:0;min-width:0;line-height:inherit}
+.bb03 * { box-sizing: border-box; }
+.bb03 { margin: 0px; color: rgb(31, 78, 140); font: 16px / 1.65 system-ui, sans-serif; --blue: #164880; --gray: #e9eaee; }
+.bb03 button { cursor: pointer; font: inherit; color: inherit; }
+.bb03 button { background: none; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; padding: 7px 10px; }
+.bb03 a { color: inherit; text-underline-offset: 5px; }
+.bb03 { background: linear-gradient(var(--gray) 8%,white 85%); overflow: hidden; }
+.bb03 h1, .bb03 h2, .bb03 h3, .bb03 p { margin: 0px; }
+.bb03 h1, .bb03 h2, .bb03 h3 { font-family: Huninn, sans-serif; font-weight: 400; }
+.bb03 h1 { font-size: clamp(30px, 3.4vw, 48px); line-height: 1.28; letter-spacing: 0.04em; }
+.bb03 p { text-wrap: pretty; }
+.bb03 small { font-size: 14px; letter-spacing: 0.14em; }
+.bb03 img { display: block; max-width: 100%; height: auto; }
+.bb03 section { position: relative; margin: auto; }
+.bb03 .cover { text-align: center; padding-top: 24px; }
+.bb03 .cover img { width: clamp(365px, 38vw, 525px); margin: 14px auto 0px; }
+.bb03 .cover h1 { margin: 5px auto 0px; }
+.bb03 .cover .stage { position: relative; isolation: isolate; }
+.bb03 .stage::before { content: ""; position: absolute; width: min(80vw, 1000px); left: 50%; transform: translateX(-50%); height: 155%; top: 15%; background: rgb(213, 228, 238); border-radius: 50%; z-index: -1; }
+.bb03 .ribbon { position: relative; color: white; background: var(--blue); padding: 0px 5% 27px; }
+.bb03 .ribbon::before { content: ""; position: absolute; bottom: 99%; left: -10%; width: 120%; height: 48px; clip-path: ellipse(50% 100% at 50% 100%); background: var(--blue); }
+.bb03 .link { white-space: nowrap; font-size: 14px; }
+.bb03 .link::after { content: " ↗"; }
+.bb03 [hidden] { display: none !important; }
+@media (max-width: 720px){
+.bb03 small { letter-spacing: 0.04em; font-size: 13px; }
+.bb03 h1 { font-size: clamp(20px, 6.4vw, 30px); }
+.bb03 .cover img { width: 89%; max-width: 415px; }
+.bb03 .stage::before { width: 120%; }
+.bb03 .ribbon::before { height: 22px; }
+}
+.bb03 .cover h1 { font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; font-weight: 800; }
+.bb03 .cover h1 { letter-spacing: 0.015em; font-size: clamp(30px, 3.1vw, 44px); margin: 7px 0px; }
+.bb03 .cover .stage { width: min(780px, 89vw); margin: 0px auto; height: clamp(350px, 41vw, 410px); --size: clamp(265px,34vw,348px); }
+.bb03 .stage::before { top: 23%; height: 130%; }
+.bb03 .actor { position: absolute; bottom: 0px; left: var(--x); width: 23%; height: 100%; padding: 0px; transform: translateX(-50%); outline-offset: -3px; }
+.bb03 .pose, .bb03 .pup { display: block; position: absolute; bottom: 0px; left: 50%; width: var(--size); aspect-ratio: 1 / 1; background: url(https://leosix77.github.io/bluebay-homepage-redesign/sections/quality/cast.png) var(--pos)/200% 200% no-repeat; translate: -50%; pointer-events: none; filter: url("#bb03-edge"); transition: transform 0.4s; }
+.bb03 .actor:nth-of-type(1) { --x: 27%; --pos: 0 0; }
+.bb03 .actor:nth-of-type(2) { --x: 50%; --pos: 100% 0; z-index: 2; }
+.bb03 .actor:nth-of-type(3) { --x: 73%; --pos: 0 100%; }
+.bb03 .actor:nth-of-type(2) .pose { width: calc(var(--size)*1.05); }
+.bb03 .pup { --pos: 100% 100%; width: 22%; left: 4%; bottom: 1%; z-index: 4; rotate: -8deg; }
+.bb03 .name { position: absolute; left: 50%; bottom: 16%; translate: -50%; background: rgba(255, 255, 255, 0.96); border-radius: 5px; padding: 5px 12px; color: rgb(25, 63, 106); font-size: 13px; line-height: 1.5; white-space: nowrap; box-shadow: rgba(22, 63, 106, 0.13) 0px 3px 12px; }
+.bb03 .name b { font-size: 15px; margin-right: 6px; }
+.bb03 .name em { font: 12px / 1.4 system-ui; display: block; }
+.bb03 .speech { position: absolute; top: 2%; left: 50%; translate: -50%; white-space: nowrap; opacity: 0; transform: translateY(9px); transition: 0.25s; background: white; border-radius: 20px; padding: 10px 18px; font-size: 15px; color: rgb(22, 72, 128); box-shadow: rgba(36, 65, 90, 0.07) 0px 5px 17px; pointer-events: none; }
+.bb03 .speech::after { content: ""; position: absolute; bottom: -8px; left: 46%; border-width: 9px 9px 0px; border-style: solid solid none; border-color: white transparent currentcolor; border-image: none; }
+.bb03 .actor.active { z-index: 3; }
+.bb03 .active .speech { opacity: 1; transform: none; }
+.bb03 .active .pose { transform: translateY(-5px); }
+.bb03 .controls { display: none; }
+@media (max-width: 720px){
+.bb03 .cover h1 { font-size: clamp(20px, 6vw, 32px); }
+.bb03 .cover .stage { width: 100%; height: clamp(305px, 83vw, 395px); --size: clamp(240px,66vw,326px); }
+.bb03 .actor, .bb03 .actor:nth-of-type(2) { left: 50%; width: 48%; transition: left 0.5s, opacity 0.4s; }
+.bb03 .actor .pose, .bb03 .actor:nth-of-type(2) .pose { width: var(--size); transform-origin: 50% 95%; transition: transform 0.5s; }
+.bb03 .actor.backL, .bb03 .actor.backR { width: 24%; z-index: 1; opacity: 0.76; }
+.bb03 .actor.backL { left: 20%; }
+.bb03 .actor.backR { left: 80%; }
+.bb03 .actor:not(.active) .pose { transform: scale(0.73); }
+.bb03 .actor:not(.active) .name { display: none; }
+.bb03 .name { bottom: 12%; font-size: 12px; }
+.bb03 .name b { font-size: 14px; }
+.bb03 .pup { width: 27%; left: 13%; bottom: 3%; }
+.bb03 .speech { font-size: 14px; top: 1%; padding: 9px 13px; }
+.bb03 .controls { display: flex; align-items: center; justify-content: center; gap: 4px; position: relative; background: var(--blue); color: white; padding-bottom: 8px; }
+.bb03 .controls button { font-size: 13px; line-height: 1; padding: 10px 13px; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 24px; }
+}
+@media (prefers-reduced-motion: reduce){
+.bb03 .cover * { transition: none !important; }
+}
+@media (max-width: 374px){
+.bb03 .speech { font-size: 13px; padding-inline: 9px; }
+}
+@media (min-width: 721px){
+.bb03 .speech { top: 0px; }
+}
+@media (max-width: 720px){
+.bb03 .pup { bottom: 0px; }
+}
+.bb03 .cover { --gold: #ffdb55; }
+.bb03 .cover .stage { height: calc(var(--size) + 102px); }
+.bb03 .stage::before { display: none; }
+.bb03 .research { position: absolute; inset: 0px; z-index: -1; pointer-events: none; }
+.bb03 .research > svg:first-child { width: 149%; height: 100%; position: absolute; left: -24.5%; bottom: -4%; }
+.bb03 .chem, .bb03 .helix { position: absolute; aspect-ratio: 3 / 4; filter: brightness(0) invert(1); background: url("https://leosix77.github.io/bluebay-homepage-redesign/sections/quality/white-ink.png") left center / 200% 100% no-repeat; opacity: 0.95; animation: 6s ease-in-out 0s infinite alternate none running bb03Float; }
+.bb03 .chem { left: -8%; top: 41%; width: 16%; }
+.bb03 .helix { right: -7%; top: 34%; width: 16%; background-position: right center; animation-delay: -3s; }
+@keyframes bb03Float {
+  100% { transform: translateY(-12px) rotate(-7deg); }
+}
+.bb03 .speech { font-size: 15px; line-height: 1.56; top: 5%; border-radius: 24px 24px 24px 6px; padding: 11px 20px; box-shadow: rgba(34, 84, 119, 0.07) 0px 5px 20px; text-align: left; font-weight: 600; rotate: -2deg; }
+.bb03 .speech::after { left: 25%; bottom: -10px; border: 0px; width: 24px; height: 14px; background: white; clip-path: polygon(0px 0px, 100% 0px, 89% 100%); }
+.bb03 .actor:nth-of-type(1) .speech { left: 13%; top: 6%; rotate: -4deg; border-radius: 23px 23px 6px; }
+.bb03 .actor:nth-of-type(1) .speech::after { left: 80%; }
+.bb03 .actor:nth-of-type(2) .speech { left: 69%; top: 1%; }
+.bb03 .actor:nth-of-type(3) .speech { left: 81%; top: 4%; rotate: 3deg; }
+.bb03 .pup { pointer-events: auto; rotate: 0deg; bottom: 3%; left: 3%; padding: 0px; filter: none; background: none; }
+.bb03 .pup::before, .bb03 .kitten { content: ""; display: block; aspect-ratio: 1 / 1; background: 0px 0px / 200% 200% no-repeat; filter: url("#bb03-edge"); }
+.bb03 .pup::before { background-image: url("https://leosix77.github.io/bluebay-homepage-redesign/sections/quality/cast.png"); background-position: 100% 100%; rotate: -8deg; transition: transform 0.28s; }
+.bb03 .talk .pup::before { transform: translateY(-5%) rotate(-6deg); }
+.bb03 .kitten { position: absolute; right: -5%; bottom: 3%; width: 18%; z-index: 4; rotate: 5deg; aspect-ratio: 2 / 3; background: url("https://leosix77.github.io/bluebay-homepage-redesign/sections/quality/cat.png") center center / contain no-repeat; pointer-events: none; }
+.bb03 .talk .actor .speech { opacity: 0; }
+.bb03 .talk .pup .speech { opacity: 1; transform: none; }
+.bb03 .pup .speech { top: -20%; left: 44%; background: rgb(255, 230, 144); rotate: -5deg; }
+.bb03 .pup .speech::after { background: rgb(255, 230, 144); }
+@media (max-width: 920px){
+.bb03 .pup .speech { left: 72%; }
+.bb03 .actor:nth-of-type(3) .speech { left: 64%; font-size: 14px; }
+}
+@media (max-width: 720px){
+.bb03 .cover .stage { height: calc(var(--size) + 90px); }
+.bb03 .stage .actor.active .speech, .bb03 .stage .pup .speech { top: 4%; left: 50%; font-size: 14px; padding: 8px 15px; rotate: -2deg; }
+.bb03 .stage .speech::after { left: 46% !important; }
+.bb03 .stage .pup { left: 13%; width: 27%; bottom: 2%; }
+.bb03 .stage .pup .speech { left: 187%; top: auto; bottom: calc(var(--size) + 21px); }
+.bb03 .kitten { right: 1%; width: 22%; bottom: 2%; }
+.bb03 .chem { left: 0px; top: 32%; width: 14%; }
+.bb03 .helix { right: 1%; top: 27%; width: 14%; }
+}
+@media (prefers-reduced-motion: reduce){
+.bb03 .chem, .bb03 .helix { animation: auto ease 0s 1 normal none running none; }
+}
+@media (min-width: 721px) and (max-width: 920px){
+.bb03 .actor:nth-of-type(1) .speech { left: 25%; font-size: 14px; }
+.bb03 .pup .speech { font-size: 13px; padding: 9px 12px; left: 67%; top: -9%; }
+}
+.bb03 .cover .ribbon { padding: 8px 4% 48px; background: linear-gradient(var(--blue) 0 32%,#4b78a1 50%,#dae6f0 77%,white 96%); }
+.bb03 .quality-cards { display: grid; grid-template-columns: repeat(3, minmax(0px, 1fr)); gap: 20px; margin: auto; max-width: 1030px; position: relative; }
+.bb03 .quality-card { display: flex; flex-direction: column; align-items: flex-start; background: white; border-radius: 14px; box-shadow: rgba(16, 47, 83, 0.086) 0px 10px 26px; padding: 26px clamp(18px, 2.2vw, 32px) 23px; text-align: left; text-decoration: none; color: rgb(23, 69, 120); transition: transform 0.22s, box-shadow 0.22s; }
+.bb03 .quality-card svg { width: 52px; height: 52px; stroke: currentcolor; fill: none; stroke-width: 2.35; stroke-linejoin: round; stroke-linecap: round; }
+.bb03 .quality-card .gold { fill: var(--gold); stroke: none; }
+.bb03 .quality-card h2 { margin: 16px 0px 9px; font: 700 clamp(18px, 1.65vw, 21px) / 1.4 system-ui, sans-serif; }
+.bb03 .quality-card p { color: rgb(67, 84, 104); font-size: 15px; line-height: 1.8; margin-bottom: 18px; }
+.bb03 .quality-card span { width: 100%; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgb(218, 227, 237); margin-top: auto; padding-top: 15px; font-size: 14px; font-weight: 650; }
+.bb03 .quality-card span::after { content: "⟶"; font: 22px Arial; transition: transform 0.22s; }
+.bb03 .quality-card:is(:hover, :focus-visible) { transform: translateY(-4px); box-shadow: rgba(16, 47, 83, 0.157) 0px 14px 32px; }
+.bb03 .quality-card:is(:hover, :focus-visible) span::after { transform: translateX(4px); }
+.bb03 .quality-card:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+@media (max-width: 905px){
+.bb03 .quality-cards { gap: 12px; }
+.bb03 .quality-card h2 { font-size: 16px; }
+.bb03 .quality-card p { font-size: 14px; }
+}
+@media (max-width: 720px){
+.bb03 .cover .ribbon { padding: 0px 4% 32px; }
+.bb03 .quality-cards { grid-template-columns: 1fr; max-width: 500px; margin-top: 10px; }
+.bb03 .quality-card { display: grid; grid-template-columns: 42px 1fr; gap: 5px 13px; padding: 17px 18px; border-radius: 12px; }
+.bb03 .quality-card svg { width: 42px; height: 42px; grid-row: 1 / 4; }
+.bb03 .quality-card h2 { margin: 0px; font-size: 18px; }
+.bb03 .quality-card p { margin: 0px; line-height: 1.65; }
+.bb03 .quality-card span { border: 0px; padding-top: 2px; font-size: 13px; }
+}
+@media (max-width: 355px){
+.bb03 .quality-card { padding: 14px 12px; gap: 5px 8px; }
+.bb03 .quality-card h2 { font-size: 16px; }
+}
+.bb03 .actor:nth-of-type(3) .pose { background: url("https://leosix77.github.io/bluebay-homepage-redesign/sections/quality/doctor.png") center bottom / contain no-repeat; filter: none; width: calc(var(--size)*.8685); bottom: calc(var(--size)*.075); }
+@media (min-width: 721px){
+.bb03 .cover .stage { height: calc(var(--size) + 124px); }
+.bb03 .actor .pose { transform-origin: 50% 100%; }
+.bb03 .actor:nth-of-type(2) .pose { width: calc(var(--size)*1.105); bottom: calc(var(--size)*-.033); }
+.bb03 .actor:nth-of-type(1) .pose { width: calc(var(--size)*1.115); bottom: calc(var(--size)*-.123); }
+.bb03 .actor.active .pose { transform: none; }
+.bb03 .actor:nth-of-type(2) { z-index: 4; }
+.bb03 .stage .pup { left: 7%; z-index: 5; }
+.bb03 .stage .kitten { right: -2%; }
+}
+@media (min-width: 721px) and (hover: hover){
+.bb03 .actor:hover .pose, .bb03 .actor:focus-visible .pose { transform: scale(1.035); }
+}
+@media (max-width: 720px){
+.bb03 .actor:nth-of-type(3) .pose { width: calc(var(--size)*.864); bottom: calc(var(--size)*.08); }
+}
+.bb03 .stage .pup { bottom: -0.5%; width: 23%; }
+.bb03 .stage .kitten { bottom: -2%; width: 15%; }
+.bb03 .cover .ribbon { padding: 0px 4% 30px; }
+.bb03 .quality-cards { max-width: 972px; gap: 14px; }
+.bb03 .quality-card { display: grid; grid-template-columns: 36px 1fr; grid-template-rows: auto 1fr auto; align-items: center; gap: 7px 10px; padding: 15px 18px 13px; border-radius: 10px; }
+.bb03 .quality-card svg { width: 36px; height: 36px; grid-row: 1; }
+.bb03 .quality-card h2 { font-size: 17px; margin: 0px; }
+.bb03 .quality-card p, .bb03 .quality-card span { grid-column: 1 / -1; margin: 0px; }
+.bb03 .quality-card p { font-size: 14px; line-height: 1.55; align-self: start; }
+.bb03 .quality-card span { font-size: 13px; padding: 0px; border: 0px; }
+@media (min-width: 721px) and (max-width: 900px){
+.bb03 .quality-card { padding: 12px; grid-template-columns: 28px 1fr; gap: 6px; }
+.bb03 .quality-card svg { width: 28px; height: 28px; }
+.bb03 .quality-card h2 { font-size: 15px; }
+}
+@media (max-width: 720px){
+.bb03 .stage .pup { width: 28%; bottom: -2%; }
+.bb03 .stage .kitten { width: 19%; bottom: -4%; }
+.bb03 .stage .pup .speech { bottom: calc(var(--size) + 37px); left: 182%; }
+.bb03 .quality-cards { gap: 8px; margin-top: 5px; }
+.bb03 .quality-card { padding: 11px 15px; grid-template-columns: 34px 1fr; gap: 3px 10px; }
+.bb03 .quality-card svg { grid-row: 1 / 4; align-self: start; width: 34px; height: 34px; }
+.bb03 .quality-card h2 { font-size: 16px; }
+.bb03 .quality-card p, .bb03 .quality-card span { grid-column: 2; }
+.bb03 .quality-card span::after { font-size: 18px; }
+.bb03 .quality-card p { font-size: 13px; }
+}
+.bb03 .stage .kitten { transform: scaleX(-1); rotate: -5deg; }
+.bb03 .actor .name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.bb03 .roster { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); width: min(538px, 61.41vw); margin: 0px auto; align-items: start; transform: translateY(-19px); }
+.bb03 .roster .name { position: static; translate: none; background: none; color: white; padding: 0px; box-shadow: none; font-size: 13px; line-height: 1.5; }
+.bb03 .roster .name b { font-size: 15px; }
+.bb03 .roster .name em { color: rgb(224, 237, 249); font-size: 12px; line-height: 1.35; }
+.bb03 .roster .name em br { display: none; }
+.bb03 .roster .name em { word-spacing: 4px; }
+@media (max-width: 720px){
+.bb03 .roster { transform: none; margin: 0px auto; width: 100%; height: 47px; display: block; }
+.bb03 .roster .name { display: none; }
+.bb03 .roster .name.speaking { display: block; }
+.bb03 .controls-anchor { position: relative; display: flex; align-items: center; justify-content: center; padding-bottom: 5px; }
+.bb03 .controls { position: absolute; inset: 0px; justify-content: space-between; padding: 0px 0px 6px; pointer-events: none; background: none; }
+.bb03 .controls button { pointer-events: auto; }
+.bb03 .controls button:nth-child(2) { font-size: 0px; position: absolute; right: 46px; padding: 8px; }
+.bb03 .controls button:nth-child(2)::before { content: "Ⅱ"; font-size: 13px; }
+.bb03 .controls button[data-paused="true"]::before { content: "▶"; }
+.bb03 .roster .name em br { display: block; }
+.bb03 .roster .name em { line-height: 1.15; }
+}
+@media (max-width: 720px){
+.bb03 .actor:nth-of-type(3).active .pose { transform: none; bottom: calc(var(--size)*.065); }
+}
+@media (max-width: 720px){
+.bb03 .actor:nth-of-type(1) .pose { width: calc(var(--size)*1.11); bottom: calc(var(--size)*-.10); }
+.bb03 .actor:nth-of-type(2) .pose { width: calc(var(--size)*1.06); bottom: calc(var(--size)*-.055); }
+.bb03 .actor:nth-of-type(3).active .pose { bottom: calc(var(--size)*.092); }
+.bb03 .actor:nth-of-type(3):not(.active) .pose { bottom: calc(var(--size)*.06); }
+.bb03 .ribbon::before { height: clamp(28px, 7.8vw, 36px); }
+}
+.bb03 .quality-card {color:#174578!important;text-decoration:none!important}
+.bb03 .controls button {color:white!important}
+.bb03 .actor {background:none!important}
+</style>
+<div class="bb03">
+<section class="cover">
+<small>倍力營養師 × 獸醫師團隊</small>
+<h1>毛孩的每一餐，我們一起把關</h1>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="bb03-edge"><feComponentTransfer><feFuncA type="linear" slope="1.55" intercept="-.48"/></feComponentTransfer></filter></svg>
+<div class="stage">
+<div class="research" aria-hidden="true">
+<svg viewBox="0 0 1200 420" preserveAspectRatio="none">
+<path fill="#cee3f2" d="M0 421C25 152 180 102 346 135S620 40 843 81S1150 162 1200 421Z"/>
+<path fill="#b8d9eb" opacity=".58" d="M0 421C88 110 280 225 472 220S775 133 920 140S1160 280 1200 421Z"/>
+<path d="M6 384C80 52 292 202 473 172S730 4 949 89S1160 273 1198 389" stroke="white" stroke-width="1.8" fill="none"/></svg>
+<span class="chem"></span><span class="helix"></span>
+</div>
+<button type="button" class="actor"><span class="pose"></span><span class="name"><b>Eric</b>營養師</span><span class="speech">精心設計的天然營養配方，<br>頭好壯壯</span></button>
+<button type="button" class="actor active"><span class="pose"></span><span class="name"><b>林筱瑞</b>獸醫師</span><span class="speech">以日常診斷經驗融入研發，<br>預防勝於治療</span></button>
+<button type="button" class="actor"><span class="pose"></span><span class="name"><b>詹哲育</b>獸醫師<em>台大獸醫系畢<br>美國執業獸醫師</em></span><span class="speech">用國際標準為產品安全<br>及品質把關，最安心</span></button>
+<button type="button" class="pup" aria-label="倍力狗狗吉祥物" aria-pressed="false"><span class="speech">倍力研發~誰買誰誇</span></button>
+<span class="kitten" role="img" aria-label="倍力貓咪吉祥物"></span></div>
+<div class="controls"><button type="button" aria-label="上一位">←</button><button>暫停輪播</button><button type="button" aria-label="下一位">→</button></div>
+<div class="ribbon"><div class="controls-anchor"></div>
+<!-- 三張卡片與連結 -->
+<div class="quality-cards">
+<a class="quality-card" href="https://www.bluebaypetfood.com/pages/our-story">
+<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M19 35 12 55l11-4 6 9 5-15M45 35l7 20-11-4-6 9-3-10"/><circle cx="32" cy="24" r="20" fill="white"/><circle class="gold" cx="32" cy="24" r="14"/><path d="m25 24 5 5 10-11"/></svg>
+<h2>通過 AAFCO 餵食測試</h2>
+<p>送測犬糧與貓糧皆通過依 AAFCO 規範進行的 26 週餵食測試。</p>
+<span>了解餵食測試</span></a>
+<a class="quality-card" href="https://qc.bluebaypetfood.com/">
+<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M11 6h25M16 6v18L5 47q-3 7 5 7h19M31 6v15M12 34h15"/><path d="M19 20h4m-4-6h7"/><circle class="gold" cx="40" cy="37" r="13"/><circle cx="40" cy="37" r="16"/><path d="m51.5 48.5 9 10M34 37l4 4 8-9"/></svg>
+<h2>產品逐批檢驗</h2>
+<p>每批成品自主檢驗，並定期委託第三方檢驗，報告開放查詢。</p>
+<span>查詢品檢報告</span></a>
+<a class="quality-card" href="https://blog.bluebaypetfood.com/from-source-to-table/4/">
+<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M53 25c0 15-21 34-21 34S11 40 11 25a21 21 0 1 1 42 0Z"/><path class="gold" d="M23 34Q15 17 43 14Q45 39 23 34Z"/><path d="M22 39q4-10 14-17M23 56C5 58 8 62 32 62s27-4 9-6"/></svg>
+<h2>在地食材溯源</h2>
+<p>台灣當季有機蔬果從產地直送，透過生產履歷追溯來源。</p>
+<span>認識食材來源</span></a>
+</div></div></section>
+</div>
+<script>
+(()=>{
+const root=document.currentScript?.previousElementSibling
+if(!root?.matches('.bb03'))return
+const actors=[...root.querySelectorAll('.actor')],mobile=matchMedia('(max-width:720px)'),controls=root.querySelector('.controls')
+const roster=document.createElement('div')
+roster.className='roster'
+roster.setAttribute('aria-hidden','true')
+actors.forEach(a=>roster.append(a.querySelector('.name').cloneNode(true)))
+roster.querySelector('br').before(' ')
+root.querySelector('.controls-anchor').append(roster,controls)
+let current=1,paused=matchMedia('(prefers-reduced-motion:reduce)').matches,timer
+const pup=root.querySelector('.pup'),stage=root.querySelector('.stage')
+function dog(on){
+ stage.classList.toggle('talk',on);pup.setAttribute('aria-pressed',on)
+}
+pup.onpointerenter=e=>{if(e.pointerType==='mouse')dog(true)}
+pup.onpointerleave=e=>{if(e.pointerType==='mouse')dog(false)}
+pup.onclick=e=>{
+ const on=e.pointerType==='mouse'||!stage.classList.contains('talk')
+ if(mobile.matches)display(current)
+ dog(on)
+}
+pup.onblur=()=>dog(false)
+function display(n){
+ dog(false)
+ current=(n+3)%3
+ actors.forEach((a,i)=>{
+ a.classList.toggle('active',i===current);roster.children[i].classList.toggle('speaking',i===current)
+ a.classList.toggle('backL',i===(current+2)%3)
+ a.classList.toggle('backR',i===(current+1)%3)
+ a.setAttribute('aria-pressed',i===current)
+ })
+ clearInterval(timer)
+ controls.children[1].dataset.paused=paused;controls.children[1].textContent=paused?'繼續輪播':'暫停輪播'
+ if(mobile.matches&&!paused)timer=setInterval(()=>{if(!root.isConnected)return clearInterval(timer);if(!document.hidden)display(current+1)},5200)
+}
+actors.forEach((a,i)=>{
+ a.onpointerenter=e=>{if(!mobile.matches&&e.pointerType==='mouse')display(i)}
+ a.onfocus=()=>{if(!mobile.matches)display(i)}
+ a.onclick=()=>display(i)
+})
+controls.children[0].onclick=()=>display(current-1)
+controls.children[1].onclick=()=>{paused=!paused;display(current)}
+controls.children[2].onclick=()=>display(current+1)
+mobile.onchange=()=>display(current);display(1)
+})();
+</script>
+<!-- BB03 結束 -->
