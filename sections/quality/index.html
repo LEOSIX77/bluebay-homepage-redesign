@@ -68,11 +68,11 @@ footer{gap:5px;text-align:center}
 .cover h1{letter-spacing:.015em;font-size:clamp(30px,3.1vw,44px);margin:7px 0}
 .cover .stage{width:min(780px,89vw);margin:0 auto;height:clamp(350px,41vw,410px);--size:clamp(265px,34vw,348px)}
 .stage:before{top:23%;height:130%}
-.actor{position:absolute;bottom:0;left:var(--x);width:30%;height:100%;padding:0;transform:translateX(-50%);outline-offset:-3px}
+.actor{position:absolute;bottom:0;left:var(--x);width:23%;height:100%;padding:0;transform:translateX(-50%);outline-offset:-3px}
 .pose,.pup{display:block;position:absolute;bottom:0;left:50%;width:var(--size);aspect-ratio:1;background:url(cast.png) var(--pos)/200% 200% no-repeat;translate:-50% 0;pointer-events:none;filter:url(#edge);transition:transform .4s}
-.actor:nth-of-type(1){--x:22%;--pos:0 0}
+.actor:nth-of-type(1){--x:27%;--pos:0 0}
 .actor:nth-of-type(2){--x:50%;--pos:100% 0;z-index:2}
-.actor:nth-of-type(3){--x:78%;--pos:0 100%}
+.actor:nth-of-type(3){--x:73%;--pos:0 100%}
 .actor:nth-of-type(2) .pose{width:calc(var(--size)*1.05)}
 .pup{--pos:100% 100%;width:22%;left:4%;bottom:1%;z-index:4;rotate:-8deg}
 .name{position:absolute;left:50%;bottom:16%;translate:-50% 0;background:#fffffff5;border-radius:5px;padding:5px 12px;color:#193f6a;font-size:13px;line-height:1.5;white-space:nowrap;box-shadow:0 3px 12px #163f6a21}
@@ -87,7 +87,7 @@ footer{gap:5px;text-align:center}
 .actor,.actor:nth-of-type(2){left:50%;width:48%;transition:left .5s ease,opacity .4s}
 .actor .pose,.actor:nth-of-type(2) .pose{width:var(--size);transform-origin:50% 95%;transition:transform .5s}
 .actor.backL,.actor.backR{width:24%;z-index:1;opacity:.76}
-.actor.backL{left:15%}.actor.backR{left:85%}
+.actor.backL{left:20%}.actor.backR{left:80%}
 .actor:not(.active) .pose{transform:scale(.73)}
 .actor:not(.active) .name{display:none}
 .name{bottom:12%;font-size:12px}.name b{font-size:14px}
@@ -166,6 +166,24 @@ footer{gap:5px;text-align:center}
 .quality-card span{border:0;padding-top:2px;font-size:13px}
 }
 @media(max-width:355px){.quality-card{padding:14px 12px;gap:5px 8px}.quality-card h2{font-size:16px}}
+
+.actor:nth-of-type(3) .pose{background:url(doctor.png) center bottom/contain no-repeat;filter:none;width:calc(var(--size)*.90)}
+@media(min-width:721px){
+.cover .stage{height:calc(var(--size) + 124px)}
+.actor .pose{transform-origin:50% 100%}
+.actor:nth-of-type(2) .pose{width:calc(var(--size)*1.07)}
+.actor:nth-of-type(1) .pose{width:calc(var(--size)*.98)}
+.actor.active .pose{transform:none}
+.actor:nth-of-type(2){z-index:4}
+.stage .pup{left:7%;z-index:5}
+.stage .kitten{right:-2%}
+}
+@media(min-width:721px) and (hover:hover){
+.actor:hover .pose,.actor:focus-visible .pose{transform:scale(1.035)}
+}
+@media(max-width:720px){
+.actor:nth-of-type(3) .pose{width:calc(var(--size)*.89)}
+}
 </style>
 <nav><a href="../../">提案總覽</a><button data-key="cover">A　品牌海報</button><button data-key="guide">B　家長問答</button><button data-key="orbit">C　環形圖解</button></nav>
 <div class="previous" aria-label="品牌段落末端銜接示意"><div>在地食材<small>用心挑選每一份原料</small></div><div>專業研發<small>從配方到營養設計</small></div><div>品質把關<small>定期送驗，安心餵食</small></div>
