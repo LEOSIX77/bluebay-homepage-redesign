@@ -9,7 +9,7 @@ button[aria-pressed=true]{background:#173f72;color:white}i{width:16px;height:16p
 iframe{width:100%;flex:1;min-height:0;border:none}
 small{font-size:13px} @media(max-width:800px){small,strong{display:none}header,div{gap:3px}button{padding:7px 8px}i{width:12px;height:12px}}
 </style>
-<header><a href="./">← 定稿區塊</a><strong>品牌理念　／　專業團隊　／　商品分類</strong>
+<header><a href="./">← 定稿區塊</a><strong>商品分類　／　品牌理念　／　專業團隊</strong>
 <div><button data-mode="warm"><i style="--c:#FDFAF5"></i><i style="--c:#FBF4E9"></i>暖灰<small>#FDFAF5 · #FBF4E9</small></button><button data-mode="original">原灰底</button></div></header>
 <iframe title="倍力首頁整體模擬" srcdoc="<p style='text-align:center;color:#164880'>正在載入三段定稿…</p>"></iframe>
 <script>
@@ -24,6 +24,16 @@ window.onhashchange=apply
 apply()
 const styles=`
 body{margin:0}
+body .bb02{--art:calc((min(100vw,1190px) - 4vw)*1.254/6);max-width:1340px;padding-inline:0;overflow:clip;padding-block:clamp(24px,3vw,46px)}
+body .bb02 .art{width:var(--art);left:calc(50% - var(--art)/2 + var(--x))}
+body .bb02 a{height:calc(var(--art)*.992);width:100%;aspect-ratio:auto}
+body .bb02.offscreen *{animation-play-state:paused!important}
+@media(max-width:919px){
+body .bb02{--art:calc((min(100vw,590px) - 4vw)*1.254/3);max-width:670px;row-gap:16px}
+}
+@media(max-width:374px){
+body .bb02{--art:calc(90vw*1.254/2);padding-inline:2%;row-gap:16px}
+}
 html[data-mode=warm] #bb01-brand{background:#FDFAF5;--bb01-gray:#FBF4E9}
 html[data-mode=warm] #bb01-brand .bb01-product-halo{background:#FBF4E9}
 html[data-mode=warm] .bb03{--gray:#FBF4E9;background:linear-gradient(#FBF4E9 8%,#FDFAF5 52%);padding-bottom:clamp(18px,2vw,32px)}
@@ -34,7 +44,7 @@ html[data-mode=warm] .bb03 .controls-anchor{position:relative}
 .ink-details{display:none}
 @media(min-width:721px){
 html[data-mode=warm] .ink-details{display:block;position:absolute;inset:0;pointer-events:none;opacity:.26;filter:brightness(0) invert(1)}
-.ink-details span{position:absolute;top:var(--y);width:var(--size);aspect-ratio:1;background:url(ink-details.png) var(--cell)/300% 200% no-repeat;translate:-50% -50%;rotate:var(--angle)}
+.ink-details span{position:absolute;top:var(--y);width:var(--size);aspect-ratio:1;background:url(preview-assets/ink-details.webp) var(--cell)/300% 200% no-repeat;translate:-50% -50%;rotate:var(--angle)}
 .ink-details span:nth-child(-n+3){left:calc(50% - var(--d))}
 .ink-details span:nth-child(n+4){left:calc(50% + var(--d))}
 .ink-details span:nth-child(1){--cell:0 0;--size:70px;--d:min(44vw,720px);--y:53px;--angle:-11deg}
@@ -84,13 +94,23 @@ html[data-mode=warm] .bb03 .controls button{color:white!important;border-color:#
 html[data-mode=warm] body{background:#FDFAF5}
 html[data-mode=warm] .bb02{background:#FDFAF5}
 `
-Promise.all(['01-brand','03-quality','02-category'].map(async name=>{
+Promise.all(['02-category','01-brand','03-quality'].map(async name=>{
  const r=await fetch(name+'.html',{cache:'no-store'})
  if(!r.ok)throw Error(name)
  return r.text()
 })).then(parts=>{
- parts[1]=parts[1].replace('<div class="controls-anchor">','<div class="controls-anchor"><div class="ink-details" aria-hidden="true">'+'<span></span>'.repeat(6)+'</div>')
- frame.onload=apply
+ parts[2]=parts[2].replace('<div class="controls-anchor">','<div class="controls-anchor"><div class="ink-details" aria-hidden="true">'+'<span></span>'.repeat(6)+'</div>')
+ // Only the comparison page uses lighter image encodings.
+ for(const index of [1,2]){
+  parts[index]=parts[index].replace(/https:[^"'() ]+[/]([a-z0-9-]+)[.]png/g,'preview-assets/$1.webp')
+ }
+ frame.onload=()=>{
+  apply()
+  const doc=frame.contentDocument,menu=doc?.querySelector('.bb02')
+  if(!menu)return
+  const observer=new frame.contentWindow.IntersectionObserver(([e])=>menu.classList.toggle('offscreen',!e.isIntersecting))
+  observer.observe(menu)
+ }
  frame.srcdoc='<!doctype html><html lang="zh-Hant" data-mode="'+(location.hash==='#original'?'original':'warm')+'"><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+styles+'</style><body>'+parts.join('\n')+'</body></html>'
 }).catch(()=>frame.srcdoc='無法載入定稿，請重新整理。')
 </script></html>
