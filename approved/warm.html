@@ -27,8 +27,19 @@ body{margin:0}
 html[data-mode=warm] #bb01-brand{background:#FDFAF5;--bb01-gray:#FBF4E9}
 html[data-mode=warm] #bb01-brand .bb01-product-halo{background:#FBF4E9}
 html[data-mode=warm] .bb03{--gray:#FBF4E9;background:linear-gradient(#FBF4E9 8%,#FDFAF5 52%);padding-bottom:clamp(18px,2vw,32px)}
-html[data-mode=warm] .bb03 .cover .ribbon{width:min(1020px,94%);margin:-45px auto 0;padding:18px 22px 22px;border-radius:24px;background:var(--blue)}
+html[data-mode=warm] .bb03 .cover .ribbon{width:100%;margin:-45px auto 0;padding:18px 4% 8px;background:var(--blue);isolation:isolate;overflow:clip}
 html[data-mode=warm] .bb03 .ribbon::before{content:none}
+html[data-mode=warm] .bb03 .quality-cards::before{content:"";position:absolute;inset:50% -100vw -12px;background:#FDFAF5;z-index:-1}
+html[data-mode=warm] .bb03 .controls-anchor{position:relative}
+html[data-mode=warm] .bb03 .controls-anchor::before,
+html[data-mode=warm] .bb03 .controls-anchor::after{content:"";position:absolute;pointer-events:none;width:clamp(95px,calc(66vw - 649px),196px);aspect-ratio:3/4;top:46px;translate:-50% -50%;background:url(quality-ink.png) left center/200% 100% no-repeat;filter:brightness(0) invert(1);opacity:.24;left:calc(50% - min(42vw,610px));rotate:-9deg}
+html[data-mode=warm] .bb03 .controls-anchor::after{left:calc(50% + min(42vw,610px));background-position:right center;rotate:8deg}
+@media(max-width:1130px){
+ html[data-mode=warm] .bb03 .controls-anchor::before,html[data-mode=warm] .bb03 .controls-anchor::after{top:29px;width:84px}
+}
+@media(max-width:720px){
+ html[data-mode=warm] .bb03 .controls-anchor::before,html[data-mode=warm] .bb03 .controls-anchor::after{display:none}
+}
 html[data-mode=warm] .bb03 .research>svg:first-child{width:min(970px,89vw);left:50%;translate:-50% 0}
 html[data-mode=warm] .bb03 .roster{width:min(560px,66vw);gap:12px;align-items:stretch;transform:none;padding:0;margin:0 auto 16px}
 html[data-mode=warm] .bb03 .roster .name{color:white;background:#ffffff13;border:1px solid #ffffff35;border-radius:8px;padding:8px 4px;min-height:60px;box-shadow:0 3px 9px #0c28452b;align-content:center;transition:background .25s,border-color .25s}
@@ -39,9 +50,12 @@ html[data-mode=warm] .bb03 .quality-card{box-shadow:0 4px 16px #243e5410;border:
 html[data-mode=warm] .bb03 .controls{margin-inline:5%}
 html[data-mode=warm] .bb03 .controls button{color:white!important;border-color:#ffffff75;background:#ffffff0d}
 @media(max-width:720px){
- html[data-mode=warm] .bb03 .cover .ribbon{margin-top:clamp(-36px,-8vw,-28px);padding:12px;border-radius:18px}
+ html[data-mode=warm] .bb03 .cover .ribbon{margin-top:clamp(-36px,-8vw,-28px);padding:12px 4% 6px;background:#FDFAF5}
  html[data-mode=warm] .bb03 .cover .stage{width:90%;margin:auto}
  html[data-mode=warm] .bb03 .quality-cards{margin-top:10px}
+ html[data-mode=warm] .bb03 .quality-cards::before{content:none}
+ html[data-mode=warm] .bb03 .quality-card:first-child{position:relative;transform:none}
+ html[data-mode=warm] .bb03 .quality-card:first-child::before{content:"";position:absolute;inset:-100vh -100vw 50%;background:var(--blue);z-index:-1}
  html[data-mode=warm] .bb03 .quality-card{padding:11px 10px;column-gap:7px}
  html[data-mode=warm] .bb03 .roster{margin:0 auto}
  html[data-mode=warm] .bb03 .roster{width:min(46vw,220px);height:68px;transform:none;padding:0}
