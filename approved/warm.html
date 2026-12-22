@@ -27,7 +27,16 @@ body{margin:0}
 html[data-mode=warm] #bb01-brand{background:#FDFAF5;--bb01-gray:#FBF4E9}
 html[data-mode=warm] #bb01-brand .bb01-product-halo{background:#FBF4E9}
 html[data-mode=warm] .bb03{--gray:#FBF4E9;background:linear-gradient(#FBF4E9 8%,#FDFAF5 58%,white 85%)}
-html[data-mode=warm] .bb03 .cover .ribbon{background:linear-gradient(var(--blue) 0 32%,#4b78a1 50%,#e4e9ea 77%,#FDFAF5 96%)}
+html[data-mode=warm] .bb03 .cover .ribbon{--band:#e2eff6;background:#FDFAF5}
+html[data-mode=warm] .bb03 .ribbon::before{background:var(--band);bottom:calc(100% - 1px)}
+html[data-mode=warm] .bb03 .controls-anchor{position:relative;background:var(--band);margin-inline:-5%;padding-inline:5%}
+html[data-mode=warm] .bb03 .controls-anchor::before{content:"";position:absolute;top:99%;width:100%;left:0;height:34px;background:var(--band);clip-path:ellipse(55% 100% at 50% 0)}
+html[data-mode=warm] .bb03 .roster .name{color:#173f69}
+html[data-mode=warm] .bb03 .roster .name em{color:#325579}
+html[data-mode=warm] .bb03 .quality-card{box-shadow:0 4px 16px #243e5410;border:1px solid #173f6912}
+html[data-mode=warm] .bb03 .controls{margin-inline:5%}
+html[data-mode=warm] .bb03 .controls button{color:#174578!important;border-color:#17457844;background:#ffffff73}
+@media(max-width:720px){html[data-mode=warm] .bb03 .quality-cards{margin-top:12px}}
 html[data-mode=warm] body{background:#FDFAF5}
 html[data-mode=warm] .bb02{background:#FDFAF5}
 `
