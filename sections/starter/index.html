@@ -23,12 +23,75 @@ main{padding:30px 14px 40px}h1{font-size:clamp(21px,6vw,28px);letter-spacing:0}h
 .book{display:block;border-radius:14px}.list{border:0;padding:4px 14px}.list:after{display:none}.question{padding:13px 3px;font-size:16px}.question small{font-size:17px}.question i{transform:rotate(135deg)}.on i{transform:rotate(-45deg)}.on.question{border:0}
 .detail{display:grid;grid-template-columns:36% 1fr;gap:5px 12px;text-align:left;padding:2px 0 16px;border-bottom:1px solid #e1e7ed}.item:last-child .detail{border:0}.photo{grid-row:1/4;width:100%;height:auto;aspect-ratio:1;align-self:center}.photo svg{display:none}h2{font-size:16px;line-height:1.4;margin:0}.detail p{margin:0;font-size:13px}.buy{justify-self:start;font-size:14px;padding:8px 12px;gap:10px;margin-top:3px}footer{flex-direction:column;gap:16px;margin-top:25px}.guide{padding:11px 18px}nav{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.switch{display:flex;justify-content:center;background:white;gap:6px;padding:10px 4px;border-bottom:1px solid #dbe4ec}
+.switch a{font-size:14px;text-decoration:none;padding:6px 14px;border-radius:6px}
+.switch a[aria-current]{background:#164880;color:white}
+[hidden]{display:none!important}
+main{padding-top:32px}
+.modeB{background:#153e73;color:white}
+.modeB nav,.modeB .switch{color:#164880}
+.modeB main,.modeC main{max-width:1170px}
+.modeB main{display:grid;grid-template-columns:1fr auto;align-items:center;gap:26px}
+.modeB header{text-align:left}.modeB header p{color:#d6e9fc;margin:5px 0 0}
+.modeB .tabs button,.modeC .tabs button{height:52px;border-radius:40px;padding:0 18px;color:#164880;font-size:16px}
+.modeB .tabs button[aria-pressed=true],.modeC .tabs button[aria-pressed=true]{background:#ffdf70}
+.modeB .tabs .pet,.modeC .tabs .pet{display:none}
+.modeB footer{margin:0;grid-column:1/-1}
+#shop{grid-column:1/-1;display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:14px}
+#shop a{display:flex;text-align:left;align-items:center;background:white;color:#164880;border-radius:14px;text-decoration:none;padding:16px;gap:14px;transition:transform .22s}
+#shop a:hover{transform:translateY(-4px)}
+#shop img{width:45%;border-radius:8px}
+#shop a:first-child{grid-row:span 2;flex-direction:column;justify-content:center;text-align:center}
+#shop a:first-child img{width:72%;max-width:255px}
+#shop a:first-child b{font-size:24px}
+#shop b,#shop small,#shop em{display:block}
+#shop small{color:#63768a}#shop em{margin-top:10px;font-size:14px;font-style:normal;text-decoration:underline;text-underline-offset:4px}
+#shop b{font-size:18px;line-height:1.4;margin:5px 0}
+.modeC{background:white}
+.modeC main{display:grid;grid-template-columns:38% 1fr;column-gap:7%;text-align:left}
+.modeC header,.modeC .tabs,#progress{grid-column:1}
+.modeC h1{font-size:clamp(28px,3.3vw,42px);line-height:1.4}
+.modeC .tabs{justify-content:start}.modeC header p{margin:10px 0 18px}
+.modeC .tabs button{height:42px}
+#steps{grid-column:2;grid-row:1/5}
+#steps label{display:flex;align-items:center;gap:14px;cursor:pointer;flex:1}
+#steps input{width:23px;height:23px;accent-color:#164880;flex-shrink:0;cursor:pointer;margin:0}
+#steps article{display:flex;align-items:center;gap:12px;padding:19px 0;border-bottom:1px dashed #b9cbd7}
+#steps label:has(:checked) b{text-decoration:line-through;color:#647e92}
+#steps b{font-size:18px}
+#steps small{display:block;color:#63768a;margin-bottom:2px}
+#steps a{font-size:14px;font-weight:650}
+#progress{margin-top:24px;background:#fbf4e9;border-radius:50% 50% 14px 14px;position:relative;padding:138px 24px 18px;text-align:center;align-self:start}
+#progress .pet{display:block;position:absolute;width:174px;height:126px;bottom:78px;left:50%;transform:translateX(-50%)}
+#progress progress{display:block;margin:9px auto;width:100%;height:12px;accent-color:#1f4e8c}
+.modeC footer{grid-column:1/-1;background:#edf5fc;padding:22px;border-radius:12px}
+@media(max-width:980px){#shop{grid-template-columns:1fr 1fr}#shop a:first-child{grid-column:1/-1;grid-row:auto;flex-direction:row;text-align:left}#shop a:first-child img{width:185px}.modeB .tabs,.modeC .tabs{gap:6px}.modeB .tabs button,.modeC .tabs button{padding:0 12px}}
+@media(max-width:740px){
+.switch a{font-size:13px;padding:6px 8px}
+.modeB main,.modeC main{display:block;text-align:center;padding-top:23px}
+.modeB header{text-align:center}.modeB .tabs,.modeC .tabs{justify-content:center;margin:16px auto}
+.modeB .tabs button{height:42px}
+#shop{gap:10px}#shop a{padding:12px 8px;flex-direction:column;text-align:center;gap:6px}
+#shop img{width:88%}#shop a:first-child img{width:46%}
+#shop a:first-child b{font-size:18px}#shop b{font-size:15px}#shop small,#shop em{font-size:12px}
+.modeB footer{margin-top:24px}
+.modeC h1{font-size:25px}#steps{text-align:left}#steps b{font-size:15px}#steps a{font-size:13px;max-width:34%;text-align:right}#steps label{gap:8px}#steps article{padding:14px 0;gap:4px}
+#progress{padding:18px 16px 14px 105px;border-radius:14px;margin-top:0;font-size:14px}
+#progress .pet{width:105px;height:100%;bottom:0;left:0;transform:none}
+.modeC footer{padding:16px 4px}
+}
+#progress .pet img{width:110%;left:-8%;top:-5%}
+.tabs .pet img{width:116%;left:-9%}
+.tabs button:first-child img{top:0}
+.modeB .tabs button,.modeC .tabs button{transition:none}
+@media(max-width:740px){#progress .pet img{width:98%;left:0;top:1%}}
 </style></head>
 <body><nav><a href="../../">← 提案總覽</a><span>BB04　新手爸媽入門指南</span></nav>
+<div class="switch" aria-label="切換提案"><a href="#A">A 需求手冊</a><a href="#B">B 商品選購</a><a href="#C">C 到家清單</a></div>
 <main><header><h1>第一次養毛孩，<span>從這裡開始<svg viewBox="0 0 200 20" fill="none" stroke="#ffdd69" stroke-width="6" stroke-linecap="round"><path d="M5 14Q83 1 195 8M37 16Q105 10 158 13"/></svg></span></h1><p>迎接毛孩回家，你想先準備什麼？</p></header>
 <div class="tabs" role="group" aria-label="選擇毛孩"><button aria-pressed="true"><span class="pet"></span>狗狗爸媽</button><button aria-pressed="false"><span class="pet"></span>貓貓爸媽</button></div>
 <div class="book"><div class="list"></div></div>
-<footer><a class="calc" href="https://www.bluebaypetfood.com/pages/bluebaycalc">每天吃多少？試算餵食量</a><a class="guide"></a></footer>
+<div id="shop" hidden></div><div id="progress" hidden></div><div id="steps" hidden></div><footer><a class="calc" href="https://www.bluebaypetfood.com/pages/bluebaycalc">每天吃多少？試算餵食量</a><a class="guide"></a></footer>
 </main>
 <script>
 const products=[
@@ -137,11 +200,52 @@ function pick(i){
  panel.querySelector('img').onerror=e=>{e.target.parentElement.style.display='none'}
  ;(mobile.matches?list.children[i]:book).append(panel)
 }
+const shop=document.querySelector('#shop'),steps=document.querySelector('#steps'),progress=document.querySelector('#progress'),header=document.querySelector('header'),original=header.innerHTML
+const checked=[new Set(),new Set()]
+let mode
+function updateProgress(){
+ const count=checked[pet].size
+ progress.innerHTML=tabs[pet].firstChild.outerHTML+'<b>'+(count===5?'準備好了，歡迎回家！':'已準備 '+count+' / 5 項')+'</b><progress aria-label="準備進度" max="5" value="'+count+'"></progress>'
+}
+function switchMode(){
+ mode=['B','C'].includes(location.hash.slice(1))?location.hash.slice(1):'A'
+ document.body.className='mode'+mode
+ document.querySelectorAll('.switch a').forEach(a=>{if(a.hash==='#'+mode)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
+ book.hidden=mode!=='A';shop.hidden=mode!=='B';steps.hidden=progress.hidden=mode!=='C'
+ header.innerHTML=mode==='A'?original:mode==='B'?'<h1>新手爸媽的第一張購物單</h1><p>從第一餐到日常用品，挑一件現在用得上的。</p>':'<h1>接毛孩回家<br>我準備好了嗎？</h1><p>勾選已經準備好的事，看看還缺什麼。</p>'
+ show(pet)
+}
 function show(n){
+ clearTimeout(hoverTimer)
+
  pet=n
  tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(n===i)))
  guide.textContent=n?'新手貓爸媽完整攻略':'新手狗爸媽完整攻略'
  guide.href='https://www.bluebaypetfood.com/pages/'+(n?'cat':'dog')+'-owner-passport-1-1'
+ shop.replaceChildren();steps.replaceChildren();progress.replaceChildren()
+ if(mode==='B'){
+  for(const [q,title,tip,cta,photo,url] of products[n]){
+   const link=document.createElement('a');link.href=url
+   link.innerHTML=`<img src="${photo}" alt=""><div><small>${q}</small><b>${title}</b><em>${cta} →</em></div>`
+   shop.append(link)
+  }
+  return
+ }
+ if(mode==='C'){
+  const topics=['到家前','第一餐','熟悉環境後','日常餵食','一起玩']
+  const tasks=[n?'備好砂盆和貓砂':'準備食碗和水碗','確認原本吃的主食','挑選想試的小包裝','認識濕食的選擇',n?'留點零食培養感情':'準備訓練小獎勵']
+  const links=[n?'貓砂':'餐碗',n?'幼貓主食':'幼犬主食','試吃包',n?'主食罐':'餐包','凍乾零食']
+  ;[4,0,1,2,3].forEach((idx,j)=>{
+   const row=document.createElement('article')
+   row.innerHTML=`<label><input type="checkbox"><span><small>0${j+1}　${topics[j]}</small><b>${tasks[j]}</b></span></label><a href="${products[n][idx][4]}">${links[j]} →</a>`
+   const input=row.querySelector('input')
+   input.checked=checked[n].has(j)
+   input.onchange=()=>{if(input.checked)checked[n].add(j);else checked[n].delete(j);updateProgress()}
+   steps.append(row)
+  })
+  updateProgress()
+  return
+ }
  list.replaceChildren()
  products[n].forEach(([q],i)=>{
   const row=document.createElement('div');row.className='item'
@@ -161,6 +265,7 @@ tabs.forEach((b,i)=>{
  }
  b.onclick=()=>show(i)
 })
-mobile.onchange=()=>pick(Math.max(0,selected))
-show(0)
+mobile.onchange=()=>{if(mode==='A')pick(Math.max(0,selected))}
+window.onhashchange=switchMode
+switchMode()
 </script></body></html>
