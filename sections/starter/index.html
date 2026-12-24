@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>倍力｜新手爸媽入門指南</title>
+<title>倍力｜新客選購指南</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#164880;font:16px/1.6 system-ui,"Microsoft JhengHei",sans-serif;background:#fdfaf5}nav{display:flex;justify-content:space-between;align-items:center;padding:13px 4%;background:white;font-size:14px;border-bottom:1px solid #ede9e1}a{color:inherit;text-underline-offset:5px}button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}a:focus-visible,button:focus-visible{outline:3px solid #168bc7;outline-offset:2px}
 main{max-width:1080px;margin:auto;padding:44px 36px 64px;text-align:center}h1,h2,p{margin:0}h1{font-size:clamp(28px,3vw,39px);letter-spacing:.035em;line-height:1.4}h1 span{position:relative;white-space:nowrap}h1 svg{position:absolute;bottom:-9px;left:0;width:100%;z-index:-1}header p{margin:16px auto 22px;color:#566779;letter-spacing:.04em}
@@ -82,35 +82,45 @@ main{padding-top:32px}
 }
 #progress .pet img{width:110%;left:-8%;top:-5%}
 .tabs .pet img{width:116%;left:-9%}
-.tabs button:first-child img{top:0}
+.tabs button:first-child img{top:5%}
 .modeB .tabs button,.modeC .tabs button{transition:none}
 @media(max-width:740px){#progress .pet img{width:98%;left:0;top:1%}}
+footer .guide{background:none;color:inherit;padding:0;text-decoration:underline;font-size:15px;font-weight:400}
+footer .guide:after{display:none}
+footer .guide:hover{background:none}
+footer .first{background:#ffdf70;color:#163f73;padding:11px 22px;border-radius:8px;font-weight:700;text-decoration:none}
+footer .first:hover{background:#ffd34c}
+#steps label:has(:checked) b{text-decoration:none;color:#164880;background:linear-gradient(transparent 70%,#ffe78a 70%)}
+.filter{display:block;margin:6px auto 0;text-decoration:underline;font-size:14px}
+.filter:disabled{opacity:.5;text-decoration:none;cursor:default}
+#progress .pet{bottom:90px}
+@media(max-width:740px){#progress .pet{bottom:0}footer{gap:11px}.modeC footer{gap:11px}#steps a{flex-shrink:0}}
 </style></head>
-<body><nav><a href="../../">← 提案總覽</a><span>BB04　新手爸媽入門指南</span></nav>
-<div class="switch" aria-label="切換提案"><a href="#A">A 需求手冊</a><a href="#B">B 商品選購</a><a href="#C">C 到家清單</a></div>
-<main><header><h1>第一次養毛孩，<span>從這裡開始<svg viewBox="0 0 200 20" fill="none" stroke="#ffdd69" stroke-width="6" stroke-linecap="round"><path d="M5 14Q83 1 195 8M37 16Q105 10 158 13"/></svg></span></h1><p>迎接毛孩回家，你想先準備什麼？</p></header>
+<body><nav><a href="../../">← 提案總覽</a><span>BB04　倍力新客選購指南</span></nav>
+<div class="switch" aria-label="切換提案"><a href="#A">A 需求手冊</a><a href="#B">B 商品選購</a><a href="#C">C 首購清單</a></div>
+<main><header><h1>第一次買倍力，<span>從這裡開始<svg viewBox="0 0 200 20" fill="none" stroke="#ffdd69" stroke-width="6" stroke-linecap="round"><path d="M5 14Q83 1 195 8M37 16Q105 10 158 13"/></svg></span></h1><p>從試吃到換糧，今天想替毛孩挑什麼？</p></header>
 <div class="tabs" role="group" aria-label="選擇毛孩"><button aria-pressed="true"><span class="pet"></span>狗狗爸媽</button><button aria-pressed="false"><span class="pet"></span>貓貓爸媽</button></div>
 <div class="book"><div class="list"></div></div>
-<div id="shop" hidden></div><div id="progress" hidden></div><div id="steps" hidden></div><footer><a class="calc" href="https://www.bluebaypetfood.com/pages/bluebaycalc">每天吃多少？試算餵食量</a><a class="guide"></a></footer>
+<div id="shop" hidden></div><div id="progress" hidden></div><div id="steps" hidden></div><footer><a class="calc" href="https://www.bluebaypetfood.com/pages/bluebaycalc">每天吃多少？試算餵食量</a><a class="guide"></a><a class="first" href="https://www.bluebaypetfood.com/categories/freeshipping-new">逛首購優惠組合　→</a></footer>
 </main>
 <script>
 const products=[
  [
   [
-   "剛帶幼犬回家",
-   "幼犬首選組",
-   "從 S30 犬糧、寶飽粥到羊奶粉，一起認識。",
-   "看看幼犬組合",
-   "https://shoplineimg.com/5d75ea2814d2b000015a9c68/6a6c7b10cea330f4b8624727/750x.png?",
-   "https://www.bluebaypetfood.com/products/dog-food-lilbowl-s30-goats-milk-set"
-  ],
-  [
-   "不確定牠喜歡哪一味",
+   "想先試試牠喜歡的口味",
    "S30 犬糧試吃組",
    "先用小包裝試口味，再決定買哪一款。",
    "挑選試吃包",
    "https://shoplineimg.com/5d75ea2814d2b000015a9c68/6a320612cb5f846999f50223/750x.png?",
    "https://www.bluebaypetfood.com/products/s30-professional-formula-50g-5"
+  ],
+  [
+   "想換一款日常乾糧",
+   "S30 鮭魚甜薯犬糧",
+   "喜歡魚肉口味？看看鮭魚搭配甜薯的配方。",
+   "看看配方",
+   "https://shoplineimg.com/5d75ea2814d2b000015a9c68/6a8ea78424b251d8f2b9e764/750x.jpg?",
+   "https://www.bluebaypetfood.com/products/dog-dryfood-s30-salmon-1500"
   ],
   [
    "想替乾糧加點變化",
@@ -121,7 +131,7 @@ const products=[
    "https://www.bluebaypetfood.com/products/dog-food-lilbowl-all"
   ],
   [
-   "開始練習坐下和等待",
+   "想找一款日常小獎勵",
    "TREAT TIME 原肉凍乾",
    "練習時把凍乾分成小塊，完成動作就給獎勵。",
    "看看凍乾",
@@ -129,30 +139,30 @@ const products=[
    "https://www.bluebaypetfood.com/products/freeze-dried-all"
   ],
   [
-   "想準備第一套餐具",
-   "好食光不鏽鋼碗",
-   "吃飯、喝水各一碗，挑個喜歡的顏色。",
-   "挑選餐碗",
-   "https://shoplineimg.com/5d75ea2814d2b000015a9c68/6abcb3ec51ad37b5415a3cc6/750x.png?",
-   "https://www.bluebaypetfood.com/products/stainless-steel-pet-bowl"
+   "剛帶幼犬回家",
+   "幼犬首選組",
+   "從 S30 犬糧、寶飽粥到羊奶粉，一起認識。",
+   "看看幼犬組合",
+   "https://shoplineimg.com/5d75ea2814d2b000015a9c68/6a6c7b10cea330f4b8624727/750x.png?",
+   "https://www.bluebaypetfood.com/products/dog-food-lilbowl-s30-goats-milk-set"
   ]
  ],
  [
   [
-   "剛帶幼貓回家",
-   "海島貓罐幼貓組",
-   "鮮嫩虱目魚、山林雙雞，從兩種口味開始。",
-   "看看幼貓組合",
-   "https://shoplineimg.com/5d75ea2814d2b000015a9c68/6406dcece179496f76dee322/750x.jpg?",
-   "https://www.bluebaypetfood.com/products/chill-island-kitten"
-  ],
-  [
-   "擔心主子不賞臉",
+   "想先試試牠喜歡的口味",
    "Sense 貓糧試吃組",
    "先試三小包，看看牠最先吃光哪一碗。",
    "挑選試吃包",
    "https://shoplineimg.com/5d75ea2814d2b000015a9c68/689183e1219a700018698535/750x.png?",
    "https://www.bluebaypetfood.com/products/ani-sample-toy-1"
+  ],
+  [
+   "想換一款日常乾糧",
+   "Sense 三種魚貓糧",
+   "從魚肉口味開始，看看三種魚與台灣鱉蛋的搭配。",
+   "看看配方",
+   "https://shoplineimg.com/5d75ea2814d2b000015a9c68/686e4b641641e900103d0ed9/750x.jpg?",
+   "https://www.bluebaypetfood.com/products/sense-skin-400"
   ],
   [
    "想幫牠多補點水",
@@ -163,7 +173,7 @@ const products=[
    "https://www.bluebaypetfood.com/products/canned-cat-chill-24set-only"
   ],
   [
-   "想和貓咪熟悉一點",
+   "想找一款日常小獎勵",
    "TREAT TIME 原肉凍乾",
    "準備一小塊凍乾，等牠自己靠近你。",
    "看看凍乾",
@@ -171,12 +181,12 @@ const products=[
    "https://www.bluebaypetfood.com/products/freeze-dried-all"
   ],
   [
-   "第一次當鏟屎官",
-   "倍力銀離子除臭礦砂",
-   "挑選貓砂時，可以先看看結團力和除臭表現。",
-   "認識貓砂",
-   "https://shoplineimg.com/5d75ea2814d2b000015a9c68/6ac8c79d24e78b4220562aa1/750x.png?",
-   "https://www.bluebaypetfood.com/products/triple-purift-cat-litter-4500g"
+   "剛帶幼貓回家",
+   "海島貓罐幼貓組",
+   "鮮嫩虱目魚、山林雙雞，從兩種口味開始。",
+   "看看幼貓組合",
+   "https://shoplineimg.com/5d75ea2814d2b000015a9c68/6406dcece179496f76dee322/750x.jpg?",
+   "https://www.bluebaypetfood.com/products/chill-island-kitten"
   ]
  ]
 ]
@@ -205,22 +215,25 @@ const checked=[new Set(),new Set()]
 let mode
 function updateProgress(){
  const count=checked[pet].size
- progress.innerHTML=tabs[pet].firstChild.outerHTML+'<b>'+(count===5?'準備好了，歡迎回家！':'已準備 '+count+' / 5 項')+'</b><progress aria-label="準備進度" max="5" value="'+count+'"></progress>'
+ progress.innerHTML=tabs[pet].firstChild.outerHTML+'<b aria-live="polite">'+(count?'已選 '+count+' 款':'選一款想試的商品')+'</b><button class="filter" '+(!count?'disabled':'')+'>'+(filtered?'顯示全部商品':'只看已選商品')+'</button>'
+ progress.querySelector('button').onclick=()=>{filtered=!filtered;updateProgress();progress.querySelector('button').focus()}
+ steps.querySelectorAll('article').forEach((row,i)=>row.hidden=filtered&&!checked[pet].has(i))
 }
+let filtered=false
 function switchMode(){
  mode=['B','C'].includes(location.hash.slice(1))?location.hash.slice(1):'A'
  document.body.className='mode'+mode
  document.querySelectorAll('.switch a').forEach(a=>{if(a.hash==='#'+mode)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
  book.hidden=mode!=='A';shop.hidden=mode!=='B';steps.hidden=progress.hidden=mode!=='C'
- header.innerHTML=mode==='A'?original:mode==='B'?'<h1>新手爸媽的第一張購物單</h1><p>從第一餐到日常用品，挑一件現在用得上的。</p>':'<h1>接毛孩回家<br>我準備好了嗎？</h1><p>勾選已經準備好的事，看看還缺什麼。</p>'
+ header.innerHTML=mode==='A'?original:mode==='B'?'<h1>初次見面，先嚐一口</h1><p>先挑小包裝試口味，也可以直接逛主食和零食。</p>':'<h1>第一次買倍力<br>想先試哪幾款？</h1><p>勾選有興趣的品項，整理你的首購清單。</p>'
  show(pet)
 }
 function show(n){
  clearTimeout(hoverTimer)
 
- pet=n
+ filtered=false;pet=n
  tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(n===i)))
- guide.textContent=n?'新手貓爸媽完整攻略':'新手狗爸媽完整攻略'
+ guide.textContent=n?'剛養貓？看新手攻略':'剛養狗？看新手攻略'
  guide.href='https://www.bluebaypetfood.com/pages/'+(n?'cat':'dog')+'-owner-passport-1-1'
  shop.replaceChildren();steps.replaceChildren();progress.replaceChildren()
  if(mode==='B'){
@@ -232,15 +245,13 @@ function show(n){
   return
  }
  if(mode==='C'){
-  const topics=['到家前','第一餐','熟悉環境後','日常餵食','一起玩']
-  const tasks=[n?'備好砂盆和貓砂':'準備食碗和水碗','確認原本吃的主食','挑選想試的小包裝','認識濕食的選擇',n?'留點零食培養感情':'準備訓練小獎勵']
-  const links=[n?'貓砂':'餐碗',n?'幼貓主食':'幼犬主食','試吃包',n?'主食罐':'餐包','凍乾零食']
-  ;[4,0,1,2,3].forEach((idx,j)=>{
+  const topics=['小包試吃','日常主食','乾濕搭配','零食獎勵',n?'幼貓專區':'幼犬專區']
+  products[n].forEach(([q,title,tip,cta,photo,url],j)=>{
    const row=document.createElement('article')
-   row.innerHTML=`<label><input type="checkbox"><span><small>0${j+1}　${topics[j]}</small><b>${tasks[j]}</b></span></label><a href="${products[n][idx][4]}">${links[j]} →</a>`
+   row.innerHTML=`<label><input type="checkbox"><span><small>0${j+1}　${topics[j]}</small><b>${title}</b></span></label><a href="${url}">看商品 →</a>`
    const input=row.querySelector('input')
    input.checked=checked[n].has(j)
-   input.onchange=()=>{if(input.checked)checked[n].add(j);else checked[n].delete(j);updateProgress()}
+   input.onchange=()=>{if(input.checked)checked[n].add(j);else checked[n].delete(j);if(!checked[n].size)filtered=false;updateProgress()}
    steps.append(row)
   })
   updateProgress()
