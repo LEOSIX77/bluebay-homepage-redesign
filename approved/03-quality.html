@@ -37,7 +37,7 @@
 .bb03 .cover .stage { width: min(780px, 89vw); margin: 0px auto; height: clamp(350px, 41vw, 410px); --size: clamp(265px,34vw,348px); }
 .bb03 .stage::before { top: 23%; height: 130%; }
 .bb03 .actor { position: absolute; bottom: 0px; left: var(--x); width: 23%; height: 100%; padding: 0px; transform: translateX(-50%); outline-offset: -3px; }
-.bb03 .pose, .bb03 .pup { display: block; position: absolute; bottom: 0px; left: 50%; width: var(--size); aspect-ratio: 1 / 1; background: url(https://leosix77.github.io/bluebay-homepage-redesign/sections/quality/cast.png) var(--pos)/200% 200% no-repeat; translate: -50%; pointer-events: none; filter: url("#bb03-edge"); transition: transform 0.4s; }
+.bb03 .pose, .bb03 .pup { display: block; position: absolute; bottom: 0px; left: 50%; width: var(--size); aspect-ratio: 1 / 1; background: url(https://leosix77.github.io/bluebay-homepage-redesign/approved/preview-assets/cast.webp) var(--pos)/200% 200% no-repeat; translate: -50%; pointer-events: none; filter: url("#bb03-edge"); transition: transform 0.4s; }
 .bb03 .actor:nth-of-type(1) { --x: 27%; --pos: 0 0; }
 .bb03 .actor:nth-of-type(2) { --x: 50%; --pos: 100% 0; z-index: 2; }
 .bb03 .actor:nth-of-type(3) { --x: 73%; --pos: 0 100%; }
@@ -86,7 +86,7 @@
 .bb03 .stage::before { display: none; }
 .bb03 .research { position: absolute; inset: 0px; z-index: -1; pointer-events: none; }
 .bb03 .research > svg:first-child { width: 149%; height: 100%; position: absolute; left: -24.5%; bottom: -4%; }
-.bb03 .chem, .bb03 .helix { position: absolute; aspect-ratio: 3 / 4; filter: brightness(0) invert(1); background: url("https://leosix77.github.io/bluebay-homepage-redesign/sections/quality/white-ink.png") left center / 200% 100% no-repeat; opacity: 0.95; animation: 6s ease-in-out 0s infinite alternate none running bb03Float; }
+.bb03 .chem, .bb03 .helix { position: absolute; aspect-ratio: 3 / 4; filter: brightness(0) invert(1); background: url("https://leosix77.github.io/bluebay-homepage-redesign/approved/preview-assets/white-ink.webp") left center / 200% 100% no-repeat; opacity: 0.95; animation: 6s ease-in-out 0s infinite alternate none running bb03Float; }
 .bb03 .chem { left: -8%; top: 41%; width: 16%; }
 .bb03 .helix { right: -7%; top: 34%; width: 16%; background-position: right center; animation-delay: -3s; }
 @keyframes bb03Float {
@@ -100,9 +100,9 @@
 .bb03 .actor:nth-of-type(3) .speech { left: 81%; top: 4%; rotate: 3deg; }
 .bb03 .pup { pointer-events: auto; rotate: 0deg; bottom: 3%; left: 3%; padding: 0px; filter: none; background: none; }
 .bb03 .pup::before, .bb03 .kitten { content: ""; display: block; aspect-ratio: 1 / 1; background: 0px 0px / 200% 200% no-repeat; filter: url("#bb03-edge"); }
-.bb03 .pup::before { background-image: url("https://leosix77.github.io/bluebay-homepage-redesign/sections/quality/cast.png"); background-position: 100% 100%; rotate: -8deg; transition: transform 0.28s; }
+.bb03 .pup::before { background-image: url("https://leosix77.github.io/bluebay-homepage-redesign/approved/preview-assets/cast.webp"); background-position: 100% 100%; rotate: -8deg; transition: transform 0.28s; }
 .bb03 .talk .pup::before { transform: translateY(-5%) rotate(-6deg); }
-.bb03 .kitten { position: absolute; right: -5%; bottom: 3%; width: 18%; z-index: 4; rotate: 5deg; aspect-ratio: 2 / 3; background: url("https://leosix77.github.io/bluebay-homepage-redesign/sections/quality/cat.png") center center / contain no-repeat; pointer-events: none; }
+.bb03 .kitten { position: absolute; right: -5%; bottom: 3%; width: 18%; z-index: 4; rotate: 5deg; aspect-ratio: 2 / 3; background: url("https://leosix77.github.io/bluebay-homepage-redesign/approved/preview-assets/cat.webp") center center / contain no-repeat; pointer-events: none; }
 .bb03 .talk .actor .speech { opacity: 0; }
 .bb03 .talk .pup .speech { opacity: 1; transform: none; }
 .bb03 .pup .speech { top: -20%; left: 44%; background: rgb(255, 230, 144); rotate: -5deg; }
@@ -158,7 +158,7 @@
 .bb03 .quality-card { padding: 14px 12px; gap: 5px 8px; }
 .bb03 .quality-card h2 { font-size: 16px; }
 }
-.bb03 .actor:nth-of-type(3) .pose { background: url("https://leosix77.github.io/bluebay-homepage-redesign/sections/quality/doctor.png") center bottom / contain no-repeat; filter: none; width: calc(var(--size)*.8685); bottom: calc(var(--size)*.075); }
+.bb03 .actor:nth-of-type(3) .pose { background: url("https://leosix77.github.io/bluebay-homepage-redesign/approved/preview-assets/doctor.webp") center bottom / contain no-repeat; filter: none; width: calc(var(--size)*.8685); bottom: calc(var(--size)*.075); }
 @media (min-width: 721px){
 .bb03 .cover .stage { height: calc(var(--size) + 124px); }
 .bb03 .actor .pose { transform-origin: 50% 100%; }
@@ -236,6 +236,64 @@
 .bb03 .quality-card {color:#174578!important;text-decoration:none!important}
 .bb03 .controls button {color:white!important}
 .bb03 .actor {background:none!important}
+
+/* BB warm start */
+body .bb03{--gray:#FBF4E9;background:linear-gradient(#FBF4E9 8%,#FDFAF5 52%);padding-bottom:clamp(18px,2vw,32px)}
+body .bb03 .cover .ribbon{width:100%;margin:-45px auto 0;padding:18px 4% 8px;background:var(--blue);isolation:isolate;overflow:clip}
+body .bb03 .ribbon::before{content:none}
+body .bb03 .quality-cards::before{content:"";position:absolute;inset:50% -100vw -12px;background:#FDFAF5;z-index:-1}
+body .bb03 .controls-anchor{position:relative}
+.bb03 .ink-details{display:none}
+@media(min-width:721px){
+body .bb03 .ink-details{display:block;position:absolute;inset:0;pointer-events:none;opacity:.26;filter:brightness(0) invert(1)}
+.bb03 .ink-details span{position:absolute;top:var(--y);width:var(--size);aspect-ratio:1;background:url(https://leosix77.github.io/bluebay-homepage-redesign/approved/preview-assets/ink-details.webp) var(--cell)/300% 200% no-repeat;translate:-50% -50%;rotate:var(--angle)}
+.bb03 .ink-details span:nth-child(-n+3){left:calc(50% - var(--d))}
+.bb03 .ink-details span:nth-child(n+4){left:calc(50% + var(--d))}
+.bb03 .ink-details span:nth-child(1){--cell:0 0;--size:70px;--d:min(44vw,720px);--y:53px;--angle:-11deg}
+.bb03 .ink-details span:nth-child(2){--cell:50% 0;--size:44px;--d:min(37vw,565px);--y:15px;--angle:11deg}
+.bb03 .ink-details span:nth-child(3){--cell:100% 0;--size:47px;--d:min(27vw,430px);--y:22px;--angle:-12deg}
+.bb03 .ink-details span:nth-child(4){--cell:0 100%;--size:73px;--d:min(43vw,715px);--y:29px;--angle:-13deg}
+.bb03 .ink-details span:nth-child(5){--cell:50% 100%;--size:54px;--d:min(36vw,568px);--y:18px;--angle:12deg}
+.bb03 .ink-details span:nth-child(6){--cell:100% 100%;--size:46px;--d:min(27vw,430px);--y:21px;--angle:-19deg}
+}
+@media(min-width:1220px){
+.bb03 .ink-details span:nth-child(5){--d:min(39vw,576px);--y:76px}
+}
+@media(max-width:1160px){
+.bb03 .ink-details span:nth-child(3),.bb03 .ink-details span:nth-child(6){display:none}
+.bb03 .ink-details span:nth-child(1){--y:24px;--size:56px}
+.bb03 .ink-details span:nth-child(4){--y:24px;--size:54px;--d:44vw}
+}
+body .bb03 .actor:nth-of-type(3) .pose{width:calc(var(--size)*.8685*1.03)}
+body .bb03 .roster{width:min(538px,66vw);gap:8px;align-items:stretch;transform:none;padding:0;margin:0 auto 13px}
+body .bb03 .roster .name{color:#dceafa;background:transparent;border:0;box-shadow:none;padding:0;min-height:46px;align-content:start;font-size:13px;line-height:1.35}
+body .bb03 .roster .name b{font-size:21px;font-weight:700;color:white;letter-spacing:.045em;margin-right:7px}
+body .bb03 .roster .name em{color:#dceafa;margin-top:2px;font-size:12px}
+@media(max-width:720px){
+ body .bb03 .roster .name{align-content:center;font-size:12px}
+ body .bb03 .roster .name b{font-size:19px}
+}
+body .bb03 .quality-card{box-shadow:0 4px 16px #243e5410;border:1px solid #173f6912}
+body .bb03 .controls{margin-inline:5%}
+body .bb03 .controls button{color:white!important;border-color:#ffffff75;background:#ffffff0d}
+@media(max-width:720px){
+ body .bb03 .cover .ribbon{margin-top:clamp(-36px,-8vw,-28px);padding:12px 4% 6px;background:#FDFAF5}
+ body .bb03 .actor:nth-of-type(3) .pose{width:calc(var(--size)*.864*1.03)}
+ body .bb03 .quality-cards{margin-top:10px}
+ body .bb03 .quality-cards::before{content:none}
+ body .bb03 .quality-card:first-child{position:relative;transform:none}
+ body .bb03 .quality-card:first-child::before{content:"";position:absolute;inset:-100vh -100vw 50%;background:var(--blue);z-index:-1}
+ body .bb03 .quality-card{padding:11px 10px;column-gap:7px}
+ body .bb03 .roster{margin:0 auto}
+ body .bb03 .roster{width:min(46vw,220px);height:58px;transform:none;padding:0}
+ body .bb03 .roster .name{height:58px;padding:2px}
+ body .bb03 .controls-anchor{padding-bottom:2px}
+ body .bb03 .controls{padding:0;margin-inline:0}
+ body .bb03 .controls button{padding:9px}
+ body .bb03 .controls button:nth-child(2){right:35px;padding:5px}
+}
+@media(max-width:365px){body .bb03 .roster{transform:translateX(-10px)}}
+/* BB warm end */
 </style>
 <div class="bb03">
 <section class="cover">
@@ -256,7 +314,7 @@
 <button type="button" class="pup" aria-label="倍力狗狗吉祥物" aria-pressed="false"><span class="speech">倍力研發~誰買誰誇</span></button>
 <span class="kitten" role="img" aria-label="倍力貓咪吉祥物"></span></div>
 <div class="controls"><button type="button" aria-label="上一位">←</button><button>暫停輪播</button><button type="button" aria-label="下一位">→</button></div>
-<div class="ribbon"><div class="controls-anchor"></div>
+<div class="ribbon"><div class="controls-anchor"><div class="ink-details" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
 <!-- 三張卡片與連結 -->
 <div class="quality-cards">
 <a class="quality-card" href="https://www.bluebaypetfood.com/pages/our-story">

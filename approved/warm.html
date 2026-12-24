@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>倍力｜首頁暖灰配色比較</title>
+<title>倍力｜首頁首頁定案預覽</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#193b66;background:white;font:14px system-ui,sans-serif;display:flex;flex-direction:column;height:100dvh}
 header,div,button{display:flex;align-items:center;gap:12px}header{padding:10px 3%;justify-content:space-between;border-bottom:1px solid #dedede}
@@ -10,143 +10,30 @@ iframe{width:100%;flex:1;min-height:0;border:none}
 small{font-size:13px} @media(max-width:800px){small,strong{display:none}header,div{gap:3px}button{padding:7px 8px}i{width:12px;height:12px}}
 </style>
 <header><a href="./">← 定稿區塊</a><strong>商品分類　／　品牌理念　／　專業團隊</strong>
-<div><button data-mode="warm"><i style="--c:#FDFAF5"></i><i style="--c:#FBF4E9"></i>暖灰<small>#FDFAF5 · #FBF4E9</small></button><button data-mode="original">原灰底</button></div></header>
+<div><button data-mode="warm"><i style="--c:#FDFAF5"></i><i style="--c:#FBF4E9"></i>暖灰<small>#FDFAF5 · #FBF4E9</small></button><button data-mode="original">原灰參考</button></div></header>
 <iframe title="倍力首頁整體模擬" srcdoc="<p style='text-align:center;color:#164880'>正在載入三段定稿…</p>"></iframe>
 <script>
 const frame=document.querySelector('iframe'),buttons=document.querySelectorAll('button')
 function apply(){
  const mode=location.hash==='#original'?'original':'warm'
  buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode))
- try{frame.contentDocument.documentElement.dataset.mode=mode}catch{}
+
 }
 buttons.forEach(b=>b.onclick=()=>location.hash=b.dataset.mode)
-window.onhashchange=apply
+
 apply()
-const styles=`
-body{margin:0}
-body .bb02{--art:calc((min(100vw,1190px) - 4vw)*1.254/6);max-width:1340px;padding-inline:0;overflow:clip;padding-block:clamp(24px,3vw,46px)}
-body .bb02 .art{width:var(--art);left:calc(50% - var(--art)/2 + var(--x))}
-body .bb02 a{height:calc(var(--art)*.992);width:100%;aspect-ratio:auto}
-body .bb02.offscreen *{animation-play-state:paused!important}
-@media(max-width:919px){
-body .bb02{--art:calc((min(100vw,590px) - 4vw)*1.254/3);max-width:670px;row-gap:16px}
-}
-@media(max-width:374px){
-body .bb02{--art:calc(90vw*1.254/2);padding-inline:2%;row-gap:16px}
-}
-#bb01-brand .bb01-copy .bb01-year{display:block;width:clamp(238px,24vw,302px);bottom:-57px;right:-18px;color:rgba(31,78,140,.15);line-height:0;transform:rotate(-5deg)}
-#bb01-brand .bb01-year svg{display:block;width:100%;height:auto}
-#bb01-brand .bb01-reference-art svg{stroke-width:2.25}
-#bb01-brand .bb01-intro{font-size:15px;text-wrap:pretty}
-#bb01-brand .bb01-promises article>p:last-child{font-size:14px}
-@media(max-width:919px){
- #bb01-brand .bb01-copy .bb01-year{width:min(45vw,calc(100% - 150px),225px);bottom:-24px;right:0}
- #bb01-brand .bb01-intro{font-size:14px;text-wrap:balance}
- #bb01-brand .bb01-promises article>p:last-child{font-size:clamp(11px,3.1vw,13px);letter-spacing:0}
-}
-@media(min-width:701px) and (max-width:919px){
- #bb01-brand .bb01-copy .bb01-year{width:24vw;bottom:-61px;right:-8px}
-}
-@media(max-width:700px){
- #bb01-brand .bb01-promises article{padding-inline:3px}
- #bb01-brand .bb01-promises article>p:last-child{font-size:clamp(12px,3.2vw,14px);max-width:4.4em;margin-inline:auto;line-height:1.55}
-}
-@media(min-width:500px) and (max-width:700px){
- #bb01-brand .bb01-promises article>p:last-child{max-width:none}
-}
-html[data-mode=warm] #bb01-brand{background:#FDFAF5;--bb01-gray:#FBF4E9}
-html[data-mode=warm] #bb01-brand .bb01-product-halo{background:#FBF4E9}
-html[data-mode=warm] .bb03{--gray:#FBF4E9;background:linear-gradient(#FBF4E9 8%,#FDFAF5 52%);padding-bottom:clamp(18px,2vw,32px)}
-html[data-mode=warm] .bb03 .cover .ribbon{width:100%;margin:-45px auto 0;padding:18px 4% 8px;background:var(--blue);isolation:isolate;overflow:clip}
-html[data-mode=warm] .bb03 .ribbon::before{content:none}
-html[data-mode=warm] .bb03 .quality-cards::before{content:"";position:absolute;inset:50% -100vw -12px;background:#FDFAF5;z-index:-1}
-html[data-mode=warm] .bb03 .controls-anchor{position:relative}
-.ink-details{display:none}
-@media(min-width:721px){
-html[data-mode=warm] .ink-details{display:block;position:absolute;inset:0;pointer-events:none;opacity:.26;filter:brightness(0) invert(1)}
-.ink-details span{position:absolute;top:var(--y);width:var(--size);aspect-ratio:1;background:url(preview-assets/ink-details.webp) var(--cell)/300% 200% no-repeat;translate:-50% -50%;rotate:var(--angle)}
-.ink-details span:nth-child(-n+3){left:calc(50% - var(--d))}
-.ink-details span:nth-child(n+4){left:calc(50% + var(--d))}
-.ink-details span:nth-child(1){--cell:0 0;--size:70px;--d:min(44vw,720px);--y:53px;--angle:-11deg}
-.ink-details span:nth-child(2){--cell:50% 0;--size:44px;--d:min(37vw,565px);--y:15px;--angle:11deg}
-.ink-details span:nth-child(3){--cell:100% 0;--size:47px;--d:min(27vw,430px);--y:22px;--angle:-12deg}
-.ink-details span:nth-child(4){--cell:0 100%;--size:73px;--d:min(43vw,715px);--y:29px;--angle:-13deg}
-.ink-details span:nth-child(5){--cell:50% 100%;--size:54px;--d:min(36vw,568px);--y:18px;--angle:12deg}
-.ink-details span:nth-child(6){--cell:100% 100%;--size:46px;--d:min(27vw,430px);--y:21px;--angle:-19deg}
-}
-@media(min-width:1220px){
-.ink-details span:nth-child(5){--d:min(39vw,576px);--y:76px}
-}
-@media(max-width:1160px){
-.ink-details span:nth-child(3),.ink-details span:nth-child(6){display:none}
-.ink-details span:nth-child(1){--y:24px;--size:56px}
-.ink-details span:nth-child(4){--y:24px;--size:54px;--d:44vw}
-}
-html[data-mode=warm] .bb03 .actor:nth-of-type(3) .pose{width:calc(var(--size)*.8685*1.03)}
-html[data-mode=warm] .bb03 .roster{width:min(538px,66vw);gap:8px;align-items:stretch;transform:none;padding:0;margin:0 auto 13px}
-html[data-mode=warm] .bb03 .roster .name{color:#dceafa;background:transparent;border:0;box-shadow:none;padding:0;min-height:46px;align-content:start;font-size:13px;line-height:1.35}
-html[data-mode=warm] .bb03 .roster .name b{font-size:21px;font-weight:700;color:white;letter-spacing:.045em;margin-right:7px}
-html[data-mode=warm] .bb03 .roster .name em{color:#dceafa;margin-top:2px;font-size:12px}
-@media(max-width:720px){
- html[data-mode=warm] .bb03 .roster .name{align-content:center;font-size:12px}
- html[data-mode=warm] .bb03 .roster .name b{font-size:19px}
-}
-html[data-mode=warm] .bb03 .quality-card{box-shadow:0 4px 16px #243e5410;border:1px solid #173f6912}
-html[data-mode=warm] .bb03 .controls{margin-inline:5%}
-html[data-mode=warm] .bb03 .controls button{color:white!important;border-color:#ffffff75;background:#ffffff0d}
-@media(max-width:720px){
- html[data-mode=warm] .bb03 .cover .ribbon{margin-top:clamp(-36px,-8vw,-28px);padding:12px 4% 6px;background:#FDFAF5}
- html[data-mode=warm] .bb03 .actor:nth-of-type(3) .pose{width:calc(var(--size)*.864*1.03)}
- html[data-mode=warm] .bb03 .quality-cards{margin-top:10px}
- html[data-mode=warm] .bb03 .quality-cards::before{content:none}
- html[data-mode=warm] .bb03 .quality-card:first-child{position:relative;transform:none}
- html[data-mode=warm] .bb03 .quality-card:first-child::before{content:"";position:absolute;inset:-100vh -100vw 50%;background:var(--blue);z-index:-1}
- html[data-mode=warm] .bb03 .quality-card{padding:11px 10px;column-gap:7px}
- html[data-mode=warm] .bb03 .roster{margin:0 auto}
- html[data-mode=warm] .bb03 .roster{width:min(46vw,220px);height:58px;transform:none;padding:0}
- html[data-mode=warm] .bb03 .roster .name{height:58px;padding:2px}
- html[data-mode=warm] .bb03 .controls-anchor{padding-bottom:2px}
- html[data-mode=warm] .bb03 .controls{padding:0;margin-inline:0}
- html[data-mode=warm] .bb03 .controls button{padding:9px}
- html[data-mode=warm] .bb03 .controls button:nth-child(2){right:35px;padding:5px}
-}
-@media(max-width:365px){html[data-mode=warm] .bb03 .roster{transform:translateX(-10px)}}
-html[data-mode=warm] body{background:#FDFAF5}
-html[data-mode=warm] .bb02{background:#FDFAF5}
-`
+const styles='body{margin:0;background:#FDFAF5}'
 Promise.all(['02-category','01-brand','03-quality'].map(async name=>{
  const r=await fetch(name+'.html',{cache:'no-store'})
  if(!r.ok)throw Error(name)
  return r.text()
 })).then(parts=>{
- const sprig=`<path d="M28 113Q35 83 58 62T92 28Q77 51 59 65T28 113" fill="#1f4e8c"/>
- <path d="M55 64C51 40 76 21 109 13C103 19 104 31 95 43Q84 61 58 64M42 81C15 75 13 54 10 34C31 42 48 57 42 81M21 48Q34 61 42 80"/>
- <path stroke-width="1.4" d="M66 53l2-12m8 4 11-3M30 60l-1-8m5 15-8-4M76 23q11-7 21-8M15 65q4 10 13 14M46 30l-3-10m10 11 5-13M18 126q22-18 64-12m-44 6 17-3"/>`
- const bite=`<path d="M2 12C-1 3 11 1 21 2C33 2 39 8 35 13C30 20 6 20 2 12ZM2 12L3 21C6 30 33 28 36 20L36 11"/><path stroke-width="1.4" d="M9 19l1 4m4-3 1 5m4-4 1 3M11 9l3-1m8 3h1"/>`
- const trail=`<path d="M5 48C103 38 197 202 344 59C201 209 99 41 5 48Z" fill="#1f4e8c" stroke-width=".8"/>
- <path d="M201 116q40 5 72-9M445 17l6-14m4 19 12-12m-6 19 9-3"/>
- <g transform="translate(363 36) rotate(-23)">${bite}</g><g transform="translate(409 4) rotate(15)">${bite}</g><g transform="translate(411 75) rotate(-12)">${bite}</g>
- <g transform="translate(466 30) scale(.86)">${sprig}</g>`
- parts[1]=parts[1].replace('aria-hidden="true">2006</span>',  `aria-hidden="true"><svg viewBox="0 0 310 111" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
- <title>Nature</title>
- <path d="M6 59Q18 33 42 20C52 14 13 110 14 97C15 84 42 10 46 17C51 26 47 93 60 92C65 92 78 11 106 6Q116 4 111 15"/>
- <path d="M115 58C107 42 82 66 83 81C84 95 107 67 117 52C107 76 102 100 139 60M160 20C146 41 119 105 145 83Q156 73 167 56C146 106 178 83 196 55C174 103 204 83 218 59C225 46 214 50 216 60C218 66 228 61 236 56C219 90 236 99 260 68C284 35 246 50 248 75C250 94 278 78 303 58"/>
- <path d="M123 44Q154 39 187 40M70 104Q148 89 249 100" stroke-width="3"/>
- </svg></span>`)
-  .replace(/(<svg class="bb01-reference-leaf"[^>]*>).*?<[/]svg>/, '$1'+sprig+'</svg>')
-  .replace(/(<svg class="bb01-reference-flourish"[^>]*>).*?<[/]svg>/, '$1'+trail+'</svg>')
- parts[2]=parts[2].replace('<div class="controls-anchor">','<div class="controls-anchor"><div class="ink-details" aria-hidden="true">'+'<span></span>'.repeat(6)+'</div>')
- // Only the comparison page uses lighter image encodings.
- for(const index of [1,2]){
-  parts[index]=parts[index].replace(/https:[^"'() ]+[/]([a-z0-9-]+)[.]png/g,'preview-assets/$1.webp')
+ function render(){
+ const original=location.hash==='#original'
+ const content=parts.map(part=>original?part.replace(/\/\* BB warm start \*\/[\s\S]*?\/\* BB warm end \*\//,''):part).join('\n')
+ frame.srcdoc='<!doctype html><html lang="zh-Hant"><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+(original?'body{margin:0}':styles)+'</style><body>'+content+'</body></html>'
  }
- frame.onload=()=>{
-  apply()
-  const doc=frame.contentDocument,menu=doc?.querySelector('.bb02')
-  if(!menu)return
-  const observer=new frame.contentWindow.IntersectionObserver(([e])=>menu.classList.toggle('offscreen',!e.isIntersecting))
-  observer.observe(menu)
- }
- frame.srcdoc='<!doctype html><html lang="zh-Hant" data-mode="'+(location.hash==='#original'?'original':'warm')+'"><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+styles+'</style><body>'+parts.join('\n')+'</body></html>'
+ window.onhashchange=()=>{apply();render()}
+ render()
 }).catch(()=>frame.srcdoc='無法載入定稿，請重新整理。')
 </script></html>
