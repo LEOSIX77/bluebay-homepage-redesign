@@ -237,6 +237,19 @@
 .bb03 .controls button {color:white!important}
 .bb03 .actor {background:none!important}
 
+ .bb03 .stage button.kitten{pointer-events:auto;cursor:pointer;padding:0;border:0;background-color:transparent;transform-origin:50% 80%}
+.bb03 .stage .speech.meow{top:auto;bottom:42%;right:-4%;left:auto;translate:0;rotate:3deg;background:#ffe690;border-radius:22px 22px 5px 22px;z-index:7;pointer-events:none}
+.bb03 .stage .speech.meow::after{background:#ffe690;left:auto;right:12%}
+.bb03 .stage.meowing .speech.meow{opacity:1;transform:none}
+.bb03 .stage.meowing .actor .speech{opacity:0}
+@media(max-width:1000px){
+ .bb03 .stage .speech.meow br{display:none}
+ .bb03 .stage .speech.meow{top:4%;bottom:auto;left:50%;right:auto;translate:-50%;font-size:14px;padding:8px 15px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .bb03 .stage.meowing .kitten{animation:bb03Nod .56s ease-in-out}
+ @keyframes bb03Nod{40%{transform:scale(-1.04,.93) rotate(5deg)}75%{transform:scale(-1.02,1.02) rotate(-2deg)}}
+}
 /* BB warm start */
 body .bb03{--gray:#FBF4E9;background:linear-gradient(#FBF4E9 8%,#FDFAF5 52%);padding-bottom:clamp(18px,2vw,32px)}
 body .bb03 .cover .ribbon{width:100%;margin:-45px auto 0;padding:18px 4% 8px;background:var(--blue);isolation:isolate;overflow:clip}
@@ -321,7 +334,8 @@ body .bb03 .quality-cards::before{background-image:linear-gradient(var(--bb-home
 <button type="button" class="actor active"><span class="pose"></span><span class="name"><b>林筱瑞</b>獸醫師</span><span class="speech">以日常診斷經驗融入研發，<br>預防勝於治療</span></button>
 <button type="button" class="actor"><span class="pose"></span><span class="name"><b>詹哲育</b>獸醫師<em>台大獸醫系畢<br>美國執業獸醫師</em></span><span class="speech">用國際標準為產品安全<br>及品質把關，最安心</span></button>
 <button type="button" class="pup" aria-label="倍力狗狗吉祥物" aria-pressed="false"><span class="speech">倍力研發~誰買誰誇</span></button>
-<span class="kitten" role="img" aria-label="倍力貓咪吉祥物"></span></div>
+<button type="button" class="kitten" aria-label="倍力貓咪吉祥物" aria-describedby="bb03-meow" aria-pressed="false"></button>
+<span class="speech meow" id="bb03-meow">本喵親自把關，<br>過關才開飯！</span></div>
 <div class="controls"><button type="button" aria-label="上一位">←</button><button>暫停輪播</button><button type="button" aria-label="下一位">→</button></div>
 <div class="ribbon"><div class="controls-anchor"><div class="ink-details" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
 <!-- 三張卡片與連結 -->
@@ -356,19 +370,26 @@ roster.querySelector('br').before(' ')
 root.querySelector('.controls-anchor').append(roster,controls)
 let current=1,paused=matchMedia('(prefers-reduced-motion:reduce)').matches,timer
 const pup=root.querySelector('.pup'),stage=root.querySelector('.stage')
-function dog(on){
- stage.classList.toggle('talk',on);pup.setAttribute('aria-pressed',on)
+const cat=root.querySelector('.kitten')
+function speak(pet){
+ stage.classList.toggle('talk',pet===pup)
+ stage.classList.toggle('meowing',pet===cat)
+ for(const button of [pup,cat])button.setAttribute('aria-pressed',String(button===pet))
 }
-pup.onpointerenter=e=>{if(e.pointerType==='mouse')dog(true)}
-pup.onpointerleave=e=>{if(e.pointerType==='mouse')dog(false)}
-pup.onclick=e=>{
- const on=e.pointerType==='mouse'||!stage.classList.contains('talk')
- if(mobile.matches)display(current)
- dog(on)
+for(const pet of [pup,cat]){
+ const close=()=>{if(pet.getAttribute('aria-pressed')==='true')speak(null)}
+ pet.onpointerenter=e=>{if(e.pointerType==='mouse')speak(pet)}
+ pet.onpointerleave=e=>{if(e.pointerType==='mouse')close()}
+ pet.onblur=close
+ pet.onclick=e=>{
+  const open=e.pointerType==='mouse'||pet.getAttribute('aria-pressed')!=='true'
+  if(mobile.matches)display(current)
+  speak(open?pet:null)
+ }
+ pet.onkeydown=e=>{if(e.key==='Escape')close()}
 }
-pup.onblur=()=>dog(false)
 function display(n){
- dog(false)
+ speak(null)
  current=(n+3)%3
  actors.forEach((a,i)=>{
  a.classList.toggle('active',i===current);roster.children[i].classList.toggle('speaking',i===current)
