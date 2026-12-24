@@ -516,6 +516,31 @@ const routes=[
  [['訓練與原肉',[13,9,12]],['啃咬與潔牙',[17,18]],['軟嫩與奶香',[16,14,15]],['生活用品',[10]]],
  [['原肉與拌飯',[9,12,13]],['奶香與冰品',[14,15]],['生活用品',[10]]]
 ]
+// A 版每類精選五項，完整品項保留在問答及 B 版。
+const extraCare=[
+  [
+    "每天愛跑跳，想另外補充關節營養",
+    "優彈力 關節專護保健粉",
+    "想保留原本的主食，另外搭配關節保養品？這款含二型膠原蛋白、葡萄糖胺與軟骨素。",
+    "看關節配方",
+    "https://img.shoplineapp.com/media/image_clips/6a8ea6d3e599a4c4eabdfeb8/original.jpg?1787733715=&owner_id=5d75ea2814d2b000015a9c68",
+    "https://www.bluebaypetfood.com/products/supplement-jointfix"
+  ],
+  [
+    "想補充牛磺酸，也在意胺基酸搭配",
+    "倍力護貓胺",
+    "想一次比較多種胺基酸？這款含牛磺酸、離胺酸與色胺酸等 18 種胺基酸。",
+    "看護貓胺",
+    "https://img.shoplineapp.com/media/image_clips/63f484a699e31c001da5d0ff/original.jpg?1676969126",
+    "https://www.bluebaypetfood.com/products/taurine-complex-pro"
+  ]
+]
+const careIds=extraCare.map((item,i)=>products[i].push(item)-1)
+const featured=careIds.map((id,i)=>[
+ [3,1,4,2,0],
+ [6,7,11,8,id],
+ i?[9,12,13,14,10]:[13,12,17,16,10]
+])
 const groups=[[3,1,4,2,0,5],[6,7,11,8],[]]
 let sub=0
 function routeBar(host,n,change){
@@ -573,7 +598,7 @@ function ask(page='start',focus=false){
  }:{
   start:['這次想替牠挑什麼？',[['想換主食，找適合牠的配方','food'],['主食吃得習慣，想另外補充','care'],['想挑零食或生活用品','life']]],
   food:['挑選主食時，你最在意什麼？',groups[0].map(i=>[data[i][0],i])],
-  care:['想單獨補充哪一類營養？',[['換季梳毛，想多照顧皮膚和毛髮',6],['維持原本飲食，另外補充益生菌',7],['偏好膠囊，想了解 rTG 魚油',11],[pet?'在意日常泌尿保養，想看蔓越莓配方':'狗狗進入熟齡，想了解葉黃素',8]]],
+  care:['想單獨補充哪一類營養？',[['換季梳毛，想多照顧皮膚和毛髮',6],['維持原本飲食，另外補充益生菌',7],['偏好膠囊，想了解 rTG 魚油',11],[pet?'在意日常泌尿保養，想看蔓越莓配方':'狗狗進入熟齡，想了解葉黃素',8],...(mode==='A'?[[extraCare[pet][0],careIds[pet]]]:[])]],
   life:['你想用在哪個時候？',routes[pet].map(([label,ids],i)=>[label,ids.length===1?ids[0]:'snack'+i])],
   ...Object.fromEntries(routes[pet].map(([label,ids],i)=>['snack'+i,[label+'，你比較在意哪一點？',ids.map(id=>[data[id][0],id])]]))
  }
@@ -645,8 +670,7 @@ function show(n){
   btn.onclick=()=>{if(n===2)speciesIndex=j;else group=j;sub=0;show(pet);list.querySelectorAll('.groups button')[j].focus({preventScroll:true})}
   bar.append(btn)
  })
- if(n!==2&&group===2)routeBar(list,n,()=>show(n))
- order=idsHere
+ order=n===2?idsHere:featured[n][group]
  order.forEach((idx,i)=>{
   const q=products[n][idx][0]
   const row=document.createElement('div');row.className='item'
