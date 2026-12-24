@@ -167,14 +167,63 @@ header{margin-bottom:18px}
 .modeA .help{padding:8px;gap:2px}
 .modeA .tabs button,.modeA .tabs button[aria-pressed=true]{padding-right:5px}
 }
+
+.phoneCard,.phoneHelp{display:none}
+#drawer{border:0;color:#164880;padding:0;width:min(100%,540px);max-width:100%;max-height:88dvh;margin:auto auto 0;border-radius:24px 24px 0 0;overscroll-behavior:contain}
+#drawer::backdrop{background:#10294188}
+html:has(#drawer[open]){overflow:hidden}
+#drawer form{display:flex;align-items:center;justify-content:space-between;background:white;padding:6px 12px 6px 22px;position:sticky;top:0;z-index:2;border-bottom:1px solid #edf1f6}
+#drawer form button{width:44px;height:44px;font-size:26px}
+#drawer .detail{display:flex;flex-direction:column;padding:18px 24px calc(22px + env(safe-area-inset-bottom));background:white;gap:8px;text-align:center}
+#drawer .photo{width:min(43vw,24dvh);height:auto;align-self:center;box-shadow:none}
+#drawer h2{font-size:20px}
+#drawer .detail p,#drawer .result p{font-size:15px;line-height:1.7}
+#drawer .buy{display:flex;width:100%;min-height:48px;justify-content:center;font-size:16px;margin-top:8px}
+#drawer #assist{display:block;box-shadow:none;border-radius:0;padding-bottom:env(safe-area-inset-bottom)}
+#drawer #mascot{display:none}
+#drawer #quiz{padding:18px 20px}
+#drawer .answer{min-height:46px;margin:7px 0;padding:10px 12px}
+#drawer .back{min-height:44px}
+@media(max-width:740px){
+.modeA main{padding:22px 12px 30px}
+.modeA header{margin-bottom:18px}
+.modeA .help,.modeA .question>:not(.phoneCard){display:none}
+.modeA .tabs{width:100%;gap:5px}
+.modeA .tabs button,.modeA .tabs button[aria-pressed=true],.modeA .tabs button:last-child{height:54px;justify-content:center;flex:1;padding:0;border-radius:14px;font-size:15px;gap:2px}
+.modeA .tabs .pet{width:44px;height:43px}
+.modeA .book{margin:12px 0 0;border-radius:18px;box-shadow:0 5px 22px #173f7109}
+.modeA .list{padding:0 12px 4px}
+.modeA .groups{margin:0 0 2px;gap:0}
+.modeA .groups button{font-size:14px;min-height:48px}
+.modeA .item+.item{border-top:1px solid #edf0f4}
+.modeA .question{padding:0;margin:0;border:0}
+.modeA .phoneCard{display:grid;grid-template-columns:52px 1fr 10px;gap:12px;align-items:center;width:100%;padding:9px 3px;min-height:72px}
+.phoneCard img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:8px}
+.phoneCard b,.phoneCard em{display:block;font-style:normal;line-height:1.4}
+.phoneCard b{font-size:16px;color:#123f73}
+.phoneCard em{font-size:13px;color:#586e82;margin-top:3px}
+.phoneCard:after{content:"";width:7px;height:7px;transform:rotate(45deg);border:solid #346397;border-width:1.5px 1.5px 0 0}
+.modeA .phoneHelp{display:flex;align-items:center;justify-content:space-between;width:100%;padding:10px 16px;border-radius:14px;background:#fff0bf;font-size:14px;margin-top:12px;min-height:52px}
+.phoneHelp b{font-size:15px}
+.modeA footer{display:flex;flex-direction:row;flex-wrap:wrap;gap:10px 18px;margin-top:16px;font-size:13px}
+.modeA footer a{padding:6px 0}
+.modeA footer .first{background:none;text-decoration:underline;padding:6px 0}
+@media(max-width:359px){
+.modeA .phoneCard{grid-template-columns:41px 1fr 9px;gap:8px}
+.phoneCard b{font-size:15px}
+.modeA .tabs .pet{width:34px;height:33px}
+}
+}
 </style></head>
 <body><nav><a href="../../">← 提案總覽</a><span>BB04　倍力新客選購指南</span></nav>
 <div class="switch" aria-label="切換提案"><a href="#A">A 需求速選</a><a href="#B">B 並排比較</a><a href="#C">C 問答導購</a></div>
 <main><header><h1>第一次買倍力，<span>從這裡開始<svg viewBox="0 0 200 20" fill="none" stroke="#ffdd69" stroke-width="6" stroke-linecap="round"><path d="M5 14Q83 1 195 8M37 16Q105 10 158 13"/></svg></span></h1><p>想換主食、加點保養，還是找一份小獎勵？</p></header><div class="toolbar"><div class="tabs" role="group" aria-label="選擇毛孩"><button aria-pressed="true"><span class="pet"></span>狗狗</button><button aria-pressed="false"><span class="pet"></span>貓貓</button><button aria-pressed="false"><span>特殊寵物</span></button></div>
 <button class="help" aria-expanded="false" aria-controls="assist">不知道怎麼選？幫我挑</button>
 </div><div class="book"><div class="list"></div></div>
+<button class="phoneHelp" aria-haspopup="dialog"><span>不知道怎麼選？</span><b>幫我挑　→</b></button>
 <div id="shop" hidden></div><div class="more" hidden></div><div id="assist" hidden><div id="mascot"></div><div id="quiz" aria-live="polite"></div></div><footer><a class="calc" href="https://www.bluebaypetfood.com/pages/bluebaycalc">每天吃多少？試算餵食量</a><a class="guide"></a><a class="first" href="https://www.bluebaypetfood.com/categories/freeshipping-new">逛首購優惠組合　→</a></footer>
 </main>
+<dialog id="drawer" aria-labelledby="drawerTitle"><form method="dialog"><b id="drawerTitle"></b><button aria-label="關閉" autofocus>×</button></form><div id="drawerBody"></div></dialog>
 <script>
 const products=[
  [
@@ -555,10 +604,38 @@ function routeBar(host,n,change){
 }
 const labels=['日常主食','營養保健','零食周邊']
 let group=0,order=groups[0]
+const shortNeeds=[
+ [['常爬山，想保養關節','換季想照顧皮毛','熟齡小型犬想吃低鈉','偏愛軟質主食','先試吃再買大包'],
+ ['換季想加強皮毛保養','想在餐裡加益生菌','想找膠囊型魚油','熟齡犬的眼睛保養','愛跑跳，想補充關節營養'],
+ ['外出訓練的小獎勵','挑食時想加點肉香','想找潔牙咀嚼點心','愛吃軟嫩的肉','想找不易滑動的餐碗']],
+ [['常舔毛，想幫助排毛','愛吃魚，也想照顧皮毛','換糧時在意腸胃適應','只舔湯，不愛吃肉塊','想先試三款貓糧'],
+ ['換季想加強皮毛保養','想在餐裡加益生菌','想找膠囊型魚油','想做日常泌尿保養','想補充牛磺酸'],
+ ['想找成分單純的原肉','乾糧吃膩了，加點肉香','進提籠練習的小獎勵','想換奶香點心','想找結團不易散的貓砂']]
+]
+const drawer=document.querySelector('#drawer'),slot=document.querySelector('#drawerBody')
+function openSheet(title,node){
+ document.querySelector('#drawerTitle').textContent=title
+ slot.replaceChildren(node)
+ drawer.showModal()
+ drawer.scrollTop=0
+}
+function restoreSheet(){
+ if(slot.contains(assist)){assist.hidden=true;more.after(assist)}
+ if(slot.contains(panel))panel.remove()
+ slot.replaceChildren()
+}
+drawer.onclose=()=>{if(!drawer.open)restoreSheet()}
+drawer.onclick=e=>{if(e.target===drawer&&e.clientY<drawer.getBoundingClientRect().top)drawer.close()}
+document.querySelector('.phoneHelp').onclick=()=>{
+ assist.hidden=false
+ mascot.innerHTML='<b></b>'
+ ask()
+ openSheet(['狗狗','貓貓','特殊寵物'][pet]+'選購小幫手',assist)
+}
 function pick(i){
  clearTimeout(hoverTimer)
  selected=i
- list.querySelectorAll('.question').forEach((b,j)=>{
+ if(!mobile.matches)list.querySelectorAll('.question').forEach((b,j)=>{
   b.classList.toggle('on',j===i)
   b.removeAttribute(mobile.matches?'aria-pressed':'aria-expanded')
   b.setAttribute(mobile.matches?'aria-expanded':'aria-pressed',String(i===j))
@@ -569,7 +646,12 @@ function pick(i){
  const [question,title,tip,cta,photo,url]=products[pet][order[i]]
  panel.innerHTML=`<div class="photo"><img alt="${title}" src="${photo}"><svg viewBox="0 0 55 55" fill="none" stroke="#1f4e8c" stroke-width="3" stroke-linecap="round"><path d="M5 22Q6 10 10 4M15 29Q24 14 33 10M23 38Q35 33 46 33"/></svg></div><h2>${title}</h2><p>${tip}</p><a class="buy" href="${url}">${cta}</a>`
  panel.querySelector('img').onerror=e=>{e.target.parentElement.style.display='none'}
- ;(mobile.matches?list.querySelectorAll(".item")[i]:book).append(panel)
+ if(mobile.matches){
+  const trigger=list.querySelectorAll('.question')[i]
+  trigger.classList.remove('on')
+  trigger.removeAttribute('aria-controls')
+  openSheet(pet===2?question:shortNeeds[pet][group][i],panel)
+ }else book.append(panel)
 }
 const shop=document.querySelector('#shop'),quiz=document.querySelector('#quiz'),mascot=document.querySelector('#mascot'),more=document.querySelector('.more'),header=document.querySelector('header'),original=header.innerHTML
 let mode,helping=false,sample=0
@@ -620,9 +702,11 @@ function ask(page='start',focus=false){
   btn.textContent='← 上一題';btn.onclick=()=>ask(previous.pop()||'start',true);quiz.append(btn)
  }
  if(!prompts){const reset=document.createElement('button');reset.className='back';reset.textContent='重新挑選';reset.onclick=()=>ask('start',true);quiz.append(reset)}
+ if(drawer.open)drawer.scrollTop=0
  if(focus)quiz.querySelector('h2').focus({preventScroll:true})
 }
 function switchMode(){
+ if(drawer.open){drawer.close();restoreSheet()}
  mode=['B','C'].includes(location.hash.slice(1))?location.hash.slice(1):'A'
  document.body.className='mode'+mode
  document.querySelectorAll('.switch a').forEach(a=>{if(a.hash==='#'+mode)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
@@ -663,6 +747,7 @@ function show(n){
   }).join('')+'</div>')
   return
  }
+ panel.remove()
  list.replaceChildren()
  const bar=document.createElement('div');bar.className='groups';list.append(bar)
  labelsHere.forEach((label,j)=>{
@@ -676,10 +761,15 @@ function show(n){
   const row=document.createElement('div');row.className='item'
   row.innerHTML=`<button class="question"><small>0${i+1}</small><strong>${q}</strong><i></i></button>`
   const b=row.firstChild
-  b.onclick=()=>{pick(mobile.matches&&selected===i?-1:i);if(mobile.matches&&b.getBoundingClientRect().top<0)b.scrollIntoView({block:"start"})}
+  if(mobile.matches){
+   const [,title,,,img]=products[n][idx]
+   b.setAttribute('aria-haspopup','dialog')
+   b.innerHTML='<span class="phoneCard"><img alt="" src="'+img+'"><span><b>'+(n===2?q:shortNeeds[n][group][i])+'</b><em>'+title+'</em></span></span>'
+  }
+  b.onclick=()=>pick(i)
   list.append(row)
  })
- pick(0)
+ if(!mobile.matches)pick(0)
 }
 tabs.forEach((b,i)=>{
  const animal=i?'cat':'dog'
@@ -688,7 +778,12 @@ tabs.forEach((b,i)=>{
  }
  b.onclick=()=>show(i)
 })
-mobile.onchange=()=>{if(mode==="A"){help.textContent=mobile.matches?(helping?"回清單":"幫我挑"):(helping?"回到需求清單":"不知道怎麼選？幫我挑");if(!helping)pick(Math.max(0,selected))}}
+mobile.onchange=()=>{
+ if(mode!=="A")return
+ if(drawer.open){drawer.close();restoreSheet()}
+ toggleHelp(false)
+ show(pet)
+}
 window.onhashchange=switchMode
 switchMode()
 </script></body></html>
