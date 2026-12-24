@@ -140,6 +140,25 @@ footer .first:hover{background:#ffd34c}
 .question{padding-block:13px;font-size:clamp(15px,1.55vw,17px);gap:10px}
 .question i{flex:none}
 @media(max-width:740px){.question{padding-block:12px;font-size:15px}.detail p{font-size:14px}.scene p{text-align:left}.more{gap:10px}.result{flex-wrap:wrap}.result img{width:110px;margin:auto}.result div{flex:1;min-width:160px}}
+.routes{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0}
+.routes button{font-size:14px;border-bottom:2px solid transparent;padding:6px 5px}
+.routes button[aria-pressed=true]{border-color:#e7af20;font-weight:bold}
+.modeB .play,.modeC .counter aside{display:block;text-align:left;margin-top:15px;padding:16px 0 0}
+.modeC .counter aside{border-top:1px solid #ffffff42}
+.modeC .routes button[aria-pressed=true]{color:#ffe286}
+.snacks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.snacks article{display:flex;align-items:flex-start;gap:10px;font-size:14px}
+.snacks img{width:26%;border-radius:8px}
+.snacks summary{cursor:pointer;margin:4px 0}
+.snacks p{margin-bottom:6px}
+.snacks a{font-size:13px}
+.daily .mini img{width:62px}
+@media(max-width:860px){
+ .snacks{grid-template-columns:1fr}
+ .snacks img{width:76px}
+ .routes{gap:2px}.routes button{font-size:13px;padding:5px 3px}
+ .list .routes{display:grid;grid-template-columns:1fr 1fr}
+}
 </style></head>
 <body><nav><a href="../../">← 提案總覽</a><span>BB04　倍力新客選購指南</span></nav>
 <div class="switch" aria-label="切換提案"><a href="#A">A 需求手冊</a><a href="#B">B 分區選品</a><a href="#C">C 新客體驗</a></div>
@@ -224,10 +243,10 @@ const products=[
    "https://www.bluebaypetfood.com/products/eye-vita-pro-1"
   ],
   [
-   "練習等候和召回，想找好分的小獎勵",
+   "挑零食先看成分，想找原肉款",
    "TREAT TIME 原肉凍乾",
-   "出門練習前，先把原肉凍乾分成小塊。每次完成指令就能給一小份，不必一次吃掉一整塊。",
-   "看原肉凍乾",
+   "想讓獎勵保留肉本身的風味？這系列採 −40°C 真空冷凍乾燥。商品頁也有機能款，想選原肉可先看口味成分。",
+   "比較原肉與機能款",
    "https://shoplineimg.com/5d75ea2814d2b000015a9c68/6ac8c861c484385fce681149/750x.png?",
    "https://www.bluebaypetfood.com/products/freeze-dried-all"
   ],
@@ -238,6 +257,70 @@ const products=[
    "看餐碗尺寸",
    "https://shoplineimg.com/5d75ea2814d2b000015a9c68/6abcb3ec51ad37b5415a3cc6/750x.png?",
    "https://www.bluebaypetfood.com/products/stainless-steel-pet-bowl"
+  ],
+  [
+   "偏好膠囊，想比較魚油的型態",
+   "95% rTG 頂級魚油膠囊",
+   "在意 Omega-3 補充，也會看保存方式？這款採 rTG 型魚油，以深色膠囊減少光線照射，每盒 40 顆。",
+   "看魚油成分與用量",
+   "https://shoplineimg.com/5d75ea2814d2b000015a9c68/6a8e6a8ef26d8013ceeb4803/750x.jpg?",
+   "https://www.bluebaypetfood.com/products/skin-force-95-fish-oil"
+  ],
+  [
+   "乾糧常剩半碗，想灑點肉香",
+   "TREAT TIME 雙拼機能凍乾",
+   "同一包有原肉和蔬果機能凍乾。可以乾吃享受酥脆口感，也能捏碎拌飯，或加水換個吃法。",
+   "看看雙拼口味",
+   "https://shoplineimg.com/5d75ea2814d2b000015a9c68/6735ba1228d8aa000d90f34d/750x.jpg?",
+   "https://www.bluebaypetfood.com/products/treat-time-everraw"
+  ],
+  [
+   "散步練召回，想帶無調味的肉點心",
+   "TREAT TIME 手作肉零食",
+   "想在練習時用肉香當獎勵？這系列以鮮肉手工製作、低溫烘焙，沒有額外調味。依牠的體型挑選合適的大小。",
+   "挑手作烘焙零食",
+   "https://shoplineimg.com/5d75ea2814d2b000015a9c68/6a9e52b23ed95b718bb53cfd/750x.png?",
+   "https://www.bluebaypetfood.com/products/treat-time-all-bite"
+  ],
+  [
+   "肉類點心吃膩了，想換點奶香",
+   "優格恰恰 生乳優格凍乾",
+   "用生乳優格做成的奶香點心，採 −45°C 冷凍乾燥，含活性乳酸菌。想換換肉味之外的零食，可以先看這款。",
+   "看優格凍乾",
+   "https://shoplineimg.com/5d75ea2814d2b000015a9c68/692d173b046d38a1befbd184/750x.png?",
+   "https://www.bluebaypetfood.com/products/yogurt-chacha"
+  ],
+  [
+   "天熱想一起吃冰，找寵物專用款",
+   "Paw Gurt 優格冰淇淋",
+   "想讓牠也有一份冰涼甜點？這款以優格為主角，添加益生菌，有原味、羊奶和藍莓風味。季節限定，供應以商品頁為準。",
+   "查當季供應口味",
+   "https://shoplineimg.com/5d75ea2814d2b000015a9c68/6a58bd5cb8652e4e2182d65f/750x.jpg?",
+   "https://www.bluebaypetfood.com/products/paw-gurt-icecream-pew"
+  ],
+  [
+   "不愛乾脆口感，想找軟嫩的肉",
+   "TREAT TIME 鮮蒸大雞腿",
+   "比起乾燥肉點心，牠更喜歡濕潤的肉？鮮蒸雞腿保留軟嫩口感，開封即食，適合偶爾犒賞。這款是零食，不能取代主食。",
+   "看鮮蒸雞腿",
+   "https://shoplineimg.com/5d75ea2814d2b000015a9c68/62be71b674c066001838f4af/750x.jpg?",
+   "https://www.bluebaypetfood.com/products/treat-time-4"
+  ],
+  [
+   "平常有刷牙，想多一個咀嚼選擇",
+   "WOW 益生菌潔牙片",
+   "W 型薄片配合咀嚼，添加 KT-11 口腔益生菌與柿子萃取物。可先選單片試口感，日常仍要刷牙。",
+   "先看單片口味",
+   "https://shoplineimg.com/5d75ea2814d2b000015a9c68/69cb7e5f6a73ca44bc559390/750x.jpg?",
+   "https://www.bluebaypetfood.com/products/wow-probiotic-dental-chews-7pcs-1"
+  ],
+  [
+   "愛啃肉，也喜歡有造型的點心",
+   "關東煮烘乾零食",
+   "把肉和潔牙骨做成關東煮造型。像芝麻雞天婦羅就搭配雞肉、山羊奶和白芝麻，適合想試不同食材組合的狗狗。",
+   "看造型與食材",
+   "https://shoplineimg.com/5d75ea2814d2b000015a9c68/6894767db11dcd000e1add2e/750x.jpg?",
+   "https://www.bluebaypetfood.com/products/pet-kantodaki"
   ]
  ],
  [
@@ -314,10 +397,10 @@ const products=[
    "https://www.bluebaypetfood.com/products/urinary-force-7days"
   ],
   [
-   "想用小獎勵，陪牠慢慢熟悉提籠",
+   "挑零食先看成分，想找原肉款",
    "TREAT TIME 原肉凍乾",
-   "把一小塊原肉凍乾放在提籠入口，讓牠自己靠近。先從短短幾次互動開始。",
-   "看原肉凍乾",
+   "想讓獎勵保留肉本身的風味？這系列採 −40°C 真空冷凍乾燥。商品頁也有機能款，想選原肉可先看口味成分。",
+   "比較原肉與機能款",
    "https://shoplineimg.com/5d75ea2814d2b000015a9c68/6ac8c861c484385fce681149/750x.png?",
    "https://www.bluebaypetfood.com/products/freeze-dried-all"
   ],
@@ -328,6 +411,46 @@ const products=[
    "看礦砂規格",
    "https://shoplineimg.com/5d75ea2814d2b000015a9c68/6ac8c79d24e78b4220562aa1/750x.png?",
    "https://www.bluebaypetfood.com/products/triple-purift-cat-litter-4500g"
+  ],
+  [
+   "偏好膠囊，想比較魚油的型態",
+   "95% rTG 頂級魚油膠囊",
+   "在意 Omega-3 補充，也會看保存方式？這款採 rTG 型魚油，以深色膠囊減少光線照射，每盒 40 顆。",
+   "看魚油成分與用量",
+   "https://shoplineimg.com/5d75ea2814d2b000015a9c68/6a8e6a8ef26d8013ceeb4803/750x.jpg?",
+   "https://www.bluebaypetfood.com/products/skin-force-95-fish-oil"
+  ],
+  [
+   "乾糧常剩半碗，想灑點肉香",
+   "TREAT TIME 雙拼機能凍乾",
+   "同一包有原肉和蔬果機能凍乾。可以乾吃享受酥脆口感，也能捏碎拌飯，或加水換個吃法。",
+   "看看雙拼口味",
+   "https://shoplineimg.com/5d75ea2814d2b000015a9c68/6735ba1228d8aa000d90f34d/750x.jpg?",
+   "https://www.bluebaypetfood.com/products/treat-time-everraw"
+  ],
+  [
+   "練習進提籠，想用肉香吸引牠",
+   "TREAT TIME 手作肉零食",
+   "想在練習時用肉香當獎勵？這系列以鮮肉手工製作、低溫烘焙，沒有額外調味。依牠的體型挑選合適的大小。",
+   "挑手作烘焙零食",
+   "https://shoplineimg.com/5d75ea2814d2b000015a9c68/6a9e52b23ed95b718bb53cfd/750x.png?",
+   "https://www.bluebaypetfood.com/products/treat-time-all-bite"
+  ],
+  [
+   "肉類點心吃膩了，想換點奶香",
+   "優格恰恰 生乳優格凍乾",
+   "用生乳優格做成的奶香點心，採 −45°C 冷凍乾燥，含活性乳酸菌。想換換肉味之外的零食，可以先看這款。",
+   "看優格凍乾",
+   "https://shoplineimg.com/5d75ea2814d2b000015a9c68/692d173b046d38a1befbd184/750x.png?",
+   "https://www.bluebaypetfood.com/products/yogurt-chacha"
+  ],
+  [
+   "天熱想一起吃冰，找寵物專用款",
+   "Paw Gurt 優格冰淇淋",
+   "想讓牠也有一份冰涼甜點？這款以優格為主角，添加益生菌，有原味、羊奶和藍莓風味。季節限定，供應以商品頁為準。",
+   "查當季供應口味",
+   "https://shoplineimg.com/5d75ea2814d2b000015a9c68/6a58bd5cb8652e4e2182d65f/750x.jpg?",
+   "https://www.bluebaypetfood.com/products/paw-gurt-icecream-pew"
   ]
  ]
 ]
@@ -336,7 +459,23 @@ const book=document.querySelector('.book'),list=book.querySelector('.list'),guid
 let pet=0,selected=0,hoverTimer
 const panel=document.createElement('div')
 panel.id='pick';panel.className='detail'
-const groups=[[3,1,4,2,0,5],[6,7,8],[9,10]]
+// 將吃法放在品名之前。索引對應上方犬、貓各自的商品資料。
+const routes=[
+ [['訓練與原肉',[13,9,12]],['啃咬與潔牙',[17,18]],['軟嫩與奶香',[16,14,15]],['生活用品',[10]]],
+ [['原肉與拌飯',[9,12,13]],['奶香與冰品',[14,15]],['生活用品',[10]]]
+]
+const groups=[[3,1,4,2,0,5],[6,7,11,8],[]]
+let sub=0
+function routeBar(host,n,change){
+ const bar=document.createElement('div');bar.className='routes'
+ routes[n].forEach(([label],j)=>{
+  const btn=document.createElement('button');btn.textContent=label
+  btn.setAttribute('aria-pressed',String(sub===j))
+  btn.onclick=()=>{sub=j;change();host.querySelectorAll('.routes button')[j].focus({preventScroll:true})}
+  bar.append(btn)
+ })
+ host.append(bar)
+}
 const labels=['日常主食','營養保健','零食周邊']
 let group=0,order=groups[0]
 function pick(i){
@@ -375,16 +514,17 @@ document.addEventListener('keydown',e=>{if(helping&&e.key==='Escape'){toggleHelp
 function ask(page='start',focus=false){
  const data=products[pet]
  const questions={
-  start:['這次想替牠挑什麼？',[['想換主食，找適合牠的配方','food'],['主食吃得習慣，想另外補充','care'],['想找互動獎勵或生活用品','life']]],
+  start:['這次想替牠挑什麼？',[['想換主食，找適合牠的配方','food'],['主食吃得習慣，想另外補充','care'],['想挑零食或生活用品','life']]],
   food:['挑選主食時，你最在意什麼？',groups[0].map(i=>[data[i][0],i])],
-  care:['想單獨補充哪一類營養？',[['換季梳毛，想多照顧皮膚和毛髮',6],['維持原本飲食，另外補充益生菌',7],[pet?'在意日常泌尿保養，想看蔓越莓配方':'狗狗進入熟齡，想了解葉黃素',8]]],
-  life:['哪個情境最像你家？',groups[2].map(i=>[data[i][0],i])]
+  care:['想單獨補充哪一類營養？',[['換季梳毛，想多照顧皮膚和毛髮',6],['維持原本飲食，另外補充益生菌',7],['偏好膠囊，想了解 rTG 魚油',11],[pet?'在意日常泌尿保養，想看蔓越莓配方':'狗狗進入熟齡，想了解葉黃素',8]]],
+  life:['你想用在哪個時候？',routes[pet].map(([label,ids],i)=>[label,ids.length===1?ids[0]:'snack'+i])],
+  ...Object.fromEntries(routes[pet].map(([label,ids],i)=>['snack'+i,[label+'，你比較在意哪一點？',ids.map(id=>[data[id][0],id])]]))
  }
  const prompts=questions[page]
  mascot.querySelector('b').textContent=prompts?(pet?'喵，想挑什麼？':'汪！我來幫你挑'):(pet?'喵，就從這款開始！':'汪！看看這一款')
  quiz.innerHTML=''
  if(prompts){
-  quiz.innerHTML=`<small>${page==='start'?'01　選擇需求':'02　選擇情境'}</small><h2 tabindex="-1">${prompts[0]}</h2>`
+  quiz.innerHTML=`<small>${page==='start'?'01　選擇需求':String(page).startsWith('snack')?'03　挑選吃法':'02　選擇情境'}</small><h2 tabindex="-1">${prompts[0]}</h2>`
   for(const [label,to] of prompts[1]){
    const btn=document.createElement('button')
    btn.className='answer';btn.textContent=label;btn.onclick=()=>ask(to,true);quiz.append(btn)
@@ -395,7 +535,7 @@ function ask(page='start',focus=false){
  }
  if(page!=='start'){
   const btn=document.createElement('button');btn.className='back'
-  btn.textContent=prompts?'← 上一題':'重新挑選';btn.onclick=()=>ask('start',true);quiz.append(btn)
+  btn.textContent=prompts?'← 上一題':'重新挑選';btn.onclick=()=>ask(String(page).startsWith('snack')?'life':'start',true);quiz.append(btn)
  }
  if(focus)quiz.querySelector('h2').focus({preventScroll:true})
 }
@@ -412,6 +552,7 @@ function switchMode(){
 function show(n){
  clearTimeout(hoverTimer)
 
+ if(pet!==n)sub=0
  pet=n
  tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(n===i)))
  guide.textContent=n?'剛養貓？看新手攻略':'剛養狗？看新手攻略'
@@ -419,14 +560,25 @@ function show(n){
  shop.replaceChildren();more.replaceChildren();quiz.replaceChildren();mascot.replaceChildren()
  if(helping){toggleHelp(true);return}
  const data=products[n]
+ function treats(host){
+  host.innerHTML='<h2>零食與生活用品</h2>'
+  routeBar(host,n,()=>treats(host))
+  const box=document.createElement('div');box.className='snacks'
+  for(const id of routes[n][sub][1]){
+   const [q,title,tip,cta,img,url]=data[id]
+   box.insertAdjacentHTML('beforeend',`<article><img loading="lazy" src="${img}" alt=""><div><strong>${q}</strong><details><summary>${title}</summary><p>${tip}</p></details><a href="${url}">${cta} ↗</a></div></article>`)
+  }
+  host.append(box)
+ }
  function mini(i,label){
   const [q,title,,,img,url]=data[i]
   return `<a class="mini" href="${url}"><img src="${img}" alt=""><div><small>${label}</small><b>${title} ↗</b></div></a>`
  }
  if(mode==='B'){
   shop.innerHTML=`<div class="edit"><section class="feature"><small>01　日常主食</small><div class="lead"></div><div class="flavors"></div></section>
-  <section class="daily"><h2>02　營養保健</h2>${mini(6,'換季皮毛')}${mini(7,'日常好菌')}${mini(8,n?'泌尿保養':'熟齡護眼')}</section>
-  <section class="play"><h2>03　零食與周邊</h2>${mini(9,n?'提籠練習':'訓練獎勵')}${mini(10,n?'貓砂清潔':'防滑餐碗')}</section></div>`
+  <section class="daily"><h2>02　營養保健</h2>${mini(6,'換季皮毛')}${mini(7,'日常好菌')}${mini(11,'魚油膠囊')}${mini(8,n?'泌尿保養':'熟齡護眼')}</section>
+  <section class="play"></section></div>`
+  treats(shop.querySelector('.play'))
   const menu=shop.querySelector('.flavors')
   function feature(i){
    const [q,title,tip,cta,img,url]=data[i]
@@ -441,7 +593,8 @@ function show(n){
  }
  if(mode==='C'){
   shop.innerHTML=`<div class="counter"><div class="shelf"><div class="focus" aria-live="polite"></div><div class="samples"></div></div>
-  <aside><h2>也想看看零食與周邊？</h2>${mini(9,n?'陪牠熟悉提籠':'練習等候與召回')}${mini(10,n?'每天鏟砂更順手':'減少餐碗滑動')}</aside></div>`
+  <aside></aside></div>`
+  treats(shop.querySelector('aside'))
   const menu=shop.querySelector('.samples')
   function samplePick(i){
    sample=i
@@ -460,10 +613,11 @@ function show(n){
  const bar=document.createElement('div');bar.className='groups';list.append(bar)
  labels.forEach((label,j)=>{
   const btn=document.createElement('button');btn.textContent=label;btn.setAttribute('aria-pressed',String(j===group))
-  btn.onclick=()=>{group=j;show(pet);list.querySelectorAll('.groups button')[j].focus({preventScroll:true})}
+  btn.onclick=()=>{group=j;sub=0;show(pet);list.querySelectorAll('.groups button')[j].focus({preventScroll:true})}
   bar.append(btn)
  })
- order=groups[group]
+ if(group===2)routeBar(list,n,()=>show(n))
+ order=group===2?routes[n][sub][1]:groups[group]
  order.forEach((idx,i)=>{
   const q=products[n][idx][0]
   const row=document.createElement('div');row.className='item'
