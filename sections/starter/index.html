@@ -212,9 +212,57 @@ html:has(#drawer[open]){overflow:hidden}
 .modeA .tabs .pet{width:34px;height:33px}
 }
 }
+
+.choices{text-align:left}
+.topics button{display:flex;align-items:center;gap:10px;text-align:left;line-height:1.5;padding:16px}
+.topics small{font:italic 17px Georgia}
+.ideas>p{margin-bottom:18px;line-height:1.6}
+.ideas article{display:flex;align-items:center;gap:18px}
+.ideas img{width:100px;aspect-ratio:1;object-fit:contain;border-radius:10px}
+.ideas h2{font-size:16px;margin:3px 0 8px;color:#48607a;font-weight:500}
+.ideas strong{font-size:18px;line-height:1.4}
+.ideas a{font-size:14px;font-weight:bold}
+.modeB .choices{display:grid;grid-template-columns:38% 62%;background:#fbf4e9;border-radius:25px;overflow:hidden}
+.modeB .topics{background:#154780;padding:24px 0;display:flex;flex-direction:column;justify-content:center}
+.modeB .topics button{color:white;margin-left:16px;padding:20px 18px;border-radius:14px 0 0 14px}
+.modeB .topics button[aria-pressed=true]{background:#fbf4e9;color:#154780;font-weight:bold}
+.modeB .topics small{color:#ffdb6c}
+.modeB .topics button[aria-pressed=true] small{color:#946116}
+.modeB .stage{padding:22px 7%}
+.modeB .ideas article{border-top:1px solid #dedacf;padding:13px 0}
+.modeC .topics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.modeC .topics button{background:white;border:1px solid #d6e2e8;border-radius:12px}
+.modeC .topics button[aria-pressed=true]{background:#ffdf78;border-color:#ffdf78}
+.modeC .ideas>p{text-align:center;margin:22px 0}
+.modeC .options{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.modeC article{background:white;padding:24px;border-radius:16px;align-items:start}
+.modeC article:only-child{grid-column:1/-1}
+.modeC article p{font-size:14px;color:#475c70;margin:10px 0}
+.modeC .ideas img{width:32%}
+.topics button:hover{box-shadow:inset 0 0 0 2px #e3bc54}
+@media(max-width:740px){
+.modeB .choices,.modeC .topics{display:block}
+.stage{display:none}
+.modeB .topics,.modeC .topics{padding:6px 14px;border-radius:18px}
+.modeC .topics{background:white;border-top:5px solid #ffda63}
+.modeB .topics button,.modeC .topics button{padding:16px 2px;width:100%;margin:0;border:0;border-radius:0}
+.topics button:after{content:'→';margin-left:auto}
+.modeB .topics button+button{border-top:1px solid #ffffff40}
+.modeC .topics button+button{border-top:1px solid #dae3ed}
+#drawer .ideas{padding:16px 18px;text-align:left}
+#drawer .ideas>p{text-align:left;font-size:14px;margin:0 0 10px}
+#drawer .options{display:block}
+#drawer article{padding:15px 0;border-top:1px solid #dae3ed;border-radius:0;display:block}
+#drawer article img{float:left;width:27%;margin:0 14px 8px 0}
+#drawer article:after{content:'';display:block;clear:both}
+#drawer article strong{font-size:16px}
+#drawer article h2{font-size:14px}
+#drawer article p{clear:both;padding-top:4px}
+#drawer article a{display:inline-block;padding:6px 0}
+}
 </style></head>
 <body><nav><a href="../../">← 提案總覽</a><span>BB04　倍力新客選購指南</span></nav>
-<div class="switch" aria-label="切換提案"><a href="#A">A 需求速選</a><a href="#B">B 並排比較</a><a href="#C">C 問答導購</a></div>
+<div class="switch" aria-label="切換提案"><a href="#A">A 需求速選</a><a href="#B">B 生活選物</a><a href="#C">C 兩款怎麼選</a></div>
 <main><header><h1>第一次買倍力，<span>從這裡開始<svg viewBox="0 0 200 20" fill="none" stroke="#ffdd69" stroke-width="6" stroke-linecap="round"><path d="M5 14Q83 1 195 8M37 16Q105 10 158 13"/></svg></span></h1><p>想換主食、加點保養，還是找一份小獎勵？</p></header><div class="toolbar"><div class="tabs" role="group" aria-label="選擇毛孩"><button aria-pressed="true"><span class="pet"></span>狗狗</button><button aria-pressed="false"><span class="pet"></span>貓貓</button><button aria-pressed="false"><span>特殊寵物</span></button></div>
 <button class="help" aria-expanded="false" aria-controls="assist">不知道怎麼選？幫我挑</button>
 </div><div class="book"><div class="list"></div></div>
@@ -707,6 +755,63 @@ function ask(page='start',focus=false){
  if(drawer.open)drawer.scrollTop=0
  if(focus)quiz.querySelector('h2').focus({preventScroll:true})
 }
+const stories=[
+ [
+ ['開飯了，聞一聞就走','先看看牠在意的是口味、口感，還是香氣。',[0,'想先試幾種乾糧'],[2,'偏愛軟綿的粥'],[12,'想替原本乾糧添香']],
+ ['週末一起上山','從平常吃的、額外補充的，到沿途練召回的獎勵。',[3,'從主食照顧關節'],[careIds[0],'不換糧，另補關節營養'],[13,'散步途中練召回']],
+ ['換季，梳子上都是毛','依照你想調整的餵食方式，挑一個起點。',[1,'想換成鮭魚配方'],[6,'偏好拌進飯裡的粉'],[11,'想選魚油膠囊']],
+ ['熟齡後，吃飯慢了些','先看牠喜歡的質地，再考慮餐碗與日常保養。',[2,'想換軟一點的主食'],[8,'想了解熟齡眼睛保養'],[10,'餐碗總是滑走']],
+ ['飯後還想咬點東西','從咀嚼方式與質地，挑一份牠喜歡的點心。',[17,'刷牙外的咀嚼選擇'],[18,'愛啃造型肉點心'],[16,'偏愛柔嫩雞腿肉']]
+ ],[
+ ['只舔湯，留下整碗肉','試試不同質地，或替原本的餐點換一種吃法。',[2,'想試細緻慕斯'],[0,'想少量試新口味'],[12,'想捏碎凍乾拌飯']],
+ ['換季，牠忙著舔毛','排毛、日常皮毛保養和額外營養，各有不同選法。',[3,'想從主食補充纖維'],[1,'想找魚肉皮毛配方'],[6,'不換糧，想另外拌粉']],
+ ['準備換糧，怕牠不賞臉','從試吃份量、配方或原本的餐食開始。',[0,'先試三種口味'],[4,'比較後生元配方'],[7,'先在原餐加入益生菌']],
+ ['每天清貓砂的時候','想找好清理的貓砂，還是了解日常保養？',[10,'希望砂團好鏟不易散'],[8,'想了解日常泌尿保養']],
+ ['提籠一出現，牠就躲起來','練習時，挑一款牠最感興趣的獎勵。',[13,'喜歡烘焙肉香'],[9,'喜歡原肉凍乾'],[14,'想換奶香小點']]
+ ]]
+const comparisons=[
+ [
+ ['試吃組還是正裝？','先想想口味是否已經確定。',[0,'還不確定牠喜歡哪一味'],[3,'偏愛羊肉，想選關節配方']],
+ ['鮭魚還是雞肉？','同樣是 S30，看你更在意皮毛保養，還是熟齡犬的低鈉需求。',[1,'在意換季皮毛照顧'],[4,'想替熟齡小型犬找低鈉糧']],
+ ['關節保養要換糧嗎？','關鍵在於是否想保留現在的主食。',[3,'準備換日常主食'],[careIds[0],'保留主食，另外補充']],
+ ['訓練還是咀嚼？','依照給點心的時機挑選。',[13,'練召回時給小獎勵'],[17,'想在刷牙外增加咀嚼']]
+ ],[
+ ['排毛還是腸胃配方？','同樣是 Sense，你在意的是舔毛後的纖維攝取，還是換糧適應？',[3,'想增加日常膳食纖維'],[4,'想看後生元配方']],
+ ['試乾糧還是慕斯？','留意牠是容易吃膩，還是常把肉塊留下。',[0,'想多試幾種乾糧口味'],[2,'想找沒有大肉塊的濕食']],
+ ['皮毛保養選粉或油？','從補充成分和餵食習慣來挑。',[6,'偏好鱉蛋粉拌飯'],[11,'想了解 rTG 魚油膠囊']],
+ ['原肉或雙拼凍乾？','看你想給純肉獎勵，還是想換著方式拌飯。',[9,'喜歡單純原肉風味'],[12,'想乾吃、拌飯或加水']]
+ ]]
+const smallChoices=[
+ ['蜜袋鼯｜代奶粉','先確認適用的發育階段，再比較乳源。',[0,'想了解階段配方'],[1,'想找羊奶基底']],
+ ['蜜袋鼯｜備餐與獎勵','食譜中的蛋白質來源與偶爾的點心用途不同。',[2,'準備 HPW 食譜'],[4,'想挑奶香小點心']],
+ ['鼠類｜奶香點心','官網標示適用鼠類的優格點心。',[4,'想試酥脆的優格凍乾']],
+ ['食蜜鳥類｜花蜜粉','依鳥種與食性確認適用方式。',[3,'想了解花蜜配方']]
+]
+function renderChoices(n){
+ const story=mode==='B',rows=n===2?smallChoices:(story?stories:comparisons)[n]
+ header.innerHTML=n===2?'<h1>小動物怎麼挑？</h1><p>先看適用物種，再看配方與用途。</p>':story?'<h1>從牠的日常，挑一件開始</h1><p>找一個熟悉的時刻，看看有哪些選擇。</p>':'<h1>這兩款，差在哪？</h1><p>選一個你正在猶豫的問題，對照兩款的挑選理由。</p>'
+ shop.innerHTML='<div class="choices"><div class="topics"></div><div class="stage" aria-live="polite"></div></div>'
+ const menu=shop.querySelector('.topics')
+ function choose(i){
+  const [title,intro,...items]=rows[i]
+  const content=document.createElement('div')
+  content.className='ideas'
+  content.innerHTML='<p>'+intro+'</p><div class="options">'+items.map(([id,why])=>{
+   const [,name,tip,cta,img,url]=products[n][id]
+   return '<article><img src="'+img+'" alt=""><div><strong>'+why+'</strong><h2>'+name+'</h2>'+(!story?'<p>'+tip+'</p>':'')+'<a href="'+url+'">'+cta+' →</a></div></article>'
+  }).join('')+'</div>'
+  if(mobile.matches){openPopup(title,content);return}
+  Array.from(menu.children).forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+  shop.querySelector('.stage').replaceChildren(content)
+ }
+ rows.forEach(([title],i)=>{
+  const btn=document.createElement('button')
+  btn.innerHTML='<small>0'+(i+1)+'</small><span>'+title+'</span>'
+  if(mobile.matches)btn.setAttribute('aria-haspopup','dialog')
+  btn.onclick=()=>choose(i);menu.append(btn)
+ })
+ if(!mobile.matches)choose(0)
+}
 function switchMode(){
  if(drawer.open){drawer.close();restorePopup()}
  mode=['B','C'].includes(location.hash.slice(1))?location.hash.slice(1):'A'
@@ -715,9 +820,7 @@ function switchMode(){
  toggleHelp(false)
  help.hidden=mode!=='A'
  shop.hidden=mode==='A';more.hidden=true
- header.innerHTML=mode==='A'?original:mode==='B'?'<h1>哪一款更適合牠？</h1><p>對照配方、吃法和挑選理由，一起找出喜歡的那款。</p>':'<h1>讓倍力幫你挑</h1><p>選擇毛孩，再回答幾個問題，就能找到推薦商品。</p>'
- shop.hidden=mode!=='B'
- if(mode==='C')helping=true
+ header.innerHTML=original
  show(pet)
 }
 function show(n){
@@ -735,20 +838,7 @@ function show(n){
  shop.replaceChildren();more.replaceChildren();quiz.replaceChildren();mascot.replaceChildren()
  if(helping){toggleHelp(true);return}
  const data=products[n]
- if(mode==='B'){
-  const bar=document.createElement('div');bar.className='groups';shop.append(bar)
-  labelsHere.forEach((t,i)=>{
-   const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',String(active===i))
-   b.onclick=()=>{if(n===2)speciesIndex=i;else group=i;sub=0;show(n);shop.querySelectorAll('.groups button')[i].focus({preventScroll:true})};bar.append(b)
-  })
-  if(n!==2&&group===2)routeBar(shop,n,()=>show(n))
-  const ids=idsHere
-  shop.insertAdjacentHTML('beforeend','<div class="gallery">'+ids.map(i=>{
-   const [q,title,tip,cta,img,url]=data[i]
-   return '<article><img src="'+img+'" alt=""><strong>'+q+'</strong><h2>'+title+'</h2><p>'+tip+'</p><a href="'+url+'">'+cta+' →</a></article>'
-  }).join('')+'</div>')
-  return
- }
+ if(mode!=='A'){renderChoices(n);return}
  panel.remove()
  list.replaceChildren()
  const bar=document.createElement('div');bar.className='groups';list.append(bar)
@@ -780,7 +870,7 @@ tabs.forEach((b,i)=>{
  b.onclick=()=>show(i)
 })
 mobile.onchange=()=>{
- if(mode!=="A")return
+ if(mode!=="A"){switchMode();return}
  if(drawer.open){drawer.close();restorePopup()}
  toggleHelp(false)
  show(pet)
