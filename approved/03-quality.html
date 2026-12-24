@@ -239,12 +239,15 @@
 
  .bb03 .stage button.kitten{pointer-events:auto;cursor:pointer;padding:0;border:0;background-color:transparent;transform-origin:50% 80%}
 .bb03 .stage .speech.meow{top:auto;bottom:42%;right:-4%;left:auto;translate:0;rotate:3deg;background:#ffe690;border-radius:22px 22px 5px 22px;z-index:7;pointer-events:none}
-.bb03 .stage .speech.meow::after{background:#ffe690;left:auto;right:12%}
+.bb03 .stage .speech.meow::after{background:#ffe690;left:auto!important;right:35%}
 .bb03 .stage.meowing .speech.meow{opacity:1;transform:none}
 .bb03 .stage.meowing .actor .speech{opacity:0}
 @media(max-width:1000px){
- .bb03 .stage .speech.meow br{display:none}
- .bb03 .stage .speech.meow{top:4%;bottom:auto;left:50%;right:auto;translate:-50%;font-size:14px;padding:8px 15px}
+ .bb03 .stage .speech.meow{bottom:calc(min(780px,89vw)*.225 + 6px);font-size:13px;padding:7px 10px}
+}
+@media(max-width:720px){
+ .bb03 .stage .speech.meow{right:20%;bottom:clamp(35px,calc(11vw - 3px),77px);rotate:-3deg;font-size:clamp(12px,3.4vw,14px);line-height:1.45;border-radius:16px 16px 3px 16px}
+ .bb03 .stage .speech.meow::after{right:-10px;bottom:14px;clip-path:polygon(0 0,100% 95%,0 85%)}
 }
 @media(prefers-reduced-motion:no-preference){
  .bb03 .stage.meowing .kitten{animation:bb03Nod .56s ease-in-out}
