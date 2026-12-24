@@ -117,10 +117,18 @@ footer .first:hover{background:#ffd34c}
  .pair a{font-size:13px}
  .more{gap:12px;flex-wrap:wrap}
 }
+.detail p{max-width:25em;text-align:left;line-height:1.65}
+.question{padding-block:13px;font-size:clamp(15px,1.55vw,17px);gap:10px}
+.question i{flex:none}
+.scene h2{font-size:clamp(21px,2.35vw,30px);text-wrap:balance}
+.scene p{font-size:15px}
+.scene strong{font-size:15px}
+.tray p{text-align:left}
+@media(max-width:740px){.question{padding-block:12px;font-size:15px}.detail p{font-size:14px}.scene p{text-align:left}.more{gap:10px}.result{flex-wrap:wrap}.result img{width:110px;margin:auto}.result div{flex:1;min-width:160px}}
 </style></head>
 <body><nav><a href="../../">← 提案總覽</a><span>BB04　倍力新客選購指南</span></nav>
 <div class="switch" aria-label="切換提案"><a href="#A">A 需求手冊</a><a href="#B">B 毛孩日常</a><a href="#C">C 自選搭配</a></div>
-<main><header><h1>第一次買倍力，<span>從這裡開始<svg viewBox="0 0 200 20" fill="none" stroke="#ffdd69" stroke-width="6" stroke-linecap="round"><path d="M5 14Q83 1 195 8M37 16Q105 10 158 13"/></svg></span></h1><p>從試吃到換糧，今天想替毛孩挑什麼？</p></header><button class="help" aria-expanded="false" aria-controls="assist">不知道怎麼選？幫我挑</button>
+<main><header><h1>第一次買倍力，<span>從這裡開始<svg viewBox="0 0 200 20" fill="none" stroke="#ffdd69" stroke-width="6" stroke-linecap="round"><path d="M5 14Q83 1 195 8M37 16Q105 10 158 13"/></svg></span></h1><p>從牠每天的習慣，找到你在意的配方。</p></header><button class="help" aria-expanded="false" aria-controls="assist">不知道怎麼選？幫我挑</button>
 <div class="tabs" role="group" aria-label="選擇毛孩"><button aria-pressed="true"><span class="pet"></span>狗狗爸媽</button><button aria-pressed="false"><span class="pet"></span>貓貓爸媽</button></div>
 <div class="book"><div class="list"></div></div>
 <div id="shop" hidden></div><div class="more" hidden></div><div id="assist" hidden><div id="mascot"></div><div id="quiz" aria-live="polite"></div></div><footer><a class="calc" href="https://www.bluebaypetfood.com/pages/bluebaycalc">每天吃多少？試算餵食量</a><a class="guide"></a><a class="first" href="https://www.bluebaypetfood.com/categories/freeshipping-new">逛首購優惠組合　→</a></footer>
@@ -129,93 +137,111 @@ footer .first:hover{background:#ffd34c}
 const products=[
  [
   [
-   "想先試試牠喜歡的口味",
+   "怕整包買回來，牠只吃兩口",
    "S30 犬糧試吃組",
-   "先用小包裝試口味，再決定買哪一款。",
-   "挑選試吃包",
+   "五包各 50 g，包含三款低敏與兩款機能配方。先比較牠對不同口味的接受度，再決定要買哪款正裝。",
+   "看五包試吃組",
    "https://shoplineimg.com/5d75ea2814d2b000015a9c68/6a320612cb5f846999f50223/750x.png?",
    "https://www.bluebaypetfood.com/products/s30-professional-formula-50g-5"
   ],
   [
-   "想換一款日常乾糧",
-   "S30 鮭魚甜薯犬糧",
-   "喜歡魚肉口味？看看鮭魚搭配甜薯的配方。",
-   "看看配方",
+   "換季梳毛，想多照顧皮膚和毛髮",
+   "S30 鮭魚＋甜薯",
+   "想從每天的主食做皮毛保養，可以先看這款。除了鮭魚和甜薯，配方也添加 Omega-3 和鋅。",
+   "看低敏護膚配方",
    "https://shoplineimg.com/5d75ea2814d2b000015a9c68/6a8ea78424b251d8f2b9e764/750x.jpg?",
    "https://www.bluebaypetfood.com/products/dog-dryfood-s30-salmon-1500"
   ],
   [
-   "想替乾糧加點變化",
+   "年紀大了，偏愛軟一點的主食",
    "寶飽粥主食餐包",
-   "從鮭魚雞肉粥到南瓜鴨茸粥，換換口感。",
-   "挑選餐包",
+   "牠喜歡濕食，卻把大塊肉留在碗裡？寶飽粥把肉做成細緻肉蓉，保留一點咀嚼感，打開餐包就能餵。",
+   "看看肉蓉質地",
    "https://shoplineimg.com/5d75ea2814d2b000015a9c68/6a8ea72ad3ac83db47eec625/750x.jpg?",
    "https://www.bluebaypetfood.com/products/dog-food-lilbowl-all"
   ],
   [
-   "想找一款日常小獎勵",
-   "TREAT TIME 原肉凍乾",
-   "練習時把凍乾分成小塊，完成動作就給獎勵。",
-   "看看凍乾",
-   "https://shoplineimg.com/5d75ea2814d2b000015a9c68/6ac8c861c484385fce681149/750x.png?",
-   "https://www.bluebaypetfood.com/products/freeze-dried-all"
+   "週末常爬山，想提早保養關節",
+   "S30 羊肉＋南瓜",
+   "平日散步、假日走長程，想在主食裡兼顧關節營養？這款加入綠唇貽貝、葡萄糖胺和軟骨素。",
+   "看關節保健配方",
+   "https://shoplineimg.com/5d75ea2814d2b000015a9c68/632ee30dbde69287883f805c/750x.jpg?",
+   "https://www.bluebaypetfood.com/products/dog-dryfood-s30-lamb-1500"
   ],
   [
-   "剛帶幼犬回家",
+   "家有熟齡小型犬，想找低鈉主食",
+   "S30 雞肉＋燕麥",
+   "挑熟齡犬的日常主食時，除了口味也想比較鈉含量？這款採低鈉配方，並添加左旋肉鹼與輔酶 Q10。",
+   "查看配方與營養標示",
+   "https://shoplineimg.com/5d75ea2814d2b000015a9c68/632ee2f345adb40019161a38/750x.jpg?",
+   "https://www.bluebaypetfood.com/products/dog-dryfood-s30-chicken-1500"
+  ],
+  [
+   "幼犬剛到家，想認識不同質地",
    "幼犬首選組",
-   "從 S30 犬糧、寶飽粥到羊奶粉，一起認識。",
-   "看看幼犬組合",
+   "想一次備齊乾糧和柔軟的濕食？組合裡有 S30 犬糧、肉蓉寶飽粥和羊奶粉，方便分別試試牠喜歡的質地。",
+   "看幼犬組合內容",
    "https://shoplineimg.com/5d75ea2814d2b000015a9c68/6a6c7b10cea330f4b8624727/750x.png?",
    "https://www.bluebaypetfood.com/products/dog-food-lilbowl-s30-goats-milk-set"
   ]
  ],
  [
   [
-   "想先試試牠喜歡的口味",
+   "主子常吃膩，想先比較三款貓糧",
    "Sense 貓糧試吃組",
-   "先試三小包，看看牠最先吃光哪一碗。",
-   "挑選試吃包",
+   "腸胃保健、皮毛保養、化毛高纖各一包。想比較口味又怕大包吃不完，可以先從這組開始。",
+   "看三包試吃組",
    "https://shoplineimg.com/5d75ea2814d2b000015a9c68/689183e1219a700018698535/750x.png?",
    "https://www.bluebaypetfood.com/products/ani-sample-toy-1"
   ],
   [
-   "想換一款日常乾糧",
-   "Sense 三種魚貓糧",
-   "從魚肉口味開始，看看三種魚與台灣鱉蛋的搭配。",
-   "看看配方",
+   "愛吃魚，想兼顧皮膚和毛髮光澤",
+   "Sense 三種魚＋台灣鱉蛋",
+   "想保留牠喜歡的魚香，也在意毛髮的日常保養？這款以三種魚搭配台灣鱉蛋，配方含 Omega-3。",
+   "看皮毛保養配方",
    "https://shoplineimg.com/5d75ea2814d2b000015a9c68/686e4b641641e900103d0ed9/750x.jpg?",
    "https://www.bluebaypetfood.com/products/sense-skin-400"
   ],
   [
-   "想幫牠多補點水",
-   "海島貓罐幕斯主食罐",
-   "試試細緻的幕斯口感，讓日常飲食多點水分。",
-   "挑選主食罐",
+   "只舔湯，總把肉塊留在碗裡",
+   "海島貓罐慕斯主食罐",
+   "如果牠喜歡用舔的，試試舒芙蕾般的細緻肉泥。湯汁和肉不用分開吃，適合想從乾糧加一餐濕食的家庭。",
+   "看看慕斯主食罐",
    "https://shoplineimg.com/5d75ea2814d2b000015a9c68/6a7bfb5d5fc3871b0109a63d/750x.png?",
    "https://www.bluebaypetfood.com/products/canned-cat-chill-24set-only"
   ],
   [
-   "想找一款日常小獎勵",
-   "TREAT TIME 原肉凍乾",
-   "準備一小塊凍乾，等牠自己靠近你。",
-   "看看凍乾",
-   "https://shoplineimg.com/5d75ea2814d2b000015a9c68/6ac8c861c484385fce681149/750x.png?",
-   "https://www.bluebaypetfood.com/products/freeze-dried-all"
+   "每天花很多時間舔毛，想幫助排毛",
+   "Sense 雞肉鮭魚＋貓麥草",
+   "換毛季梳下滿滿一把毛，牠自己也舔進不少？這款化毛高纖配方加入貓麥草，從日常飲食補充纖維。",
+   "看化毛高纖配方",
+   "https://shoplineimg.com/5d75ea2814d2b000015a9c68/686e4bf241d1610018eb0ee2/750x.jpg?",
+   "https://www.bluebaypetfood.com/products/sense-hairball-400"
   ],
   [
-   "剛帶幼貓回家",
+   "換糧時，最在意腸胃適應",
+   "Sense 田野雞＋LP28 後生元",
+   "平常偏愛雞肉，選新糧時也在意消化？這款以田野雞搭配 LP28 後生元，有 400 g 包裝可選。",
+   "看腸胃保健配方",
+   "https://shoplineimg.com/5d75ea2814d2b000015a9c68/686e4c4c1641e900103d0f2b/750x.jpg?",
+   "https://www.bluebaypetfood.com/products/sense-digestive-400"
+  ],
+  [
+   "幼貓開始吃濕食，口味怎麼挑",
    "海島貓罐幼貓組",
-   "鮮嫩虱目魚、山林雙雞，從兩種口味開始。",
-   "看看幼貓組合",
+   "想知道小貓偏愛魚肉還是雞肉？幼貓組有鮮嫩虱目魚和山林雙雞，可以先比較牠喜歡哪一種。",
+   "看幼貓罐頭組合",
    "https://shoplineimg.com/5d75ea2814d2b000015a9c68/6406dcece179496f76dee322/750x.jpg?",
    "https://www.bluebaypetfood.com/products/chill-island-kitten"
   ]
  ]
 ]
+const reward=["想找一款日常小獎勵", "TREAT TIME 原肉凍乾", "練習時把凍乾分成小塊，完成動作就給獎勵。", "看看凍乾", "https://shoplineimg.com/5d75ea2814d2b000015a9c68/6ac8c861c484385fce681149/750x.png?", "https://www.bluebaypetfood.com/products/freeze-dried-all"]
 const book=document.querySelector('.book'),list=book.querySelector('.list'),guide=document.querySelector('.guide'),tabs=[...document.querySelectorAll('.tabs button')],mobile=matchMedia('(max-width:740px)')
 let pet=0,selected=0,hoverTimer
 const panel=document.createElement('div')
 panel.id='pick';panel.className='detail'
+const order=[3,1,4,2,0,5]
 function pick(i){
  clearTimeout(hoverTimer)
  selected=i
@@ -227,13 +253,13 @@ function pick(i){
  })
  panel.remove()
  if(i<0)return
- const [question,title,tip,cta,photo,url]=products[pet][i]
+ const [question,title,tip,cta,photo,url]=products[pet][order[i]]
  panel.innerHTML=`<div class="photo"><img alt="${title}" src="${photo}"><svg viewBox="0 0 55 55" fill="none" stroke="#1f4e8c" stroke-width="3" stroke-linecap="round"><path d="M5 22Q6 10 10 4M15 29Q24 14 33 10M23 38Q35 33 46 33"/></svg></div><h2>${title}</h2><p>${tip}</p><a class="buy" href="${url}">${cta}</a>`
  panel.querySelector('img').onerror=e=>{e.target.parentElement.style.display='none'}
  ;(mobile.matches?list.children[i]:book).append(panel)
 }
 const shop=document.querySelector('#shop'),quiz=document.querySelector('#quiz'),mascot=document.querySelector('#mascot'),more=document.querySelector('.more'),header=document.querySelector('header'),original=header.innerHTML
-let mode,helping=false,scene=0,base=1,extra=2
+let mode,helping=false,scene=0,base=3,extra=2
 const help=document.querySelector('.help'),assist=document.querySelector('#assist')
 function toggleHelp(on){
  clearTimeout(hoverTimer)
@@ -252,8 +278,9 @@ document.addEventListener('keydown',e=>{if(helping&&e.key==='Escape'){toggleHelp
 function ask(page='start',focus=false){
  const data=products[pet]
  const questions={
-  start:['想先替牠挑什麼？',[['日常主食','food'],['零食或互動獎勵',3],[pet?'幼貓的第一餐':'幼犬的第一餐',4]]],
-  food:['挑主食時，最想先解決什麼？',[['怕買大包牠不愛，想先試口味',0],['想找一款能每天吃的乾糧',1],['想替乾糧搭配濕食',2]]]
+  start:['最近，哪件事讓你想換一款主食？',[['想從每天的乾糧做保養','food'],['口味挑剔，或是對質地有偏好','taste'],[pet?'幼貓開始吃濕食':'想替幼犬準備乾糧和濕食',5]]],
+  food:['挑乾糧時，你最在意哪一點？',pet?[['舔毛頻繁，想補充排毛纖維',3],['偏愛魚香，想保養皮膚和毛髮',1],['換糧時在意消化和腸胃適應',4]]:[['常跑跳或走長程，想保養關節',3],['換季時想兼顧皮膚和毛髮',1],['家有熟齡犬，想比較低鈉配方',4]]],
+  taste:['牠吃飯時比較像哪一種？',[[pet?'常吃膩，想先試不同貓糧':'怕牠不捧場，想先試小包',0],[pet?'喜歡舔湯，常把肉塊剩下':'偏愛軟食，不愛咬大塊肉',2]]]
  }
  const prompts=questions[page]
  mascot.querySelector('b').textContent=prompts?(pet?'喵，今天吃什麼？':'汪！我來幫你挑'):(pet?'喵，就從這款開始！':'汪！看看這一款')
@@ -281,7 +308,7 @@ function switchMode(){
  toggleHelp(false)
  help.hidden=mode!=='A'
  shop.hidden=more.hidden=mode==='A'
- header.innerHTML=mode==='A'?original:mode==='B'?'<h1>跟著毛孩過一天</h1><p>從早餐到晚餐，點選不同時刻，看看牠可能喜歡什麼。</p>':'<h1>搭出牠的第一份倍力餐單</h1><p>選一款乾糧，搭配濕食或互動時的小獎勵。</p>'
+ header.innerHTML=mode==='A'?original:mode==='B'?'<h1>跟著毛孩過一天</h1><p>從日常小習慣，看看配方和食物質地怎麼挑。</p>':'<h1>搭出牠的第一份倍力餐單</h1><p>先選想照顧的日常需求，再看牠偏愛哪種口感。</p>'
  show(pet)
 }
 function show(n){
@@ -299,9 +326,9 @@ function show(n){
  }
  if(mode==='B'){
   const times=[
-   ['07:30','早餐','起床，開飯囉！',1,'#fff3d4','#174774','#ffdc65'],
-   ['15:00','玩耍','陪牠玩，也給點獎勵',3,'#dff0ea','#154b51','#ffb87a'],
-   ['19:00','晚餐','晚餐換個口感',2,'#213f71','#fff','#ffedac']
+   ['07:30','早餐',n?'早餐偏愛雞肉，也在意消化':'熟齡犬的早餐，想多看一眼鈉含量',4,'#fff3d4','#174774','#ffdc65'],
+   ['15:00',n?'理毛':'出遊',n?'午後曬太陽，牠又開始舔毛了':'一看到牽繩，就知道要去爬山了',3,'#dff0ea','#154b51','#ffb87a'],
+   ['19:00','晚餐',n?'湯舔光了，怎麼肉還在？':'今晚想換點軟嫩好入口的',2,'#213f71','#fff','#ffedac']
   ]
   shop.innerHTML='<div class="scene" aria-live="polite"></div><div class="times" role="group" aria-label="選擇時刻"></div>'
   function change(i){
@@ -310,33 +337,37 @@ function show(n){
    const [,name,tip,cta,img,url]=data[id]
    const el=shop.firstChild
    el.style.cssText=`--sky:${sky};--ink:${ink}`
-   el.innerHTML=`<svg viewBox="0 0 960 350" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="${[520,620,495][i]}" cy="${[114,64,83][i]}" r="48" fill="${sun}"/>${i===2?'<circle cx="516" cy="66" r="42" fill="#213f71"/>':''}<path fill="#69a7a5" opacity=".24" d="M0 320Q270 364 507 247T960 233V350H0Z"/><path fill="none" stroke="white" stroke-width="2" d="M0 300Q290 384 530 215T960 201"/></svg><div class="copy"><b>${time}　${period}</b><h2>${title}</h2><p>${tip}</p><a class="buy" href="${url}">${cta}</a></div><img alt="${name}" src="${img}">`
+   el.innerHTML=`<svg viewBox="0 0 960 350" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="${[520,620,495][i]}" cy="${[114,64,83][i]}" r="48" fill="${sun}"/>${i===2?'<circle cx="516" cy="66" r="42" fill="#213f71"/>':''}<path fill="#69a7a5" opacity=".24" d="M0 320Q270 364 507 247T960 233V350H0Z"/><path fill="none" stroke="white" stroke-width="2" d="M0 300Q290 384 530 215T960 201"/></svg><div class="copy"><b>${time}　${period}</b><h2>${title}</h2><strong>${name}</strong><p>${tip}</p><a class="buy" href="${url}">${cta}</a></div><img alt="${name}" src="${img}">`
    shop.querySelectorAll('button').forEach((btn,j)=>btn.setAttribute('aria-pressed',String(j===i)))
   }
   times.forEach(([time,period],i)=>{
    const btn=document.createElement('button');btn.innerHTML=`<small>${time}</small>${period}`;btn.onclick=()=>change(i);shop.lastChild.append(btn)
   })
   change(scene)
-  shortcuts([0,4],['看看試吃包',n?'幼貓入門':'幼犬入門'])
+  shortcuts([0,1,5],['先試口味','日常皮毛保養',n?'幼貓入門':'幼犬入門'])
   return
  }
  if(mode==='C'){
-  shop.innerHTML='<div class="combo"><div class="options"><h2>01　想從哪種主食開始？</h2><div></div><h2>02　還想搭配什麼？</h2><div></div></div><div class="tray" aria-live="polite"></div></div>'
+  shop.innerHTML='<div class="combo"><div class="options"><h2>01　主食想兼顧哪種保養？</h2><div></div><h2>02　另一份想怎麼吃？</h2><div></div></div><div class="tray" aria-live="polite"></div></div>'
+  const choices=[1,3,4,2,6]
+  const labels=n?['皮毛光澤','高纖排毛','腸胃適應','愛舔細緻肉泥','玩耍後吃凍乾']:['換季皮毛','關節活動','熟齡低鈉','偏愛柔軟肉蓉','訓練時吃凍乾']
   function mix(){
-   const link=i=>`<a href="${data[i][5]}"><img src="${data[i][4]}" alt="">${data[i][1]} ↗</a>`
-   shop.querySelector('.tray').innerHTML=`<b>${n?'貓咪':'狗狗'}的首購搭配</b><div class="pair">${link(base)}<b>＋</b>${link(extra)}</div><p>${base===0?'先試乾糧口味':'選定日常乾糧'}，${extra===2?'再用濕食變換口感。':'凍乾留到互動時當獎勵。'}</p>`
-   shop.querySelectorAll('button').forEach((btn,j)=>btn.setAttribute('aria-pressed',String(j===base||j===extra)))
+   const link=i=>{const [,title,,,img,url]=i===6?reward:data[i];return `<a href="${url}"><img src="${img}" alt="">${title} ↗</a>`}
+   const why=(n?['三種魚搭配台灣鱉蛋與 Omega-3','雞肉鮭魚配方加入貓麥草，補充排毛纖維','田野雞搭配 LP28 後生元']:['鮭魚甜薯配方含 Omega-3 和鋅','羊肉南瓜配方加入綠唇貽貝、葡萄糖胺與軟骨素','雞肉燕麥採低鈉配方，添加輔酶 Q10'])[choices.indexOf(base)]
+   shop.querySelector('.tray').innerHTML=`<b>${n?'貓咪':'狗狗'}的首購搭配</b><div class="pair">${link(base)}<b>＋</b>${link(extra)}</div><p>${why}。${extra===6?'原肉凍乾可以留到互動時，當作小獎勵。':n?'喜歡舔食的貓，可以另選慕斯質地主食罐。':'想換換口感時，可以另選細緻肉蓉寶飽粥。'}</p>`
+   shop.querySelectorAll('button').forEach((btn,j)=>btn.setAttribute('aria-pressed',String(choices[j]===base||choices[j]===extra)))
   }
-  ;['少量試吃','日常乾糧',n?'貓咪主食罐':'濕食餐包','獎勵凍乾'].forEach((text,i)=>{
-   const btn=document.createElement('button');btn.textContent=text;btn.onclick=()=>{if(i<2)base=i;else extra=i;mix()}
-   shop.querySelectorAll('.options div')[i<2?0:1].append(btn)
+  labels.forEach((text,i)=>{
+   const btn=document.createElement('button');btn.textContent=text;btn.onclick=()=>{if(i<3)base=choices[i];else extra=choices[i];mix()}
+   shop.querySelectorAll('.options div')[i<3?0:1].append(btn)
   })
   mix()
-  shortcuts([4],[n?'剛接幼貓回家？看看幼貓組合':'剛接幼犬回家？看看幼犬組合'])
+  shortcuts([0,5],['想先試小包裝',n?'幼貓組合':'幼犬組合'])
   return
  }
  list.replaceChildren()
- products[n].forEach(([q],i)=>{
+ order.forEach((idx,i)=>{
+  const q=products[n][idx][0]
   const row=document.createElement('div');row.className='item'
   row.innerHTML=`<button class="question"><small>0${i+1}</small><strong>${q}</strong><i></i></button>`
   const b=row.firstChild
