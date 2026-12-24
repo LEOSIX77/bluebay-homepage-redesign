@@ -23,6 +23,10 @@ body:is(.home.index,:has(#bb01-brand):has(.bb03))
 :is(.Grid-products-item,.Grid-products-carousel-item,.page-item-products-container,.product-items-container) {
   background-color:var(--bb-home-bg) !important;
 }
+/* 只讓緊接團隊的第一列商品銜接純白 */
+body:is(.home.index,:has(#bb01-brand):has(.bb03)) .Grid-row-wrapper:has(.bb03) + .Grid-row-wrapper:has(:is(.Grid-products-item,.page-item-products-container,.product-items-container,product-item,.js-quick-cart-item,.Grid-products-carousel-item)){
+  --bb-home-bg:#fff;
+}
 /* 品牌與團隊外層 */
 body.home.index #Content :is(.Grid-row-wrapper,.Grid-row,.Grid-item):has(:is(.bb02,#bb01-brand,.bb03)) {
   background-color: var(--bb-home-bg) !important;

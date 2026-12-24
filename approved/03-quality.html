@@ -100,8 +100,8 @@
 .bb03 .actor:nth-of-type(3) .speech { left: 81%; top: 4%; rotate: 3deg; }
 .bb03 .pup { pointer-events: auto; rotate: 0deg; bottom: 3%; left: 3%; padding: 0px; filter: none; background: none; }
 .bb03 .pup::before, .bb03 .kitten { content: ""; display: block; aspect-ratio: 1 / 1; background: 0px 0px / 200% 200% no-repeat; filter: url("#bb03-edge"); }
-.bb03 .pup::before { background-image: url("https://leosix77.github.io/bluebay-homepage-redesign/approved/preview-assets/cast.webp"); background-position: 100% 100%; rotate: -8deg; transition: transform 0.28s; }
-.bb03 .talk .pup::before { transform: translateY(-5%) rotate(-6deg); }
+.bb03 .pup::before { background-image: url("https://leosix77.github.io/bluebay-homepage-redesign/approved/preview-assets/cast.webp"); background-position: 100% 100%; rotate: -8deg; transform-origin:50% 82%; transition: transform 0.28s; }
+.bb03 .talk .pup::before { transform: translateY(1%) rotate(-3deg) scale(1.065); }
 .bb03 .kitten { position: absolute; right: -5%; bottom: 3%; width: 18%; z-index: 4; rotate: 5deg; aspect-ratio: 2 / 3; background: url("https://leosix77.github.io/bluebay-homepage-redesign/approved/preview-assets/cat.webp") center center / contain no-repeat; pointer-events: none; }
 .bb03 .talk .actor .speech { opacity: 0; }
 .bb03 .talk .pup .speech { opacity: 1; transform: none; }
@@ -293,6 +293,15 @@ body .bb03 .controls button{color:white!important;border-color:#ffffff75;backgro
  body .bb03 .controls button:nth-child(2){right:35px;padding:5px}
 }
 @media(max-width:365px){body .bb03 .roster{transform:translateX(-10px)}}
+/* 白袍固定在橫幅後，保留揮手與對話 */
+.bb03 .stage .pup::before{position:relative;top:2%}
+/* 只讓卡片下方的暖灰淡出，保留藍色橫幅 */
+body .bb03{background:linear-gradient(var(--bb-home-layer,#FBF4E9) 8%,var(--bb-home-bg,#FDFAF5) 52%,white 96%) !important}
+body .bb03 .quality-cards::before{background-image:linear-gradient(var(--bb-home-bg,#FDFAF5),white 96%)}
+@media(max-width:720px){
+ body .bb03 .stage .pup::before{top:0}
+ body .bb03 .cover .ribbon{background-image:linear-gradient(var(--bb-home-bg,#FDFAF5) 40%,white 97%)}
+}
 /* BB warm end */
 </style>
 <div class="bb03">
