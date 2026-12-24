@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>倍力｜新手爸媽入門指南</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#164880;font:16px/1.6 system-ui,"Microsoft JhengHei",sans-serif;background:#fdfaf5}nav{display:flex;justify-content:space-between;align-items:center;padding:13px 4%;background:white;font-size:14px;border-bottom:1px solid #ede9e1}a{color:inherit;text-underline-offset:5px}button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}a:focus-visible,button:focus-visible{outline:3px solid #168bc7;outline-offset:2px}
+main{max-width:1080px;margin:auto;padding:44px 36px 64px;text-align:center}h1,h2,p{margin:0}h1{font-size:clamp(28px,3vw,39px);letter-spacing:.035em;line-height:1.4}h1 span{position:relative;white-space:nowrap}h1 svg{position:absolute;bottom:-9px;left:0;width:100%;z-index:-1}header p{margin:16px auto 22px;color:#566779;letter-spacing:.04em}
+.tabs{display:flex;justify-content:center;gap:12px;align-items:end}.tabs button{display:flex;gap:6px;align-items:center;background:#e6edf4;padding:0 26px 0 8px;border-radius:22px 22px 0 0;font-size:19px;letter-spacing:.04em;font-weight:700;height:68px;transition:.22s}
+.tabs button[aria-pressed=true]{background:#1f4e8c;color:white;height:76px}
+.pet{width:82px;height:100%;position:relative;overflow:hidden}.pet img{width:138%;position:absolute;left:-19%;top:-14%;transition:transform .35s}.tabs button:hover img,.tabs button[aria-pressed=true] img{transform:translateY(-3px) rotate(-5deg)}
+.tabs button:first-child img{top:-3%}.tabs button:last-child img{top:-9%}.book{position:relative;background:white;border:2px solid #24558b;border-radius:22px;box-shadow:0 5px #24558b,0 15px 24px #6140000a;display:grid;grid-template-columns:45% 55%;text-align:left}
+.list{padding:28px 38px 26px 32px;border-right:1px dashed #bfccda;position:relative}.list:after{content:"";position:absolute;right:-14px;top:9%;height:82%;width:28px;background:radial-gradient(ellipse 13px 3px at center,#98acc1 85%,transparent 100%) center/100% 16.667%}
+.question{display:flex;align-items:center;gap:16px;width:100%;text-align:left;padding:17px 5px;color:#354960;font-size:18px;border-bottom:1px solid #e1e7ed}
+.item:last-child .question{border:0}.question small{font:italic 20px Georgia;color:#728da8}.question strong{font-weight:500}.question i{margin-left:auto;width:9px;height:9px;transform:rotate(45deg);border:solid currentcolor;border-width:1.5px 1.5px 0 0;margin-right:5px}
+.question.on{color:#164880}.on strong{font-weight:750;background:linear-gradient(transparent 65%,#ffe78a 65% 95%,transparent 95%)}.on small{color:#164880}
+.detail{display:flex;align-items:center;justify-content:center;flex-direction:column;padding:18px;text-align:center;animation:enter .28s ease-out}
+@keyframes enter{from{opacity:.35;transform:translateY(5px)}}
+.photo{position:relative;width:200px;height:200px;display:grid;place-items:center}.photo img{width:100%;height:100%;object-fit:contain;border-radius:13px}.photo svg{position:absolute;width:44px;right:-36px;top:15px;transform:rotate(12deg)}h2{font-size:21px;margin-top:9px}.detail p{font-size:15px;color:#556575;margin:4px 0 14px}.buy,.guide{display:inline-flex;align-items:center;gap:22px;text-decoration:none;font-weight:650;padding:9px 22px;border-radius:8px;background:#1f4e8c;color:white}.buy:hover{background:#123b70}.buy:after,.guide:after{content:'⟶';font-size:20px;line-height:1}
+footer{display:flex;justify-content:center;align-items:center;gap:42px;margin-top:34px}.calc{font-size:15px}.guide{background:#ffdf70;color:#163f73;padding:12px 26px}.guide:hover{background:#ffd34c}
+@media(max-width:860px){.list{padding:26px 23px}.question{font-size:16px;gap:10px}main{padding-inline:22px}}
+@media(max-width:740px){
+main{padding:30px 14px 40px}h1{font-size:clamp(21px,6vw,28px);letter-spacing:0}header p{font-size:14px;margin:14px 0 20px}.tabs{gap:6px}.tabs button{height:52px;font-size:15px;padding:0 11px 0 0;gap:0;border-radius:14px 14px 0 0}.tabs button[aria-pressed=true]{height:57px}.pet{width:58px}.pet img{top:-10%}
+.book{display:block;border-radius:14px}.list{border:0;padding:4px 14px}.list:after{display:none}.question{padding:13px 3px;font-size:16px}.question small{font-size:17px}.question i{transform:rotate(135deg)}.on i{transform:rotate(-45deg)}.on.question{border:0}
+.detail{display:grid;grid-template-columns:36% 1fr;gap:5px 12px;text-align:left;padding:2px 0 16px;border-bottom:1px solid #e1e7ed}.item:last-child .detail{border:0}.photo{grid-row:1/4;width:100%;height:auto;aspect-ratio:1;align-self:center}.photo svg{display:none}h2{font-size:16px;line-height:1.4;margin:0}.detail p{margin:0;font-size:13px}.buy{justify-self:start;font-size:14px;padding:8px 12px;gap:10px;margin-top:3px}footer{flex-direction:column;gap:16px;margin-top:25px}.guide{padding:11px 18px}nav{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><nav><a href="../../">← 提案總覽</a><span>BB04　新手爸媽入門指南</span></nav>
+<main><header><h1>第一次養毛孩，<span>從這裡開始<svg viewBox="0 0 200 20" fill="none" stroke="#ffdd69" stroke-width="6" stroke-linecap="round"><path d="M5 14Q83 1 195 8M37 16Q105 10 158 13"/></svg></span></h1><p>迎接毛孩回家，你想先準備什麼？</p></header>
+<div class="tabs" role="group" aria-label="選擇毛孩"><button aria-pressed="true"><span class="pet"></span>狗狗爸媽</button><button aria-pressed="false"><span class="pet"></span>貓貓爸媽</button></div>
+<div class="book"><div class="list"></div></div>
+<footer><a class="calc" href="https://www.bluebaypetfood.com/pages/bluebaycalc">每天吃多少？試算餵食量</a><a class="guide"></a></footer>
+</main>
+<script>
+const products=[
+ [
+  [
+   "剛帶幼犬回家",
+   "幼犬首選組",
+   "從 S30 犬糧、寶飽粥到羊奶粉，一起認識。",
+   "看看幼犬組合",
+   "https://shoplineimg.com/5d75ea2814d2b000015a9c68/6a6c7b10cea330f4b8624727/750x.png?",
+   "https://www.bluebaypetfood.com/products/dog-food-lilbowl-s30-goats-milk-set"
+  ],
+  [
+   "不確定牠喜歡哪一味",
+   "S30 犬糧試吃組",
+   "先用小包裝試口味，再決定買哪一款。",
+   "挑選試吃包",
+   "https://shoplineimg.com/5d75ea2814d2b000015a9c68/6a320612cb5f846999f50223/750x.png?",
+   "https://www.bluebaypetfood.com/products/s30-professional-formula-50g-5"
+  ],
+  [
+   "想替乾糧加點變化",
+   "寶飽粥主食餐包",
+   "從鮭魚雞肉粥到南瓜鴨茸粥，換換口感。",
+   "挑選餐包",
+   "https://shoplineimg.com/5d75ea2814d2b000015a9c68/6a8ea72ad3ac83db47eec625/750x.jpg?",
+   "https://www.bluebaypetfood.com/products/dog-food-lilbowl-all"
+  ],
+  [
+   "開始練習坐下和等待",
+   "TREAT TIME 原肉凍乾",
+   "練習時把凍乾分成小塊，完成動作就給獎勵。",
+   "看看凍乾",
+   "https://shoplineimg.com/5d75ea2814d2b000015a9c68/6ac8c861c484385fce681149/750x.png?",
+   "https://www.bluebaypetfood.com/products/freeze-dried-all"
+  ],
+  [
+   "想準備第一套餐具",
+   "好食光不鏽鋼碗",
+   "吃飯、喝水各一碗，挑個喜歡的顏色。",
+   "挑選餐碗",
+   "https://shoplineimg.com/5d75ea2814d2b000015a9c68/6abcb3ec51ad37b5415a3cc6/750x.png?",
+   "https://www.bluebaypetfood.com/products/stainless-steel-pet-bowl"
+  ]
+ ],
+ [
+  [
+   "剛帶幼貓回家",
+   "海島貓罐幼貓組",
+   "鮮嫩虱目魚、山林雙雞，從兩種口味開始。",
+   "看看幼貓組合",
+   "https://shoplineimg.com/5d75ea2814d2b000015a9c68/6406dcece179496f76dee322/750x.jpg?",
+   "https://www.bluebaypetfood.com/products/chill-island-kitten"
+  ],
+  [
+   "擔心主子不賞臉",
+   "Sense 貓糧試吃組",
+   "先試三小包，看看牠最先吃光哪一碗。",
+   "挑選試吃包",
+   "https://shoplineimg.com/5d75ea2814d2b000015a9c68/689183e1219a700018698535/750x.png?",
+   "https://www.bluebaypetfood.com/products/ani-sample-toy-1"
+  ],
+  [
+   "想幫牠多補點水",
+   "海島貓罐幕斯主食罐",
+   "試試細緻的幕斯口感，讓日常飲食多點水分。",
+   "挑選主食罐",
+   "https://shoplineimg.com/5d75ea2814d2b000015a9c68/6a7bfb5d5fc3871b0109a63d/750x.png?",
+   "https://www.bluebaypetfood.com/products/canned-cat-chill-24set-only"
+  ],
+  [
+   "想和貓咪熟悉一點",
+   "TREAT TIME 原肉凍乾",
+   "準備一小塊凍乾，等牠自己靠近你。",
+   "看看凍乾",
+   "https://shoplineimg.com/5d75ea2814d2b000015a9c68/6ac8c861c484385fce681149/750x.png?",
+   "https://www.bluebaypetfood.com/products/freeze-dried-all"
+  ],
+  [
+   "第一次當鏟屎官",
+   "倍力銀離子除臭礦砂",
+   "挑選貓砂時，可以先看看結團力和除臭表現。",
+   "認識貓砂",
+   "https://shoplineimg.com/5d75ea2814d2b000015a9c68/6ac8c79d24e78b4220562aa1/750x.png?",
+   "https://www.bluebaypetfood.com/products/triple-purift-cat-litter-4500g"
+  ]
+ ]
+]
+const book=document.querySelector('.book'),list=book.querySelector('.list'),guide=document.querySelector('.guide'),tabs=[...document.querySelectorAll('.tabs button')],mobile=matchMedia('(max-width:740px)')
+let pet=0,selected=0,hoverTimer
+const panel=document.createElement('div')
+panel.id='pick';panel.className='detail'
+function pick(i){
+ clearTimeout(hoverTimer)
+ selected=i
+ list.querySelectorAll('button').forEach((b,j)=>{
+  b.classList.toggle('on',j===i)
+  b.removeAttribute(mobile.matches?'aria-pressed':'aria-expanded')
+  b.setAttribute(mobile.matches?'aria-expanded':'aria-pressed',String(i===j))
+  if(j===i)b.setAttribute('aria-controls','pick');else b.removeAttribute('aria-controls')
+ })
+ panel.remove()
+ if(i<0)return
+ const [question,title,tip,cta,photo,url]=products[pet][i]
+ panel.innerHTML=`<div class="photo"><img alt="${title}" src="${photo}"><svg viewBox="0 0 55 55" fill="none" stroke="#1f4e8c" stroke-width="3" stroke-linecap="round"><path d="M5 22Q6 10 10 4M15 29Q24 14 33 10M23 38Q35 33 46 33"/></svg></div><h2>${title}</h2><p>${tip}</p><a class="buy" href="${url}">${cta}</a>`
+ panel.querySelector('img').onerror=e=>{e.target.parentElement.style.display='none'}
+ ;(mobile.matches?list.children[i]:book).append(panel)
+}
+function show(n){
+ pet=n
+ tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(n===i)))
+ guide.textContent=n?'新手貓爸媽完整攻略':'新手狗爸媽完整攻略'
+ guide.href='https://www.bluebaypetfood.com/pages/'+(n?'cat':'dog')+'-owner-passport-1-1'
+ list.replaceChildren()
+ products[n].forEach(([q],i)=>{
+  const row=document.createElement('div');row.className='item'
+  row.innerHTML=`<button class="question"><small>0${i+1}</small><strong>${q}</strong><i></i></button>`
+  const b=row.firstChild
+  b.onpointerenter=e=>{if(!mobile.matches&&e.pointerType==='mouse'&&i!==selected)hoverTimer=setTimeout(()=>pick(i),130)}
+  b.onpointerleave=()=>clearTimeout(hoverTimer)
+  b.onclick=()=>{pick(mobile.matches&&selected===i?-1:i);if(mobile.matches&&b.getBoundingClientRect().top<0)b.scrollIntoView({block:"start"})}
+  list.append(row)
+ })
+ pick(0)
+}
+tabs.forEach((b,i)=>{
+ const animal=i?'cat':'dog'
+ for(const layer of ['figure','eyeL','eyeR',...(i?['whiskers','bow']:['mouth','brow'])]){
+ const img=new Image();img.alt='';img.src='../category-menu/illustrations/'+animal+'-'+layer+'.png';b.firstChild.append(img)
+ }
+ b.onclick=()=>show(i)
+})
+mobile.onchange=()=>pick(Math.max(0,selected))
+show(0)
+</script></body></html>
