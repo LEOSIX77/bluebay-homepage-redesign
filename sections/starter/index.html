@@ -147,10 +147,30 @@ header{margin-bottom:18px}
 .modeC #mascot{padding-top:10px}
 .switch a{padding:8px 5px}
 }
+
+.modeA .tabs button:last-child{padding-inline:18px}
+.special footer .calc,.special footer .first{display:none}
+.special #mascot{padding:22px;text-align:center}
+.special #mascot span{font-size:21px;font-weight:700}
+.modeC.special #mascot span{color:white}
+.special #mascot b{margin:12px}
+.gallery article:only-child{grid-column:1/-1;width:min(100%,340px);justify-self:center}
+@media(max-width:740px){
+.modeA .tabs button:last-child{padding:0 8px}
+.modeA .tabs button,.modeA .tabs button[aria-pressed=true]{font-size:13px}
+.tabs{gap:4px}
+.modeB .tabs button,.modeC .tabs button{padding:0 14px;font-size:14px}
+.special #mascot{padding:5px}
+}
+@media(max-width:374px){
+.modeA .tabs .pet{width:30px;height:29px}
+.modeA .help{padding:8px;gap:2px}
+.modeA .tabs button,.modeA .tabs button[aria-pressed=true]{padding-right:5px}
+}
 </style></head>
 <body><nav><a href="../../">← 提案總覽</a><span>BB04　倍力新客選購指南</span></nav>
 <div class="switch" aria-label="切換提案"><a href="#A">A 需求速選</a><a href="#B">B 並排比較</a><a href="#C">C 問答導購</a></div>
-<main><header><h1>第一次買倍力，<span>從這裡開始<svg viewBox="0 0 200 20" fill="none" stroke="#ffdd69" stroke-width="6" stroke-linecap="round"><path d="M5 14Q83 1 195 8M37 16Q105 10 158 13"/></svg></span></h1><p>想換主食、加點保養，還是找一份小獎勵？</p></header><div class="toolbar"><div class="tabs" role="group" aria-label="選擇毛孩"><button aria-pressed="true"><span class="pet"></span>狗狗</button><button aria-pressed="false"><span class="pet"></span>貓貓</button></div>
+<main><header><h1>第一次買倍力，<span>從這裡開始<svg viewBox="0 0 200 20" fill="none" stroke="#ffdd69" stroke-width="6" stroke-linecap="round"><path d="M5 14Q83 1 195 8M37 16Q105 10 158 13"/></svg></span></h1><p>想換主食、加點保養，還是找一份小獎勵？</p></header><div class="toolbar"><div class="tabs" role="group" aria-label="選擇毛孩"><button aria-pressed="true"><span class="pet"></span>狗狗</button><button aria-pressed="false"><span class="pet"></span>貓貓</button><button aria-pressed="false"><span>特殊寵物</span></button></div>
 <button class="help" aria-expanded="false" aria-controls="assist">不知道怎麼選？幫我挑</button>
 </div><div class="book"><div class="list"></div></div>
 <div id="shop" hidden></div><div class="more" hidden></div><div id="assist" hidden><div id="mascot"></div><div id="quiz" aria-live="polite"></div></div><footer><a class="calc" href="https://www.bluebaypetfood.com/pages/bluebaycalc">每天吃多少？試算餵食量</a><a class="guide"></a><a class="first" href="https://www.bluebaypetfood.com/categories/freeshipping-new">逛首購優惠組合　→</a></footer>
@@ -443,6 +463,50 @@ const products=[
  ]
 ]
 
+products.push([
+  [
+    "幼鼯代奶怎麼選？",
+    "倍力澳蜜多 180 g",
+    "專為蜜袋鼯等有袋動物設計的低乳糖代奶粉。請先確認幼鼯的發育階段與餵食方式。",
+    "看代奶配方",
+    "https://img.shoplineapp.com/media/image_clips/654b35965e3d1f001ae7e68e/original.jpg?1699427734",
+    "https://www.bluebaypetfood.com/products/sugarglidermilk"
+  ],
+  [
+    "想找羊奶基底的代奶粉",
+    "澳蜜多羊奶粉 180 g",
+    "採用荷蘭羊奶乳源，為負鼠類有袋動物設計的低乳糖配方。",
+    "看羊奶配方",
+    "https://img.shoplineapp.com/media/image_clips/6552d9cac273810023927c8e/original.jpg?1699928522",
+    "https://www.bluebaypetfood.com/products/sugarglidersgoatmilk"
+  ],
+  [
+    "想為 HPW 食譜補充蛋白質",
+    "倍力寵恩素 180 g",
+    "使用大豆分離蛋白與分離乳清蛋白，適合依蜜袋鼯 HPW 食譜搭配。",
+    "看蛋白補充品",
+    "https://img.shoplineapp.com/media/image_clips/6552df3fd566255dafb30b91/original.jpg?1699929919",
+    "https://www.bluebaypetfood.com/products/highproteinsupplement"
+  ],
+  [
+    "想為食蜜鳥搭配花蜜粉",
+    "娜塔花蜜粉 120 g",
+    "為以花蜜和果實為食的鳥類設計，含胺基酸、維生素與礦物質。請依鳥種確認適用方式。",
+    "看花蜜粉",
+    "https://img.shoplineapp.com/media/image_clips/6552df20f83a2400202c1481/original.jpg?1699929888",
+    "https://www.bluebaypetfood.com/products/nectar"
+  ],
+  [
+    "想試試奶香酥脆的小點心",
+    "小動物生乳優格凍乾 30 g",
+    "蜜袋鼯與鼠類專用，以台灣小農生乳優格製成，無添加香料、色素與防腐劑。",
+    "看優格凍乾",
+    "https://img.shoplineapp.com/media/image_clips/64ded666e67b7f001ccb7eeb/original.jpg?1692325478",
+    "https://www.bluebaypetfood.com/products/yogurt-treat"
+  ]
+])
+const species=["蜜袋鼯","鼠類","食蜜鳥類"], specialIds=[[0,1,2,4],[4],[3]]
+let speciesIndex=0
 const book=document.querySelector('.book'),list=book.querySelector('.list'),guide=document.querySelector('.guide'),tabs=[...document.querySelectorAll('.tabs button')],mobile=matchMedia('(max-width:740px)')
 let pet=0,selected=0,hoverTimer
 const panel=document.createElement('div')
@@ -503,7 +567,10 @@ let previous=[]
 function ask(page='start',focus=false){
  const data=products[pet]
  if(page==='start')previous=[]
- const questions={
+ const questions=pet===2?{
+ start:['家裡養的是哪一種？',species.map((t,i)=>[i?t+'｜'+data[specialIds[i][0]][1]:t,i?specialIds[i][0]:'species'+i])],
+ ...Object.fromEntries(specialIds.map((ids,i)=>['species'+i,[species[i]+'想挑什麼？',ids.map(id=>[data[id][0],id])]]))
+ }:{
   start:['這次想替牠挑什麼？',[['想換主食，找適合牠的配方','food'],['主食吃得習慣，想另外補充','care'],['想挑零食或生活用品','life']]],
   food:['挑選主食時，你最在意什麼？',groups[0].map(i=>[data[i][0],i])],
   care:['想單獨補充哪一類營養？',[['換季梳毛，想多照顧皮膚和毛髮',6],['維持原本飲食，另外補充益生菌',7],['偏好膠囊，想了解 rTG 魚油',11],[pet?'在意日常泌尿保養，想看蔓越莓配方':'狗狗進入熟齡，想了解葉黃素',8]]],
@@ -511,7 +578,7 @@ function ask(page='start',focus=false){
   ...Object.fromEntries(routes[pet].map(([label,ids],i)=>['snack'+i,[label+'，你比較在意哪一點？',ids.map(id=>[data[id][0],id])]]))
  }
  const prompts=questions[page]
- mascot.querySelector('b').textContent=prompts?({start:pet?'喵，我來幫你挑':'汪！我來幫你挑',food:'想想牠平常怎麼吃',care:'想多照顧哪一點？',life:'平常怎麼陪牠玩？'}[page]||'最後一題囉！'):(pet?'喵，就從這款開始！':'汪！看看這一款')
+ mascot.querySelector('b').textContent=pet===2?(prompts?(page==='start'?'先確認物種':'選擇適合的用途'):'看看這款商品'):prompts?({start:pet?'喵，我來幫你挑':'汪！我來幫你挑',food:'想想牠平常怎麼吃',care:'想多照顧哪一點？',life:'平常怎麼陪牠玩？'}[page]||'最後一題囉！'):(pet?'喵，就從這款開始！':'汪！看看這一款')
  quiz.innerHTML=''
  if(prompts){
   quiz.innerHTML=`<small>${page==='start'?'01　選擇需求':String(page).startsWith('snack')?'03　挑選吃法':'02　選擇情境'}</small><h2 tabindex="-1">${prompts[0]}</h2>`
@@ -537,7 +604,7 @@ function switchMode(){
  toggleHelp(false)
  help.hidden=mode!=='A'
  shop.hidden=mode==='A';more.hidden=true
- header.innerHTML=mode==='A'?original:mode==='B'?'<h1>哪一款更適合牠？</h1><p>對照配方、吃法和挑選理由，一起找出喜歡的那款。</p>':'<h1>讓倍力幫你挑</h1><p>選擇毛孩，再回答兩到三題，就能找到推薦商品。</p>'
+ header.innerHTML=mode==='A'?original:mode==='B'?'<h1>哪一款更適合牠？</h1><p>對照配方、吃法和挑選理由，一起找出喜歡的那款。</p>':'<h1>讓倍力幫你挑</h1><p>選擇毛孩，再回答幾個問題，就能找到推薦商品。</p>'
  shop.hidden=mode!=='B'
  if(mode==='C')helping=true
  show(pet)
@@ -547,20 +614,24 @@ function show(n){
 
  if(pet!==n)sub=0
  pet=n
+ document.body.classList.toggle('special',n===2)
+ const labelsHere=n===2?species:labels, active=n===2?speciesIndex:group
+ const idsHere=n===2?specialIds[active]:group===2?routes[n][sub][1]:groups[group]
  tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(n===i)))
  guide.textContent=n?'剛養貓？看新手攻略':'剛養狗？看新手攻略'
  guide.href='https://www.bluebaypetfood.com/pages/'+(n?'cat':'dog')+'-owner-passport-1-1'
+ if(n===2){guide.textContent='逛小動物專區與優惠組合 →';guide.href='https://www.bluebaypetfood.com/categories/small-animal'}
  shop.replaceChildren();more.replaceChildren();quiz.replaceChildren();mascot.replaceChildren()
  if(helping){toggleHelp(true);return}
  const data=products[n]
  if(mode==='B'){
   const bar=document.createElement('div');bar.className='groups';shop.append(bar)
-  labels.forEach((t,i)=>{
-   const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',String(group===i))
-   b.onclick=()=>{group=i;sub=0;show(n);shop.querySelectorAll('.groups button')[i].focus({preventScroll:true})};bar.append(b)
+  labelsHere.forEach((t,i)=>{
+   const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',String(active===i))
+   b.onclick=()=>{if(n===2)speciesIndex=i;else group=i;sub=0;show(n);shop.querySelectorAll('.groups button')[i].focus({preventScroll:true})};bar.append(b)
   })
-  if(group===2)routeBar(shop,n,()=>show(n))
-  const ids=group===2?routes[n][sub][1]:groups[group]
+  if(n!==2&&group===2)routeBar(shop,n,()=>show(n))
+  const ids=idsHere
   shop.insertAdjacentHTML('beforeend','<div class="gallery">'+ids.map(i=>{
    const [q,title,tip,cta,img,url]=data[i]
    return '<article><img src="'+img+'" alt=""><strong>'+q+'</strong><h2>'+title+'</h2><p>'+tip+'</p><a href="'+url+'">'+cta+' →</a></article>'
@@ -569,13 +640,13 @@ function show(n){
  }
  list.replaceChildren()
  const bar=document.createElement('div');bar.className='groups';list.append(bar)
- labels.forEach((label,j)=>{
-  const btn=document.createElement('button');btn.textContent=label;btn.setAttribute('aria-pressed',String(j===group))
-  btn.onclick=()=>{group=j;sub=0;show(pet);list.querySelectorAll('.groups button')[j].focus({preventScroll:true})}
+ labelsHere.forEach((label,j)=>{
+  const btn=document.createElement('button');btn.textContent=label;btn.setAttribute('aria-pressed',String(j===active))
+  btn.onclick=()=>{if(n===2)speciesIndex=j;else group=j;sub=0;show(pet);list.querySelectorAll('.groups button')[j].focus({preventScroll:true})}
   bar.append(btn)
  })
- if(group===2)routeBar(list,n,()=>show(n))
- order=group===2?routes[n][sub][1]:groups[group]
+ if(n!==2&&group===2)routeBar(list,n,()=>show(n))
+ order=idsHere
  order.forEach((idx,i)=>{
   const q=products[n][idx][0]
   const row=document.createElement('div');row.className='item'
@@ -588,7 +659,7 @@ function show(n){
 }
 tabs.forEach((b,i)=>{
  const animal=i?'cat':'dog'
- for(const layer of ['figure','eyeL','eyeR',...(i?['whiskers','bow']:['mouth','brow'])]){
+ if(i<2)for(const layer of ['figure','eyeL','eyeR',...(i?['whiskers','bow']:['mouth','brow'])]){
  const img=new Image();img.alt='';img.src='../category-menu/illustrations/'+animal+'-'+layer+'.png';b.firstChild.append(img)
  }
  b.onclick=()=>show(i)
