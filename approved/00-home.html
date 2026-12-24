@@ -37,5 +37,22 @@ body.home.index .bb03 .quality-cards::before {background-color:var(--bb-home-bg)
 @media(max-width:720px){
   body.home.index .bb03 .cover .ribbon {background-color:var(--bb-home-bg)}
 }
+/* 草稿可能沒有 home.index，僅在分類與品牌同頁時補齊分類底色 */
+/* BB02 全寬底色，圖示維持原來的 1340px / 670px 排列 */
+body:is(.home.index,:has(#bb01-brand)) nav.bb02{
+  width:100% !important;
+  max-width:none !important;
+  box-shadow:0 0 0 100vmax var(--bb-home-bg,#FDFAF5);
+  clip-path:inset(0 -100vmax);
+  box-sizing:border-box;
+  padding-inline:max(0px,calc(50% - 670px)) !important;
+  background-color:var(--bb-home-bg,#FDFAF5) !important;
+}
+@media(max-width:919px){
+  body:is(.home.index,:has(#bb01-brand)) nav.bb02{padding-inline:max(0px,calc(50% - 335px)) !important}
+}
+@media(max-width:374px){
+  body:is(.home.index,:has(#bb01-brand)) nav.bb02{padding-inline:2% !important}
+}
 </style>
 <!-- BB00 結束 -->

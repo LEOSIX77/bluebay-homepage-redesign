@@ -379,25 +379,35 @@
   53% { transform: rotate(12deg); }
   78% { transform: rotate(-5deg); }
 }
-body .bb02{--art:calc((min(100vw,1190px) - 4vw)*1.254/6);max-width:1340px;padding-inline:0;overflow:clip;padding-block:clamp(24px,3vw,46px)}
+body .bb02{--art:calc((min(100vw,1190px) - 4vw)*1.254/6);overflow:clip;padding-block:clamp(24px,3vw,46px)}
 body .bb02 .art{width:var(--art);left:calc(50% - var(--art)/2 + var(--x))}
 body .bb02 a{height:calc(var(--art)*.992);width:100%;aspect-ratio:auto}
 body .bb02.offscreen *{animation-play-state:paused!important}
 @media(max-width:919px){
-body .bb02{--art:calc((min(100vw,590px) - 4vw)*1.254/3);max-width:670px;row-gap:16px}
+body .bb02{--art:calc((min(100vw,590px) - 4vw)*1.254/3);row-gap:16px}
 }
 @media(max-width:374px){
 body .bb02{--art:calc(90vw*1.254/2);padding-inline:2%;row-gap:16px}
 }
 
 /* BB warm start */
-/* 延伸兩側底色，保持選單原寬與動畫裁切範圍 */
-body .bb02{
-  --bb02-bg:#FDFAF5;
-  background:var(--bb02-bg);
-  box-shadow:0 0 0 100vmax var(--bb02-bg);
+/* BB02 全寬底色，圖示維持原來的 1340px / 670px 排列 */
+body nav.bb02{
+  width:100% !important;
+  max-width:none !important;
+  box-shadow:0 0 0 100vmax var(--bb-home-bg,#FDFAF5);
   clip-path:inset(0 -100vmax);
+  box-sizing:border-box;
+  padding-inline:max(0px,calc(50% - 670px)) !important;
+
 }
+@media(max-width:919px){
+  body nav.bb02{padding-inline:max(0px,calc(50% - 335px)) !important}
+}
+@media(max-width:374px){
+  body nav.bb02{padding-inline:2% !important}
+}
+body .bb02{background:var(--bb-home-bg,#FDFAF5)}
 /* BB warm end */
 </style>
 
