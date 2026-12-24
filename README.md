@@ -4,7 +4,7 @@
 
 - [公開提案入口](https://leosix77.github.io/bluebay-homepage-redesign/)
 - [整頁定案](approved/warm.html) 直接使用三段暖灰定稿。原灰僅供比較。
-- [定案與程式碼](approved/) 依首頁位置排列，固定編號不變。大 Banner 下方依序為 BB02 分類、BB01 品牌方案 04、BB03 專業團隊。
+- [定案與程式碼](approved/) 依首頁位置排列，固定編號不變。先將 [BB00](approved/00-home.html) 貼到首頁最上方，區塊上下間距設為 0。大 Banner 下方依序為 BB02 分類、BB01 品牌方案 04、BB03 專業團隊。
 - [品牌理念與主打商品：早期三案比較](https://leosix77.github.io/bluebay-homepage-redesign/sections/brand-story/)
 
 ## 目錄

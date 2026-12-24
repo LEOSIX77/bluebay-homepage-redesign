@@ -23,15 +23,15 @@ buttons.forEach(b=>b.onclick=()=>location.hash=b.dataset.mode)
 
 apply()
 const styles='body{margin:0;background:white}'
-Promise.all(['02-category','01-brand','03-quality'].map(async name=>{
+Promise.all(['00-home','02-category','01-brand','03-quality'].map(async name=>{
  const r=await fetch(name+'.html',{cache:'no-store'})
  if(!r.ok)throw Error(name)
  return r.text()
 })).then(parts=>{
  function render(){
  const original=location.hash==='#original'
- const content=parts.map(part=>original?part.replace(/\/\* BB warm start \*\/[\s\S]*?\/\* BB warm end \*\//,''):part).join('\n')
- frame.srcdoc='<!doctype html><html lang="zh-Hant"><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+(original?'body{margin:0}':styles)+'</style><body>'+content+'</body></html>'
+ const content=(original?parts.slice(1):parts).map(part=>original?part.replace(/\/\* BB warm start \*\/[\s\S]*?\/\* BB warm end \*\//,''):part).join('\n')
+ frame.srcdoc='<!doctype html><html lang="zh-Hant"><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+(original?'body{margin:0}':styles)+'</style><body class="home index"><div id="Content">'+content+'</div></body></html>'
  }
  window.onhashchange=()=>{apply();render()}
  render()

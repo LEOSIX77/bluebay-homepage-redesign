@@ -1,0 +1,41 @@
+<!-- BB00 開始｜倍力首頁全域樣式
+只貼一次，放在首頁最上方的自訂 HTML 區塊。此段沒有可見內容。
+使用 SHOPLINE 首頁識別 home + index。若更換佈景，請先確認首頁識別。
+-->
+<style>
+body.home.index {
+  --bb-home-bg: #FDFAF5;      /* 首頁底色 */
+  --bb-home-layer: #FBF4E9;   /* 品牌與團隊銜接色 */
+  --bb-home-blue: #1F4E8C;    /* 品牌主色 */
+  --bb-home-deep: #164880;    /* 團隊深藍 */
+  background-color: var(--bb-home-bg) !important;
+}
+body.home.index #Content,
+body.home.index #Content > .CustomPage {
+  background-color: var(--bb-home-bg) !important;
+}
+/* 僅處理含倍力模組的外層，保留其他商品與活動區塊的指定配色 */
+body.home.index #Content :is(.Grid-row-wrapper,.Grid-row,.Grid-item):has(:is(.bb02,#bb01-brand,.bb03)) {
+  background-color: var(--bb-home-bg) !important;
+}
+body.home.index .bb02 {
+  --bb02-bg: var(--bb-home-bg);
+  background-color: var(--bb-home-bg);
+}
+body.home.index #bb01-brand {
+  --bb01-blue: var(--bb-home-blue);
+  --bb01-gray: var(--bb-home-layer);
+  background-color: var(--bb-home-bg);
+}
+body.home.index #bb01-brand .bb01-product-halo {background-color:var(--bb-home-layer)}
+body.home.index .bb03 {
+  --blue:var(--bb-home-deep);
+  --gray:var(--bb-home-layer);
+  background:linear-gradient(var(--bb-home-layer) 8%, var(--bb-home-bg) 52%);
+}
+body.home.index .bb03 .quality-cards::before {background-color:var(--bb-home-bg)}
+@media(max-width:720px){
+  body.home.index .bb03 .cover .ribbon {background-color:var(--bb-home-bg)}
+}
+</style>
+<!-- BB00 結束 -->
