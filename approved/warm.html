@@ -22,7 +22,7 @@ function apply(){
 buttons.forEach(b=>b.onclick=()=>location.hash=b.dataset.mode)
 
 apply()
-const styles='body{margin:0;background:#FDFAF5}'
+const styles='body{margin:0;background:white}'
 Promise.all(['02-category','01-brand','03-quality'].map(async name=>{
  const r=await fetch(name+'.html',{cache:'no-store'})
  if(!r.ok)throw Error(name)

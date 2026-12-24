@@ -391,7 +391,13 @@ body .bb02{--art:calc(90vw*1.254/2);padding-inline:2%;row-gap:16px}
 }
 
 /* BB warm start */
-body .bb02{background:#FDFAF5}
+/* 延伸兩側底色，保持選單原寬與動畫裁切範圍 */
+body .bb02{
+  --bb02-bg:#FDFAF5;
+  background:var(--bb02-bg);
+  box-shadow:0 0 0 100vmax var(--bb02-bg);
+  clip-path:inset(0 -100vmax);
+}
 /* BB warm end */
 </style>
 
