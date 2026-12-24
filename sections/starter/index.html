@@ -68,47 +68,6 @@ footer .first:hover{background:#ffd34c}
 .groups button,.flavors button{flex:1;padding:8px 2px;border-radius:7px;background:#eff4f7;white-space:nowrap;font-weight:650;font-size:14px}
 .groups button[aria-pressed=true],.flavors button[aria-pressed=true]{background:#164880;color:white}
 .groups{margin-bottom:8px}
-.edit{display:grid;grid-template-columns:62% 1fr;gap:16px;text-align:left}
-.feature,.daily,.play{border-radius:22px;padding:22px}
-.feature{background:#e7f3f9;display:flex;flex-direction:column;justify-content:space-between}
-.feature>small,.edit section>h2{font-size:17px;font-weight:bold;margin:0}
-.lead,.mini,.play,.focus,.counter aside{display:flex;align-items:center;gap:18px}
-.lead{margin:18px 0}
-.lead img{width:40%;border:6px solid white;transform:rotate(-3deg);box-shadow:0 6px 12px #153a5b12}
-.lead h2,.focus h2{line-height:1.4;margin:0;font-size:23px}
-.lead p,.focus p{margin:12px 0 16px;font-size:15px}
-.flavors{flex-wrap:wrap}
-.flavors button{padding:7px;background:white;font-size:13px}
-.daily{background:#fbf4e9}
-.mini{padding:9px 0;text-decoration:none;flex:1;gap:12px}
-.mini:hover b{text-decoration:underline}
-.mini img{width:78px;border-radius:9px}
-.mini b,.mini small{display:block}
-.mini small{color:#557084}
-.play,.counter aside{grid-column:1/-1;padding:8px 20px;border-top:1px solid #dce4eb;border-radius:0}
-.play img,.counter aside img{width:58px}
-.modeC{background:#153e70;color:white}
-.modeC nav,.modeC .switch{background:white;color:#164880}
-.modeC header p{color:#daeafa}
-.modeC .tabs button{color:#164880}
-.modeC .tabs button[aria-pressed=true]{background:#ffe288;color:#163f73}
-.counter{text-align:left}
-.shelf{display:grid;grid-template-columns:1fr 29%;gap:26px;background:#fffaf1;color:#164880;padding:28px;border-radius:26px}
-.focus img{width:43%;border-radius:14px}
-.focus small{display:inline-block;background:#ffe38f;padding:4px 10px;border-radius:4px;margin-bottom:10px}
-.samples{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.samples button{background:white;border:2px solid transparent;border-radius:12px;padding:6px;font-size:14px}
-.samples button[aria-pressed=true]{border-color:#164880;font-weight:bold}
-.samples img{display:block;width:82%;max-width:100px;margin:auto}
-.counter aside{border:0;margin-top:15px}
-.counter aside h2{font-size:16px;margin:0}
-.counter aside small{color:#bedcf1}
-@media(max-width:960px){
- .edit{grid-template-columns:55% 1fr}
- .lead{display:block}.lead img{float:left;margin:0 18px 10px 0}
- .mini{font-size:14px}.mini img{width:60px}
- .play,.counter aside{padding-inline:0}
-}
 @media(max-width:740px){
  .switch a{padding:7px 8px;font-size:13px}
  #assist{display:block}
@@ -120,21 +79,6 @@ footer .first:hover{background:#ffd34c}
  .answer{padding:11px 10px;font-size:15px}
  .result{gap:9px}.result .buy{font-size:13px;padding:7px 9px}
  .groups{margin:10px 0 0;gap:4px}.groups button{font-size:13px}
- .edit,.shelf,.counter aside,.play{display:block}
- .feature,.daily,.shelf{padding:16px}
- .lead h2,.focus h2{font-size:18px}
- .lead p,.focus p{font-size:14px}
- .lead,.daily,.play{margin:14px 0}
- .mini{padding:8px 0}
- .flavors button{flex:1 0 28%}
- .focus{display:block}.focus img{float:left;margin:0 12px 12px 0;width:40%}
- .samples{clear:both;grid-template-columns:repeat(4,1fr);padding-top:18px;gap:4px}
- .samples button{font-size:12px;padding:3px 0}
- .counter aside{display:grid;grid-template-columns:1fr 1fr;gap:8px}
- .counter aside h2{grid-column:1/-1}
- .counter aside .mini{display:block;font-size:13px}
- .counter aside img{width:58px}
- .lead .buy,.focus .buy{font-size:14px;padding:9px 12px;gap:8px}
 }
 .detail p{max-width:25em;text-align:left;line-height:1.65}
 .question{padding-block:13px;font-size:clamp(15px,1.55vw,17px);gap:10px}
@@ -143,28 +87,72 @@ footer .first:hover{background:#ffd34c}
 .routes{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0}
 .routes button{font-size:14px;border-bottom:2px solid transparent;padding:6px 5px}
 .routes button[aria-pressed=true]{border-color:#e7af20;font-weight:bold}
-.modeB .play,.modeC .counter aside{display:block;text-align:left;margin-top:15px;padding:16px 0 0}
-.modeC .counter aside{border-top:1px solid #ffffff42}
-.modeC .routes button[aria-pressed=true]{color:#ffe286}
-.snacks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.snacks article{display:flex;align-items:flex-start;gap:10px;font-size:14px}
-.snacks img{width:26%;border-radius:8px}
-.snacks summary{cursor:pointer;margin:4px 0}
-.snacks p{margin-bottom:6px}
-.snacks a{font-size:13px}
-.daily .mini img{width:62px}
-@media(max-width:860px){
- .snacks{grid-template-columns:1fr}
- .snacks img{width:76px}
- .routes{gap:2px}.routes button{font-size:13px;padding:5px 3px}
- .list .routes{display:grid;grid-template-columns:1fr 1fr}
+
+.modeA header p{display:none}
+header{margin-bottom:26px}
+.toolbar{display:flex;align-items:center;justify-content:center}
+.modeA .toolbar{justify-content:space-between}
+.help{margin:0 0 8px}
+.book,#assist{border:none;box-shadow:0 10px 36px #193e6710;border-radius:0 22px 22px 22px;overflow:hidden}
+.list{padding:22px 28px;border:0}
+.list:after{display:none}
+.groups{gap:18px;border-bottom:1px solid #dde6ed;margin:0 0 12px}
+.groups button{background:none;border-radius:0;font-weight:600;padding:10px 0;color:#607487}
+.groups button[aria-pressed=true]{background:none;color:#154884;box-shadow:inset 0 -3px #164880}
+.question{border:0;padding:13px 10px;border-radius:10px;margin:2px 0}
+.question small{font:600 12px system-ui;letter-spacing:.05em}
+.question:hover{background:#f6f8fa}
+.question.on{background:#e9f3fb}
+.on strong{background:none}
+.on small{background:#ffdf70;border-radius:50%;box-shadow:0 0 0 4px #ffdf70}
+.detail{background:#f0f6fb;padding:24px}
+.detail p{margin:8px 0 16px}
+.detail .photo{background:white;border-radius:18px;padding:6px;box-shadow:0 7px 20px #1648800c}
+.modeB .groups{max-width:430px;margin:0 auto 16px}
+.modeB .routes{justify-content:center}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;text-align:left}
+.gallery article{display:flex;flex-direction:column;align-items:start;border-top:2px solid #174880;padding:14px;background:#fdfaf5}
+.gallery img{width:64%;aspect-ratio:1;object-fit:contain;align-self:center;border-radius:10px}
+.gallery h2{font-size:18px;margin:8px 0}
+.gallery strong{font-size:14px;border-left:3px solid #ffcf43;padding-left:7px;margin-top:14px}
+.gallery p{color:#485b70;font-size:14px;margin:0 0 14px}
+.gallery a{margin-top:auto;font-weight:bold}
+.modeC #assist{border-radius:26px;grid-template-columns:34% 66%}
+.modeC #mascot{background:#194b83}
+.modeC #mascot .pet:after{background:white}
+.modeC .answer{border:0;border-bottom:1px solid #d8e4f1;border-radius:0;padding:14px 4px;margin:0}
+.modeC #quiz small{border-left:4px solid #ffda62;padding-left:10px}
+@media(max-width:740px){
+header{margin-bottom:18px}
+.modeA .tabs button,.modeA .tabs button[aria-pressed=true]{font-size:14px;height:48px;padding-right:9px}
+.modeA .tabs .pet{width:43px;height:40px}
+.help{font-size:13px;gap:5px;padding:8px 12px;margin-bottom:5px}
+.modeA .book,#assist{border-radius:0 14px 14px 14px}
+.list{padding:5px 10px 10px}
+.groups{margin-bottom:6px;gap:6px}
+.groups button{font-size:14px}
+.routes{gap:3px;margin:6px 0}
+.routes button{font-size:12px;padding:7px 3px}
+.question{padding:13px 10px;font-size:15px;gap:10px;text-align:left}
+.on.question{border-radius:10px 10px 0 0}
+.detail{padding:6px 12px 14px;background:#e9f3fb;border:0;border-radius:0 0 10px 10px;grid-template-columns:31% 1fr}
+.detail p{margin:0;font-size:13px}
+.detail .photo{padding:2px;border-radius:9px;align-self:start}
+.detail .buy{font-size:13px;padding:9px;gap:6px}
+.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 8px}
+.gallery article{padding:8px}
+.gallery img{width:90%}
+.gallery strong,.gallery p,.gallery a{font-size:13px}
+.gallery h2{font-size:16px}
+.modeC #mascot{padding-top:10px}
+.switch a{padding:8px 5px}
 }
 </style></head>
 <body><nav><a href="../../">← 提案總覽</a><span>BB04　倍力新客選購指南</span></nav>
-<div class="switch" aria-label="切換提案"><a href="#A">A 需求手冊</a><a href="#B">B 分區選品</a><a href="#C">C 新客體驗</a></div>
-<main><header><h1>第一次買倍力，<span>從這裡開始<svg viewBox="0 0 200 20" fill="none" stroke="#ffdd69" stroke-width="6" stroke-linecap="round"><path d="M5 14Q83 1 195 8M37 16Q105 10 158 13"/></svg></span></h1><p>想換主食、加點保養，還是找一份小獎勵？</p></header><button class="help" aria-expanded="false" aria-controls="assist">不知道怎麼選？幫我挑</button>
-<div class="tabs" role="group" aria-label="選擇毛孩"><button aria-pressed="true"><span class="pet"></span>狗狗爸媽</button><button aria-pressed="false"><span class="pet"></span>貓貓爸媽</button></div>
-<div class="book"><div class="list"></div></div>
+<div class="switch" aria-label="切換提案"><a href="#A">A 需求速選</a><a href="#B">B 並排比較</a><a href="#C">C 問答導購</a></div>
+<main><header><h1>第一次買倍力，<span>從這裡開始<svg viewBox="0 0 200 20" fill="none" stroke="#ffdd69" stroke-width="6" stroke-linecap="round"><path d="M5 14Q83 1 195 8M37 16Q105 10 158 13"/></svg></span></h1><p>想換主食、加點保養，還是找一份小獎勵？</p></header><div class="toolbar"><div class="tabs" role="group" aria-label="選擇毛孩"><button aria-pressed="true"><span class="pet"></span>狗狗</button><button aria-pressed="false"><span class="pet"></span>貓貓</button></div>
+<button class="help" aria-expanded="false" aria-controls="assist">不知道怎麼選？幫我挑</button>
+</div><div class="book"><div class="list"></div></div>
 <div id="shop" hidden></div><div class="more" hidden></div><div id="assist" hidden><div id="mascot"></div><div id="quiz" aria-live="polite"></div></div><footer><a class="calc" href="https://www.bluebaypetfood.com/pages/bluebaycalc">每天吃多少？試算餵食量</a><a class="guide"></a><a class="first" href="https://www.bluebaypetfood.com/categories/freeshipping-new">逛首購優惠組合　→</a></footer>
 </main>
 <script>
@@ -500,7 +488,7 @@ const help=document.querySelector('.help'),assist=document.querySelector('#assis
 function toggleHelp(on){
  clearTimeout(hoverTimer)
  helping=on
- help.textContent=on?'回到需求手冊':'不知道怎麼選？幫我挑'
+ help.textContent=mobile.matches?(on?'回清單':'幫我挑'):(on?'回到需求清單':'不知道怎麼選？幫我挑')
  help.setAttribute('aria-expanded',String(on))
  assist.hidden=!on
  book.hidden=on||mode!=='A'
@@ -510,9 +498,11 @@ function toggleHelp(on){
  }
 }
 help.onclick=()=>toggleHelp(!helping)
-document.addEventListener('keydown',e=>{if(helping&&e.key==='Escape'){toggleHelp(false);help.focus()}})
+document.addEventListener('keydown',e=>{if(mode==="A"&&helping&&e.key==='Escape'){toggleHelp(false);help.focus()}})
+let previous=[]
 function ask(page='start',focus=false){
  const data=products[pet]
+ if(page==='start')previous=[]
  const questions={
   start:['這次想替牠挑什麼？',[['想換主食，找適合牠的配方','food'],['主食吃得習慣，想另外補充','care'],['想挑零食或生活用品','life']]],
   food:['挑選主食時，你最在意什麼？',groups[0].map(i=>[data[i][0],i])],
@@ -521,13 +511,13 @@ function ask(page='start',focus=false){
   ...Object.fromEntries(routes[pet].map(([label,ids],i)=>['snack'+i,[label+'，你比較在意哪一點？',ids.map(id=>[data[id][0],id])]]))
  }
  const prompts=questions[page]
- mascot.querySelector('b').textContent=prompts?(pet?'喵，想挑什麼？':'汪！我來幫你挑'):(pet?'喵，就從這款開始！':'汪！看看這一款')
+ mascot.querySelector('b').textContent=prompts?({start:pet?'喵，我來幫你挑':'汪！我來幫你挑',food:'想想牠平常怎麼吃',care:'想多照顧哪一點？',life:'平常怎麼陪牠玩？'}[page]||'最後一題囉！'):(pet?'喵，就從這款開始！':'汪！看看這一款')
  quiz.innerHTML=''
  if(prompts){
   quiz.innerHTML=`<small>${page==='start'?'01　選擇需求':String(page).startsWith('snack')?'03　挑選吃法':'02　選擇情境'}</small><h2 tabindex="-1">${prompts[0]}</h2>`
   for(const [label,to] of prompts[1]){
    const btn=document.createElement('button')
-   btn.className='answer';btn.textContent=label;btn.onclick=()=>ask(to,true);quiz.append(btn)
+   btn.className='answer';btn.textContent=label;btn.onclick=()=>{previous.push(page);ask(to,true)};quiz.append(btn)
   }
  }else{
   const [,title,tip,cta,photo,url]=data[page]
@@ -535,8 +525,9 @@ function ask(page='start',focus=false){
  }
  if(page!=='start'){
   const btn=document.createElement('button');btn.className='back'
-  btn.textContent=prompts?'← 上一題':'重新挑選';btn.onclick=()=>ask(String(page).startsWith('snack')?'life':'start',true);quiz.append(btn)
+  btn.textContent='← 上一題';btn.onclick=()=>ask(previous.pop()||'start',true);quiz.append(btn)
  }
+ if(!prompts){const reset=document.createElement('button');reset.className='back';reset.textContent='重新挑選';reset.onclick=()=>ask('start',true);quiz.append(reset)}
  if(focus)quiz.querySelector('h2').focus({preventScroll:true})
 }
 function switchMode(){
@@ -546,7 +537,9 @@ function switchMode(){
  toggleHelp(false)
  help.hidden=mode!=='A'
  shop.hidden=mode==='A';more.hidden=true
- header.innerHTML=mode==='A'?original:mode==='B'?'<h1>從一日三餐到日常照顧</h1><p>先挑一款主食，或直接逛保健品、零食與生活用品。</p>':'<h1>先試一點，再決定</h1><p>挑小包乾糧試口味，或從 7 日份開始認識倍力保健品。</p>'
+ header.innerHTML=mode==='A'?original:mode==='B'?'<h1>哪一款更適合牠？</h1><p>對照配方、吃法和挑選理由，一起找出喜歡的那款。</p>':'<h1>讓倍力幫你挑</h1><p>選擇毛孩，再回答兩到三題，就能找到推薦商品。</p>'
+ shop.hidden=mode!=='B'
+ if(mode==='C')helping=true
  show(pet)
 }
 function show(n){
@@ -560,53 +553,18 @@ function show(n){
  shop.replaceChildren();more.replaceChildren();quiz.replaceChildren();mascot.replaceChildren()
  if(helping){toggleHelp(true);return}
  const data=products[n]
- function treats(host){
-  host.innerHTML='<h2>零食與生活用品</h2>'
-  routeBar(host,n,()=>treats(host))
-  const box=document.createElement('div');box.className='snacks'
-  for(const id of routes[n][sub][1]){
-   const [q,title,tip,cta,img,url]=data[id]
-   box.insertAdjacentHTML('beforeend',`<article><img loading="lazy" src="${img}" alt=""><div><strong>${q}</strong><details><summary>${title}</summary><p>${tip}</p></details><a href="${url}">${cta} ↗</a></div></article>`)
-  }
-  host.append(box)
- }
- function mini(i,label){
-  const [q,title,,,img,url]=data[i]
-  return `<a class="mini" href="${url}"><img src="${img}" alt=""><div><small>${label}</small><b>${title} ↗</b></div></a>`
- }
  if(mode==='B'){
-  shop.innerHTML=`<div class="edit"><section class="feature"><small>01　日常主食</small><div class="lead"></div><div class="flavors"></div></section>
-  <section class="daily"><h2>02　營養保健</h2>${mini(6,'換季皮毛')}${mini(7,'日常好菌')}${mini(11,'魚油膠囊')}${mini(8,n?'泌尿保養':'熟齡護眼')}</section>
-  <section class="play"></section></div>`
-  treats(shop.querySelector('.play'))
-  const menu=shop.querySelector('.flavors')
-  function feature(i){
-   const [q,title,tip,cta,img,url]=data[i]
-   shop.querySelector('.lead').innerHTML=`<img src="${img}" alt="${title}"><div><h2>${q}</h2><p>${tip}</p><a class="buy" href="${url}">${cta}</a></div>`
-   for(const btn of menu.children)btn.setAttribute('aria-pressed',String(+btn.value===i))
-  }
-  ;[n?'高纖排毛':'關節保養','皮毛光澤',n?'腸胃適應':'低鈉配方',n?'慕斯主食罐':'肉蓉餐包','試吃組',n?'幼貓':'幼犬'].forEach((t,j)=>{
-   const btn=document.createElement('button');btn.textContent=t;btn.value=groups[0][j];btn.onclick=()=>feature(+btn.value);menu.append(btn)
+  const bar=document.createElement('div');bar.className='groups';shop.append(bar)
+  labels.forEach((t,i)=>{
+   const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',String(group===i))
+   b.onclick=()=>{group=i;sub=0;show(n);shop.querySelectorAll('.groups button')[i].focus({preventScroll:true})};bar.append(b)
   })
-  feature(3)
-  return
- }
- if(mode==='C'){
-  shop.innerHTML=`<div class="counter"><div class="shelf"><div class="focus" aria-live="polite"></div><div class="samples"></div></div>
-  <aside></aside></div>`
-  treats(shop.querySelector('aside'))
-  const menu=shop.querySelector('.samples')
-  function samplePick(i){
-   sample=i
+  if(group===2)routeBar(shop,n,()=>show(n))
+  const ids=group===2?routes[n][sub][1]:groups[group]
+  shop.insertAdjacentHTML('beforeend','<div class="gallery">'+ids.map(i=>{
    const [q,title,tip,cta,img,url]=data[i]
-   shop.querySelector('.focus').innerHTML=`<img src="${img}" alt=""><div><small>${i===0?(n?'主食試吃　3 包':'主食試吃　5 包'):'營養保健　7 日體驗組'}</small><h2>${title}</h2><p>${tip}</p><a class="buy" href="${url}">${cta}</a></div>`
-   for(const btn of menu.children)btn.setAttribute('aria-pressed',String(+btn.value===i))
-  }
-  ;['乾糧試吃','鱉蛋粉','益生菌',n?'優泌力':'葉黃素'].forEach((t,j)=>{
-   const i=[0,6,7,8][j],btn=document.createElement('button')
-   btn.innerHTML=`<img src="${data[i][4]}" alt="">${t}`;btn.value=i;btn.onclick=()=>samplePick(i);menu.append(btn)
-  })
-  samplePick(sample)
+   return '<article><img src="'+img+'" alt=""><strong>'+q+'</strong><h2>'+title+'</h2><p>'+tip+'</p><a href="'+url+'">'+cta+' →</a></article>'
+  }).join('')+'</div>')
   return
  }
  list.replaceChildren()
@@ -623,8 +581,6 @@ function show(n){
   const row=document.createElement('div');row.className='item'
   row.innerHTML=`<button class="question"><small>0${i+1}</small><strong>${q}</strong><i></i></button>`
   const b=row.firstChild
-  b.onpointerenter=e=>{if(!mobile.matches&&e.pointerType==='mouse'&&i!==selected)hoverTimer=setTimeout(()=>pick(i),130)}
-  b.onpointerleave=()=>clearTimeout(hoverTimer)
   b.onclick=()=>{pick(mobile.matches&&selected===i?-1:i);if(mobile.matches&&b.getBoundingClientRect().top<0)b.scrollIntoView({block:"start"})}
   list.append(row)
  })
@@ -637,7 +593,7 @@ tabs.forEach((b,i)=>{
  }
  b.onclick=()=>show(i)
 })
-mobile.onchange=()=>{if(mode==='A')pick(Math.max(0,selected))}
+mobile.onchange=()=>{if(mode==="A"){help.textContent=mobile.matches?(helping?"回清單":"幫我挑"):(helping?"回到需求清單":"不知道怎麼選？幫我挑");if(!helping)pick(Math.max(0,selected))}}
 window.onhashchange=switchMode
 switchMode()
 </script></body></html>
