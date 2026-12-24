@@ -169,7 +169,7 @@ header{margin-bottom:18px}
 }
 
 .phoneCard,.phoneHelp{display:none}
-#drawer{border:0;color:#164880;padding:0;width:min(100%,540px);max-width:100%;max-height:88dvh;margin:auto auto 0;border-radius:24px 24px 0 0;overscroll-behavior:contain}
+#drawer{border:0;color:#164880;padding:0;width:min(calc(100% - 32px),400px);max-width:100%;max-height:86vh;max-height:86dvh;margin:auto;inset:0;border-radius:20px;box-shadow:0 14px 54px #10294133;overscroll-behavior:contain}
 #drawer::backdrop{background:#10294188}
 html:has(#drawer[open]){overflow:hidden}
 #drawer form{display:flex;align-items:center;justify-content:space-between;background:white;padding:6px 12px 6px 22px;position:sticky;top:0;z-index:2;border-bottom:1px solid #edf1f6}
@@ -197,11 +197,9 @@ html:has(#drawer[open]){overflow:hidden}
 .modeA .groups button{font-size:14px;min-height:48px}
 .modeA .item+.item{border-top:1px solid #edf0f4}
 .modeA .question{padding:0;margin:0;border:0}
-.modeA .phoneCard{display:grid;grid-template-columns:52px 1fr 10px;gap:12px;align-items:center;width:100%;padding:9px 3px;min-height:72px}
-.phoneCard img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:8px}
-.phoneCard b,.phoneCard em{display:block;font-style:normal;line-height:1.4}
-.phoneCard b{font-size:16px;color:#123f73}
-.phoneCard em{font-size:13px;color:#586e82;margin-top:3px}
+.modeA .phoneCard{display:grid;grid-template-columns:1fr 10px;gap:10px;align-items:center;width:100%;padding:12px 7px;min-height:55px}
+.phoneCard b{font-size:16px;font-weight:500;line-height:1.45;color:#163e6a}
+.modeA .question:active{background:#eaf3fc}
 .phoneCard:after{content:"";width:7px;height:7px;transform:rotate(45deg);border:solid #346397;border-width:1.5px 1.5px 0 0}
 .modeA .phoneHelp{display:flex;align-items:center;justify-content:space-between;width:100%;padding:10px 16px;border-radius:14px;background:#fff0bf;font-size:14px;margin-top:12px;min-height:52px}
 .phoneHelp b{font-size:15px}
@@ -209,7 +207,7 @@ html:has(#drawer[open]){overflow:hidden}
 .modeA footer a{padding:6px 0}
 .modeA footer .first{background:none;text-decoration:underline;padding:6px 0}
 @media(max-width:359px){
-.modeA .phoneCard{grid-template-columns:41px 1fr 9px;gap:8px}
+.modeA .phoneCard{padding-inline:4px;min-height:51px}
 .phoneCard b{font-size:15px}
 .modeA .tabs .pet{width:34px;height:33px}
 }
@@ -613,24 +611,28 @@ const shortNeeds=[
  ['想找成分單純的原肉','乾糧吃膩了，加點肉香','進提籠練習的小獎勵','想換奶香點心','想找結團不易散的貓砂']]
 ]
 const drawer=document.querySelector('#drawer'),slot=document.querySelector('#drawerBody')
-function openSheet(title,node){
+function openPopup(title,node){
  document.querySelector('#drawerTitle').textContent=title
  slot.replaceChildren(node)
  drawer.showModal()
  drawer.scrollTop=0
 }
-function restoreSheet(){
+function restorePopup(){
  if(slot.contains(assist)){assist.hidden=true;more.after(assist)}
  if(slot.contains(panel))panel.remove()
  slot.replaceChildren()
 }
-drawer.onclose=()=>{if(!drawer.open)restoreSheet()}
-drawer.onclick=e=>{if(e.target===drawer&&e.clientY<drawer.getBoundingClientRect().top)drawer.close()}
+drawer.onclose=()=>{if(!drawer.open)restorePopup()}
+drawer.onclick=e=>{
+ if(e.target!==drawer)return
+ const r=drawer.getBoundingClientRect()
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)drawer.close()
+}
 document.querySelector('.phoneHelp').onclick=()=>{
  assist.hidden=false
  mascot.innerHTML='<b></b>'
  ask()
- openSheet(['狗狗','貓貓','特殊寵物'][pet]+'選購小幫手',assist)
+ openPopup(['狗狗','貓貓','特殊寵物'][pet]+'選購小幫手',assist)
 }
 function pick(i){
  clearTimeout(hoverTimer)
@@ -650,7 +652,7 @@ function pick(i){
   const trigger=list.querySelectorAll('.question')[i]
   trigger.classList.remove('on')
   trigger.removeAttribute('aria-controls')
-  openSheet(pet===2?question:shortNeeds[pet][group][i],panel)
+  openPopup(pet===2?question:shortNeeds[pet][group][i],panel)
  }else book.append(panel)
 }
 const shop=document.querySelector('#shop'),quiz=document.querySelector('#quiz'),mascot=document.querySelector('#mascot'),more=document.querySelector('.more'),header=document.querySelector('header'),original=header.innerHTML
@@ -706,7 +708,7 @@ function ask(page='start',focus=false){
  if(focus)quiz.querySelector('h2').focus({preventScroll:true})
 }
 function switchMode(){
- if(drawer.open){drawer.close();restoreSheet()}
+ if(drawer.open){drawer.close();restorePopup()}
  mode=['B','C'].includes(location.hash.slice(1))?location.hash.slice(1):'A'
  document.body.className='mode'+mode
  document.querySelectorAll('.switch a').forEach(a=>{if(a.hash==='#'+mode)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
@@ -762,9 +764,8 @@ function show(n){
   row.innerHTML=`<button class="question"><small>0${i+1}</small><strong>${q}</strong><i></i></button>`
   const b=row.firstChild
   if(mobile.matches){
-   const [,title,,,img]=products[n][idx]
    b.setAttribute('aria-haspopup','dialog')
-   b.innerHTML='<span class="phoneCard"><img alt="" src="'+img+'"><span><b>'+(n===2?q:shortNeeds[n][group][i])+'</b><em>'+title+'</em></span></span>'
+   b.innerHTML='<span class="phoneCard"><b>'+(n===2?q:shortNeeds[n][group][i])+'</b></span>'
   }
   b.onclick=()=>pick(i)
   list.append(row)
@@ -780,7 +781,7 @@ tabs.forEach((b,i)=>{
 })
 mobile.onchange=()=>{
  if(mode!=="A")return
- if(drawer.open){drawer.close();restoreSheet()}
+ if(drawer.open){drawer.close();restorePopup()}
  toggleHelp(false)
  show(pet)
 }
