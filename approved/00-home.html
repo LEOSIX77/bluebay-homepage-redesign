@@ -3,18 +3,27 @@
 使用 SHOPLINE 首頁識別 home + index。若更換佈景，請先確認首頁識別。
 -->
 <style>
-body.home.index {
+body:is(.home.index,:has(#bb01-brand):has(.bb03)) {
   --bb-home-bg: #FDFAF5;      /* 首頁底色 */
   --bb-home-layer: #FBF4E9;   /* 品牌與團隊銜接色 */
   --bb-home-blue: #1F4E8C;    /* 品牌主色 */
   --bb-home-deep: #164880;    /* 團隊深藍 */
+}
+body.home.index {
   background-color: var(--bb-home-bg) !important;
 }
 body.home.index #Content,
 body.home.index #Content > .CustomPage {
   background-color: var(--bb-home-bg) !important;
 }
-/* 僅處理含倍力模組的外層，保留其他商品與活動區塊的指定配色 */
+/* SHOPLINE 商品列與輪播，涵蓋正式首頁及有品牌、團隊兩段的首頁草稿 */
+body:is(.home.index,:has(#bb01-brand):has(.bb03))
+:is(.Grid-row-wrapper,.Grid-row,.Grid-item):has(:is(.Grid-products-item,.page-item-products-container,.product-items-container,product-item,.js-quick-cart-item,.Grid-products-carousel-item)),
+body:is(.home.index,:has(#bb01-brand):has(.bb03))
+:is(.Grid-products-item,.Grid-products-carousel-item,.page-item-products-container,.product-items-container) {
+  background-color:var(--bb-home-bg) !important;
+}
+/* 品牌與團隊外層 */
 body.home.index #Content :is(.Grid-row-wrapper,.Grid-row,.Grid-item):has(:is(.bb02,#bb01-brand,.bb03)) {
   background-color: var(--bb-home-bg) !important;
 }
