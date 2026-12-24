@@ -30,35 +30,12 @@ main{padding:30px 14px 40px}h1{font-size:clamp(21px,6vw,28px);letter-spacing:0}h
 main{padding-top:32px}
 .tabs .pet img{width:116%;left:-9%}
 .tabs button:first-child img{top:5%}
-.modeB{background:white}
-.modeB main,.modeC main{max-width:1160px}
-.modeB .tabs button,.modeC .tabs button{height:46px;border-radius:30px;font-size:16px;padding:0 25px}
-.modeB .pet,.modeC .tabs .pet{display:none}
-#shop{display:grid;grid-template-columns:1fr 1fr;margin-top:26px;position:relative}
-#shop article{display:flex;align-items:center;justify-content:center;gap:5%;text-align:left;background:#fff4d5;padding:36px 5%;border-radius:100px 0 0 12px}
-#shop article+article{background:#e0f0f8;border-radius:0 12px 100px 0}
-#shop img{width:42%;border:6px solid white;box-shadow:0 10px 20px #183a631a;transform:rotate(-5deg);transition:.28s}
-#shop article+article img{transform:rotate(5deg)}
-#shop article:hover img{transform:rotate(0) translateY(-5px)}
-#shop h2{font-size:clamp(20px,2vw,28px);margin:6px 0}
-#shop small{font-weight:700;letter-spacing:.08em}
-#shop p{font-size:14px;color:#435770;max-width:15em;margin-bottom:16px}
-#shop .buy{font-size:15px;gap:10px;padding:9px 15px}
-.more{display:flex;justify-content:center;gap:26px;margin:20px auto 0;font-size:15px}
-.modeB footer{border-top:1px solid #ddd;padding-top:24px}
-.modeC{background:#eaf5fa}
-.modeC main{display:grid;grid-template-columns:38% 1fr;gap:16px 5%;text-align:left}
-.modeC header{grid-column:1;align-self:end}
-.modeC header p{margin-bottom:0}
-.modeC .tabs{grid-column:1;justify-content:flex-start}
-.modeC .tabs button{background:white}
-.modeC .tabs button[aria-pressed=true]{background:#164880}
 #mascot{grid-column:1;display:flex;align-items:end;gap:4px}
 #mascot .pet{display:block;width:164px;height:130px;flex:none}
 #mascot img{width:110%;left:-7%;top:0}
 #mascot .pet::after{content:"";position:absolute;bottom:0;left:8%;width:86%;height:3px;background:#164880;border-radius:50%}
 #mascot b{background:#ffdf70;align-self:center;padding:10px 16px;border-radius:18px 18px 18px 0;transform:rotate(-4deg);font-size:15px}
-#quiz{grid-column:2;grid-row:1/4;align-self:center;background:white;border-radius:32px;padding:32px 8%;box-shadow:0 12px 34px #1648800c;min-height:355px}
+#quiz{grid-column:2;grid-row:1;align-self:center;background:white;border-radius:32px;padding:32px 8%;box-shadow:0 12px 34px #1648800c;min-height:355px}
 #quiz small{font-weight:bold;color:#496d94;letter-spacing:.1em}
 #quiz h2{margin:8px 0 18px;font-size:23px}
 .answer{display:flex;width:100%;align-items:center;justify-content:space-between;border:1px solid #bdd3e2;border-radius:12px;margin:10px 0;padding:13px 18px;text-align:left}
@@ -68,47 +45,85 @@ main{padding-top:32px}
 .result{display:flex;align-items:center;gap:16px;margin:14px 0}
 .result img{width:40%}.result p{font-size:14px;color:#50647a}
 .result .buy{margin-top:15px;font-size:15px;gap:8px;padding:9px 15px}
-.modeC footer{grid-column:1/-1;margin-top:20px}
-@media(max-width:960px){
- #shop article{flex-direction:column;text-align:center;gap:14px;border-radius:56px 0 0 12px}
- #shop article+article{border-radius:0 12px 56px 0}
- #shop img{width:58%}
- #mascot .pet{width:120px;height:95px}
- .modeC .tabs button{padding:0 14px}
- .modeC footer,.modeB footer{gap:18px}
-}
-@media(max-width:740px){
- .switch a{font-size:13px;padding:6px 8px}
- .modeB .tabs button,.modeC .tabs button{height:40px;padding:0 18px}
- #shop{grid-template-columns:1fr;margin-top:18px}
- #shop article,#shop article+article{flex-direction:row;text-align:left;padding:22px 14px;border-radius:36px 10px 0 0;gap:6%}
- #shop article+article{border-radius:0 0 36px 10px}
- #shop img{width:37%;border-width:4px}
- #shop h2{font-size:19px}#shop p{font-size:13px;margin-bottom:10px}
- #shop .buy{font-size:14px;padding:7px 12px}
- .more{gap:14px;font-size:14px}
- .modeC main{display:block;text-align:center;padding-top:20px}
- .modeC .tabs{justify-content:center;margin-top:14px}
- #mascot{justify-content:center}
- #mascot .pet{width:90px;height:70px}
- #mascot b{font-size:13px;padding:6px 12px}
- #quiz{padding:19px 16px;text-align:left;min-height:0;border-radius:20px}
- #quiz h2{font-size:19px;margin:5px 0 12px}
- .answer{padding:11px 12px;margin:8px 0;font-size:15px}
- .result{gap:9px}.result .buy{font-size:13px;padding:7px 9px}
-}
 footer .guide{background:none;color:inherit;padding:0;text-decoration:underline;font-size:15px;font-weight:400}
 footer .guide:after{display:none}
 footer .guide:hover{background:none}
 footer .first{background:#ffdf70;color:#163f73;padding:11px 22px;border-radius:8px;font-weight:700;text-decoration:none}
 footer .first:hover{background:#ffd34c}
+.modeA header p{margin:10px 0}
+.help{margin:2px auto 18px;border-radius:30px;background:#ffdf70;padding:9px 21px;font-weight:700;display:inline-flex;align-items:center;gap:12px}
+.help:hover{background:#ffd550}
+.help:after{content:"→"}
+.help[aria-expanded=true]:after{content:"↩"}
+#assist{display:grid;grid-template-columns:36% 64%;border:2px solid #24558b;border-radius:22px;overflow:hidden;box-shadow:0 5px #24558b;background:white;text-align:left}
+#mascot{background:#e4f1fa;display:flex;flex-direction:column-reverse;justify-content:center;align-items:center}
+#mascot .pet{width:210px;height:155px}
+#quiz{box-shadow:none;min-height:369px}
+#quiz h2:focus{outline:none}
+.modeB{background:white}
+.modeB .tabs,.modeC .tabs{gap:6px;margin-bottom:24px}
+.modeB .tabs button,.modeC .tabs button{height:42px;padding:0 22px;border-radius:30px;font-size:16px}
+.modeB .tabs .pet,.modeC .tabs .pet{display:none}
+.scene{border-radius:32px;isolation:isolate;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:space-evenly;min-height:340px;padding:28px;background:var(--sky);color:var(--ink)}
+.scene svg{position:absolute;width:100%;height:100%;inset:0;z-index:-1}
+.scene .copy{text-align:left;width:43%}
+.scene h2{font-size:clamp(24px,3vw,36px);line-height:1.35;margin:8px 0}
+.scene p{margin:10px 0 20px;max-width:23em}
+.scene img{display:block;width:clamp(185px,27vw,260px);border:9px solid white;border-radius:9px;transform:rotate(4deg);box-shadow:0 14px 30px #173a5824}
+.scene .buy{background:#ffdf70;color:#173f72}
+.times{display:grid;grid-template-columns:repeat(3,1fr);margin:20px auto 0;max-width:700px}
+.times button{border-top:2px solid #dae3ed;position:relative;padding:14px 0 0}
+.times button:before{content:"";position:absolute;top:-7px;left:calc(50% - 6px);background:#fff;width:9px;height:9px;border:2px solid #9baec4;border-radius:50%}
+.times button[aria-pressed=true]{font-weight:750;border-color:#164880}
+.times button[aria-pressed=true]:before{background:#ffdf70;border-color:#164880}
+.times small{display:block;font:italic 17px Georgia}
+.more{display:flex;justify-content:center;gap:22px;font-size:14px;margin-top:20px}
+.modeC{background:#f0f6f3}
+.modeC main{max-width:1140px}
+.combo{display:grid;grid-template-columns:40% 1fr;gap:5%;align-items:center;text-align:left}
+.options{border-left:2px solid #a6c6bc;padding-left:26px}
+.options h2{font-size:18px;margin:0 0 10px;position:relative}
+.options h2:before{content:"";position:absolute;left:-34px;top:8px;width:10px;height:10px;border:2px solid #164880;background:#ffdf70;border-radius:50%}
+.options div{display:flex;gap:8px;flex-wrap:wrap}
+.options div+h2{margin-top:32px}
+.options button{padding:9px 15px;border:1px solid #a6c6bc;border-radius:9px;background:white}
+.options button[aria-pressed=true]{background:#164880;color:white;border-color:#164880}
+.tray{border-radius:32px;padding:22px;background:#fff;text-align:center;box-shadow:0 7px 0 #d6e6de}
+.pair{display:flex;align-items:center;justify-content:center;gap:3%;margin:14px 0}
+.pair a{display:grid;width:43%;gap:8px;font-size:15px}
+.pair img{width:100%;max-width:175px;margin:auto;border-radius:8px}
+.pair b{font-size:27px;color:#46776b}
+.tray p{font-size:14px;color:#476358}
+@media(max-width:740px){
+ .switch a{padding:7px 8px;font-size:13px}
+ #assist,.combo{display:block}
+ #mascot{flex-direction:row;padding-top:5px}
+ #mascot .pet{width:98px;height:70px;border:0}
+ #mascot b{font-size:13px}
+ #quiz{min-height:0;padding:18px}
+ #quiz h2{font-size:19px;margin:5px 0 12px}
+ .answer{padding:11px 10px;font-size:15px}
+ .result{gap:9px}.result .buy{font-size:13px;padding:7px 9px}
+ .scene{flex-direction:column-reverse;gap:18px;padding:22px 12px;border-radius:18px}
+ .scene .copy{width:100%;text-align:center}
+ .scene p{margin:6px auto 12px;font-size:14px}
+ .scene img{width:145px;border-width:5px}
+ .times button{font-size:14px}
+ .options{margin:0 0 20px 12px;padding-left:16px}
+ .options h2:before{left:-24px}
+ .options div+h2{margin-top:18px}
+ .options button{font-size:14px;padding:8px 10px}
+ .tray{padding:15px 10px;border-radius:18px}
+ .pair a{font-size:13px}
+ .more{gap:12px;flex-wrap:wrap}
+}
 </style></head>
 <body><nav><a href="../../">← 提案總覽</a><span>BB04　倍力新客選購指南</span></nav>
-<div class="switch" aria-label="切換提案"><a href="#A">A 需求手冊</a><a href="#B">B 試吃比較</a><a href="#C">C 選品問答</a></div>
-<main><header><h1>第一次買倍力，<span>從這裡開始<svg viewBox="0 0 200 20" fill="none" stroke="#ffdd69" stroke-width="6" stroke-linecap="round"><path d="M5 14Q83 1 195 8M37 16Q105 10 158 13"/></svg></span></h1><p>從試吃到換糧，今天想替毛孩挑什麼？</p></header>
+<div class="switch" aria-label="切換提案"><a href="#A">A 需求手冊</a><a href="#B">B 毛孩日常</a><a href="#C">C 自選搭配</a></div>
+<main><header><h1>第一次買倍力，<span>從這裡開始<svg viewBox="0 0 200 20" fill="none" stroke="#ffdd69" stroke-width="6" stroke-linecap="round"><path d="M5 14Q83 1 195 8M37 16Q105 10 158 13"/></svg></span></h1><p>從試吃到換糧，今天想替毛孩挑什麼？</p></header><button class="help" aria-expanded="false" aria-controls="assist">不知道怎麼選？幫我挑</button>
 <div class="tabs" role="group" aria-label="選擇毛孩"><button aria-pressed="true"><span class="pet"></span>狗狗爸媽</button><button aria-pressed="false"><span class="pet"></span>貓貓爸媽</button></div>
 <div class="book"><div class="list"></div></div>
-<div id="shop" hidden></div><div class="more" hidden></div><div id="mascot" hidden></div><div id="quiz" aria-live="polite" hidden></div><footer><a class="calc" href="https://www.bluebaypetfood.com/pages/bluebaycalc">每天吃多少？試算餵食量</a><a class="guide"></a><a class="first" href="https://www.bluebaypetfood.com/categories/freeshipping-new">逛首購優惠組合　→</a></footer>
+<div id="shop" hidden></div><div class="more" hidden></div><div id="assist" hidden><div id="mascot"></div><div id="quiz" aria-live="polite"></div></div><footer><a class="calc" href="https://www.bluebaypetfood.com/pages/bluebaycalc">每天吃多少？試算餵食量</a><a class="guide"></a><a class="first" href="https://www.bluebaypetfood.com/categories/freeshipping-new">逛首購優惠組合　→</a></footer>
 </main>
 <script>
 const products=[
@@ -218,7 +233,22 @@ function pick(i){
  ;(mobile.matches?list.children[i]:book).append(panel)
 }
 const shop=document.querySelector('#shop'),quiz=document.querySelector('#quiz'),mascot=document.querySelector('#mascot'),more=document.querySelector('.more'),header=document.querySelector('header'),original=header.innerHTML
-let mode
+let mode,helping=false,scene=0,base=1,extra=2
+const help=document.querySelector('.help'),assist=document.querySelector('#assist')
+function toggleHelp(on){
+ clearTimeout(hoverTimer)
+ helping=on
+ help.textContent=on?'回到需求手冊':'不知道怎麼選？幫我挑'
+ help.setAttribute('aria-expanded',String(on))
+ assist.hidden=!on
+ book.hidden=on||mode!=='A'
+ if(on){
+  mascot.innerHTML=tabs[pet].firstChild.outerHTML+'<b></b>'
+  ask()
+ }
+}
+help.onclick=()=>toggleHelp(!helping)
+document.addEventListener('keydown',e=>{if(helping&&e.key==='Escape'){toggleHelp(false);help.focus()}})
 function ask(page='start',focus=false){
  const data=products[pet]
  const questions={
@@ -248,8 +278,10 @@ function switchMode(){
  mode=['B','C'].includes(location.hash.slice(1))?location.hash.slice(1):'A'
  document.body.className='mode'+mode
  document.querySelectorAll('.switch a').forEach(a=>{if(a.hash==='#'+mode)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
- book.hidden=mode!=='A';shop.hidden=more.hidden=mode!=='B';quiz.hidden=mascot.hidden=mode!=='C'
- header.innerHTML=mode==='A'?original:mode==='B'?'<h1>先試口味，還是直接帶正裝？</h1><p>第一次買倍力，從毛孩熟悉的口味開始。</p>':'<h1>幫我挑一款</h1><p>回答一到兩題，找到適合初次嘗試的商品。</p>'
+ toggleHelp(false)
+ help.hidden=mode!=='A'
+ shop.hidden=more.hidden=mode==='A'
+ header.innerHTML=mode==='A'?original:mode==='B'?'<h1>跟著毛孩過一天</h1><p>從早餐到晚餐，點選不同時刻，看看牠可能喜歡什麼。</p>':'<h1>搭出牠的第一份倍力餐單</h1><p>選一款乾糧，搭配濕食或互動時的小獎勵。</p>'
  show(pet)
 }
 function show(n){
@@ -260,21 +292,47 @@ function show(n){
  guide.textContent=n?'剛養貓？看新手攻略':'剛養狗？看新手攻略'
  guide.href='https://www.bluebaypetfood.com/pages/'+(n?'cat':'dog')+'-owner-passport-1-1'
  shop.replaceChildren();more.replaceChildren();quiz.replaceChildren();mascot.replaceChildren()
+ if(helping){toggleHelp(true);return}
+ const data=products[n]
+ function shortcuts(ids,labels){
+  ids.forEach((id,j)=>more.insertAdjacentHTML('beforeend',`<a href="${data[id][5]}">${labels[j]} ↗</a>`))
+ }
  if(mode==='B'){
-  const copy=[
-   [n?'3 包試吃組':'5 包試吃組','還在找口味',n?'用 Sense 小包裝，看看貓咪喜歡哪款。':'S30 多款小包裝，先讓狗狗嚐嚐不同配方。','先試吃'],
-   [n?'400 g 正裝':'1.5 kg 正裝','牠就愛魚香',n?'看看 Sense 三種魚搭配台灣鱉蛋的配方。':'S30 鮭魚搭配甜薯，給喜歡魚肉的狗狗。','看正裝']
+  const times=[
+   ['07:30','早餐','起床，開飯囉！',1,'#fff3d4','#174774','#ffdc65'],
+   ['15:00','玩耍','陪牠玩，也給點獎勵',3,'#dff0ea','#154b51','#ffb87a'],
+   ['19:00','晚餐','晚餐換個口感',2,'#213f71','#fff','#ffedac']
   ]
-  copy.forEach(([size,title,desc,label],i)=>{
-   const [,name,,,photo,url]=products[n][i]
-   shop.insertAdjacentHTML('beforeend',`<article><img src="${photo}" alt="${name}"><div><small>${size}</small><h2>${title}</h2><p>${desc}</p><a class="buy" href="${url}">${label}</a></div></article>`)
+  shop.innerHTML='<div class="scene" aria-live="polite"></div><div class="times" role="group" aria-label="選擇時刻"></div>'
+  function change(i){
+   scene=i
+   const [time,period,title,id,sky,ink,sun]=times[i]
+   const [,name,tip,cta,img,url]=data[id]
+   const el=shop.firstChild
+   el.style.cssText=`--sky:${sky};--ink:${ink}`
+   el.innerHTML=`<svg viewBox="0 0 960 350" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="${[520,620,495][i]}" cy="${[114,64,83][i]}" r="48" fill="${sun}"/>${i===2?'<circle cx="516" cy="66" r="42" fill="#213f71"/>':''}<path fill="#69a7a5" opacity=".24" d="M0 320Q270 364 507 247T960 233V350H0Z"/><path fill="none" stroke="white" stroke-width="2" d="M0 300Q290 384 530 215T960 201"/></svg><div class="copy"><b>${time}　${period}</b><h2>${title}</h2><p>${tip}</p><a class="buy" href="${url}">${cta}</a></div><img alt="${name}" src="${img}">`
+   shop.querySelectorAll('button').forEach((btn,j)=>btn.setAttribute('aria-pressed',String(j===i)))
+  }
+  times.forEach(([time,period],i)=>{
+   const btn=document.createElement('button');btn.innerHTML=`<small>${time}</small>${period}`;btn.onclick=()=>change(i);shop.lastChild.append(btn)
   })
-  ;[n?'主食罐':'主食餐包','凍乾零食',n?'幼貓專區':'幼犬專區'].forEach((label,i)=>more.insertAdjacentHTML('beforeend',`<a href="${products[n][i+2][5]}">${label} ↗</a>`))
+  change(scene)
+  shortcuts([0,4],['看看試吃包',n?'幼貓入門':'幼犬入門'])
   return
  }
  if(mode==='C'){
-  mascot.innerHTML=tabs[n].firstChild.outerHTML+'<b></b>'
-  ask()
+  shop.innerHTML='<div class="combo"><div class="options"><h2>01　想從哪種主食開始？</h2><div></div><h2>02　還想搭配什麼？</h2><div></div></div><div class="tray" aria-live="polite"></div></div>'
+  function mix(){
+   const link=i=>`<a href="${data[i][5]}"><img src="${data[i][4]}" alt="">${data[i][1]} ↗</a>`
+   shop.querySelector('.tray').innerHTML=`<b>${n?'貓咪':'狗狗'}的首購搭配</b><div class="pair">${link(base)}<b>＋</b>${link(extra)}</div><p>${base===0?'先試乾糧口味':'選定日常乾糧'}，${extra===2?'再用濕食變換口感。':'凍乾留到互動時當獎勵。'}</p>`
+   shop.querySelectorAll('button').forEach((btn,j)=>btn.setAttribute('aria-pressed',String(j===base||j===extra)))
+  }
+  ;['少量試吃','日常乾糧',n?'貓咪主食罐':'濕食餐包','獎勵凍乾'].forEach((text,i)=>{
+   const btn=document.createElement('button');btn.textContent=text;btn.onclick=()=>{if(i<2)base=i;else extra=i;mix()}
+   shop.querySelectorAll('.options div')[i<2?0:1].append(btn)
+  })
+  mix()
+  shortcuts([4],[n?'剛接幼貓回家？看看幼貓組合':'剛接幼犬回家？看看幼犬組合'])
   return
  }
  list.replaceChildren()
